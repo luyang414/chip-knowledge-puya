@@ -1,0 +1,12 @@
+/build/
+/inputs/raw/
+/.venv/
+/node_modules/
+/viewer/candidate-reviews/
+/env/
+.env
+.env.*
+/.cache/
+/knowledge/mcu/*/*/project-generate.mjs
+__pycache__/
+*.pyc

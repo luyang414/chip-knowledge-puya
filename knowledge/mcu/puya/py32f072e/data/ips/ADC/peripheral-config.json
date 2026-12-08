@@ -1,0 +1,249 @@
+{
+  "format": "mcu-peripheral-config/1",
+  "id": "puya.py32f072e.adc",
+  "kind": "adc",
+  "title": "ADC",
+  "summary": "PY32F072E ADC1 的 HAL 规则组单通道软件触发采样。",
+  "vendor": "Puya",
+  "series": [
+    "PY32F072E"
+  ],
+  "status": "draft",
+  "instances": [
+    {
+      "names": [
+        "ADC1"
+      ]
+    }
+  ],
+  "modes": [
+    {
+      "name": "regular",
+      "signals": [
+        "IN0",
+        "IN1",
+        "IN2",
+        "IN3",
+        "IN4",
+        "IN5",
+        "IN6",
+        "IN7",
+        "IN8",
+        "IN9",
+        "IN10",
+        "IN11",
+        "IN12",
+        "IN13",
+        "IN14",
+        "IN15"
+      ],
+      "note": "外部单通道，用当前封装 pins 候选将 INn 映射到 ADC_CHANNEL_n。"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "Channel",
+      "sdkPath": "ADC_ChannelConfTypeDef.Channel",
+      "type": "enum",
+      "modes": [
+        "regular"
+      ],
+      "note": "当前封装下选定 INn 后使用 ADC_CHANNEL_n。"
+    },
+    {
+      "name": "Rank",
+      "sdkPath": "ADC_ChannelConfTypeDef.Rank",
+      "type": "enum",
+      "modes": [
+        "regular"
+      ],
+      "values": [
+        "ADC_REGULAR_RANK_1"
+      ]
+    },
+    {
+      "name": "Resolution",
+      "sdkPath": "ADC_InitTypeDef.Resolution",
+      "type": "enum",
+      "values": [
+        "ADC_RESOLUTION_12B",
+        "ADC_RESOLUTION_10B",
+        "ADC_RESOLUTION_8B",
+        "ADC_RESOLUTION_6B"
+      ],
+      "modes": [
+        "regular"
+      ]
+    },
+    {
+      "name": "DataAlign",
+      "sdkPath": "ADC_InitTypeDef.DataAlign",
+      "type": "enum",
+      "values": [
+        "ADC_DATAALIGN_RIGHT",
+        "ADC_DATAALIGN_LEFT"
+      ],
+      "modes": [
+        "regular"
+      ]
+    },
+    {
+      "name": "SamplingTime",
+      "sdkPath": "ADC_ChannelConfTypeDef.SamplingTime",
+      "type": "enum",
+      "values": [
+        "ADC_SAMPLETIME_3CYCLES_5",
+        "ADC_SAMPLETIME_5CYCLES_5",
+        "ADC_SAMPLETIME_7CYCLES_5",
+        "ADC_SAMPLETIME_13CYCLES_5",
+        "ADC_SAMPLETIME_28CYCLES_5",
+        "ADC_SAMPLETIME_41CYCLES_5",
+        "ADC_SAMPLETIME_134CYCLES_5",
+        "ADC_SAMPLETIME_239CYCLES_5"
+      ],
+      "modes": [
+        "regular"
+      ],
+      "note": "采样时间以 ADC 时钟周期为单位。"
+    },
+    {
+      "name": "ScanConvMode",
+      "sdkPath": "ADC_InitTypeDef.ScanConvMode",
+      "type": "enum",
+      "values": [
+        "ADC_SCAN_DISABLE"
+      ],
+      "modes": [
+        "regular"
+      ]
+    },
+    {
+      "name": "ContinuousConvMode",
+      "sdkPath": "ADC_InitTypeDef.ContinuousConvMode",
+      "type": "enum",
+      "values": [
+        "DISABLE"
+      ],
+      "modes": [
+        "regular"
+      ]
+    },
+    {
+      "name": "ExternalTrigConv",
+      "sdkPath": "ADC_InitTypeDef.ExternalTrigConv",
+      "type": "enum",
+      "values": [
+        "ADC_SOFTWARE_START"
+      ],
+      "modes": [
+        "regular"
+      ],
+      "source": "sdk-adc-trigger"
+    },
+    {
+      "name": "NbrOfConversion",
+      "sdkPath": "ADC_InitTypeDef.NbrOfConversion",
+      "type": "integer",
+      "range": {
+        "min": 1,
+        "max": 1
+      },
+      "modes": [
+        "regular"
+      ]
+    }
+  ],
+  "constraints": [
+    {
+      "id": "software-trigger",
+      "statement": "规则组选择 ADC_SOFTWARE_START；PY32F072E 的 ADC_InitTypeDef 由 ExternalTrigConv 决定规则组触发，没有独立的边沿成员。",
+      "severity": "error",
+      "source": [
+        "sdk-adc-init"
+      ],
+      "verified": true
+    },
+    {
+      "id": "single-rank",
+      "statement": "首版单次采样设 ScanConvMode=ADC_SCAN_DISABLE、ContinuousConvMode=DISABLE、NbrOfConversion=1，配置选定通道为 ADC_REGULAR_RANK_1。",
+      "severity": "info",
+      "source": [
+        "sdk-adc-init",
+        "sdk-adc-rank"
+      ],
+      "verified": true
+    },
+    {
+      "id": "sample-time-clock",
+      "statement": "根据 rcc 查询的 ADC 工作时钟换算 SamplingTime，结合信号源阻抗选采样时间。",
+      "severity": "info",
+      "source": [
+        "sdk-adc-sampling"
+      ],
+      "verified": true
+    },
+    {
+      "id": "calibrate-before-conversion",
+      "statement": "首次启动转换前，在初始化和通道配置后调用 HAL_ADCEx_Calibration_Start。校准失败时停止接入并处理错误。",
+      "severity": "error",
+      "source": [
+        "sdk-adc-sw-calibration"
+      ],
+      "verified": true
+    }
+  ],
+  "templateContract": "PY32F072E@1.1.2/ADC",
+  "sources": [
+    {
+      "id": "sdk-adc-trigger",
+      "type": "sdk-header",
+      "title": "SDK 1.1.2 规则组触发验证宏",
+      "locator": "Drivers/PY32F072E_HAL_Driver/Inc/py32f072e_hal_adc_ex.h#L351"
+    },
+    {
+      "id": "sdk-adc-init",
+      "type": "sdk-header",
+      "title": "SDK 1.1.2 ADC_InitTypeDef",
+      "locator": "Drivers/PY32F072E_HAL_Driver/Inc/py32f072e_hal_adc.h#L70"
+    },
+    {
+      "id": "sdk-adc-rank",
+      "type": "sdk-header",
+      "title": "SDK 1.1.2 ADC_REGULAR_RANK_1",
+      "locator": "Drivers/PY32F072E_HAL_Driver/Inc/py32f072e_hal_adc.h#L372"
+    },
+    {
+      "id": "sdk-adc-sampling",
+      "type": "sdk-header",
+      "title": "SDK 1.1.2 ADC_ChannelConfTypeDef.SamplingTime",
+      "locator": "Drivers/PY32F072E_HAL_Driver/Inc/py32f072e_hal_adc.h#L108"
+    },
+    {
+      "id": "sdk-adc-sw-calibration",
+      "type": "example",
+      "title": "SDK 1.1.2 ADC 单通道软件触发例程校准",
+      "locator": "Projects/PY32F072E-STK/Example/ADC/ADC_SingleConversion_TriggerSW_IT/Src/main.c#L119"
+    }
+  ],
+  "coverage": [
+    {
+      "scope": "regular",
+      "status": "documented",
+      "gap": "HAL 单个外部通道、软件触发、单次采样。"
+    },
+    {
+      "scope": "other ADC paths",
+      "status": "not-covered",
+      "gap": "内部通道、多通道、硬件触发、DMA、注入组和模拟看门狗不在配置摘要的试验范围。"
+    }
+  ],
+  "build": {
+    "sourceVersions": {
+      "templateContract": "PY32F072E@1.1.2/ADC",
+      "sdk": "1.1.2",
+      "manual": "V0.2"
+    },
+    "generator": "build-config/0.1",
+    "generatedAt": "2026-11-30"
+  }
+}

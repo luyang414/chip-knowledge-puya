@@ -1,0 +1,45 @@
+[
+  {
+    "id": "tim.pwm",
+    "instance": "TIM3",
+    "mode": "edge_up_pwm1",
+    "limits": { "pscMax": 65535, "arrMin": 1, "arrMax": 65535, "ccrMax": 65535 }
+  },
+  {
+    "id": "tim.dead_time",
+    "instance": "TIM1",
+    "mode": "complementary_pwm",
+    "limits": {
+      "ckdOptions": [1, 2, 4],
+      "segments": [
+        { "first": 0, "last": 127, "base": 0, "multiplier": 1 },
+        { "first": 128, "last": 191, "base": 64, "multiplier": 2 },
+        { "first": 192, "last": 223, "base": 32, "multiplier": 8 },
+        { "first": 224, "last": 255, "base": 32, "multiplier": 16 }
+      ]
+    }
+  },
+  {
+    "id": "adc.conversion_time",
+    "instance": "ADC1",
+    "mode": "regular_single",
+    "limits": {
+      "resolutions": [
+        { "bits": 6, "cycles": 6.5 },
+        { "bits": 8, "cycles": 8.5 },
+        { "bits": 10, "cycles": 10.5 },
+        { "bits": 12, "cycles": 12.5 }
+      ],
+      "samples": [
+        { "cycles": 3.5, "sdk": "ADC_SAMPLETIME_3CYCLES_5" },
+        { "cycles": 5.5, "sdk": "ADC_SAMPLETIME_5CYCLES_5" },
+        { "cycles": 7.5, "sdk": "ADC_SAMPLETIME_7CYCLES_5" },
+        { "cycles": 13.5, "sdk": "ADC_SAMPLETIME_13CYCLES_5" },
+        { "cycles": 28.5, "sdk": "ADC_SAMPLETIME_28CYCLES_5" },
+        { "cycles": 41.5, "sdk": "ADC_SAMPLETIME_41CYCLES_5" },
+        { "cycles": 134.5, "sdk": "ADC_SAMPLETIME_134CYCLES_5" },
+        { "cycles": 239.5, "sdk": "ADC_SAMPLETIME_239CYCLES_5" }
+      ]
+    }
+  }
+]

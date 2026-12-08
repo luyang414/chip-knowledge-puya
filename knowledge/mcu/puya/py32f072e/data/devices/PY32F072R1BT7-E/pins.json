@@ -1,0 +1,4059 @@
+{
+  "package": "LQFP64",
+  "pins": [
+    {
+      "pad": "PF9",
+      "number": 1,
+      "port": "GPIOF",
+      "pin": "GPIO_PIN_9",
+      "functions": [
+        {
+          "signal": "Reset_State",
+          "value": "-1"
+        },
+        {
+          "signal": "GPIO_Input",
+          "value": "GPIO_Input"
+        },
+        {
+          "signal": "GPIO_Output",
+          "value": "GPIO_Output"
+        },
+        {
+          "signal": "GPIO_Analog",
+          "value": "GPIO_Analog",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "GPIO_EXTI9",
+          "value": "GPIO_EXTI9"
+        }
+      ]
+    },
+    {
+      "pad": "PC13",
+      "number": 2,
+      "port": "GPIOC",
+      "pin": "GPIO_PIN_13",
+      "functions": [
+        {
+          "signal": "Reset_State",
+          "value": "-1"
+        },
+        {
+          "signal": "GPIO_Input",
+          "value": "GPIO_Input"
+        },
+        {
+          "signal": "GPIO_Output",
+          "value": "GPIO_Output"
+        },
+        {
+          "signal": "GPIO_Analog",
+          "value": "GPIO_Analog",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "SPI1_SCK",
+          "value": "GPIO_AF8_SPI1",
+          "af": 8
+        },
+        {
+          "signal": "I2S1_CK",
+          "value": "GPIO_AF8_I2S1",
+          "af": 8
+        },
+        {
+          "signal": "TIM1_BKIN",
+          "value": "GPIO_AF11_TIM1",
+          "af": 11
+        },
+        {
+          "signal": "GPIO_EXTI13",
+          "value": "GPIO_EXTI13"
+        }
+      ]
+    },
+    {
+      "pad": "PC14",
+      "number": 3,
+      "port": "GPIOC",
+      "pin": "GPIO_PIN_14",
+      "functions": [
+        {
+          "signal": "Reset_State",
+          "value": "-1"
+        },
+        {
+          "signal": "GPIO_Input",
+          "value": "GPIO_Input"
+        },
+        {
+          "signal": "GPIO_Output",
+          "value": "GPIO_Output"
+        },
+        {
+          "signal": "GPIO_Analog",
+          "value": "GPIO_Analog",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "TIM1_BKIN2",
+          "value": "GPIO_AF11_TIM1",
+          "af": 11
+        },
+        {
+          "signal": "GPIO_EXTI14",
+          "value": "GPIO_EXTI14"
+        },
+        {
+          "signal": "RCC_OSC32_IN",
+          "value": "GPIO_ANALOG_OSC32"
+        }
+      ]
+    },
+    {
+      "pad": "PC15",
+      "number": 4,
+      "port": "GPIOC",
+      "pin": "GPIO_PIN_15",
+      "functions": [
+        {
+          "signal": "Reset_State",
+          "value": "-1"
+        },
+        {
+          "signal": "GPIO_Input",
+          "value": "GPIO_Input"
+        },
+        {
+          "signal": "GPIO_Output",
+          "value": "GPIO_Output"
+        },
+        {
+          "signal": "GPIO_Analog",
+          "value": "GPIO_Analog",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "TIM15_BKIN",
+          "value": "GPIO_AF11_TIM15",
+          "af": 11
+        },
+        {
+          "signal": "GPIO_EXTI15",
+          "value": "GPIO_EXTI15"
+        },
+        {
+          "signal": "RCC_OSC32_OUT",
+          "value": "GPIO_ANALOG_OSC32"
+        }
+      ]
+    },
+    {
+      "pad": "PF0",
+      "number": 5,
+      "port": "GPIOF",
+      "pin": "GPIO_PIN_0",
+      "functions": [
+        {
+          "signal": "Reset_State",
+          "value": "-1"
+        },
+        {
+          "signal": "GPIO_Input",
+          "value": "GPIO_Input"
+        },
+        {
+          "signal": "GPIO_Output",
+          "value": "GPIO_Output"
+        },
+        {
+          "signal": "GPIO_Analog",
+          "value": "GPIO_Analog",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "CTC_SYNC",
+          "value": "GPIO_AF0_CTC",
+          "af": 0
+        },
+        {
+          "signal": "USART2_TX",
+          "value": "GPIO_AF9_USART2",
+          "af": 9
+        },
+        {
+          "signal": "TIM14_CH1",
+          "value": "GPIO_AF11_TIM14",
+          "af": 11
+        },
+        {
+          "signal": "TIM1_BKIN",
+          "value": "GPIO_AF13_TIM1",
+          "af": 13
+        },
+        {
+          "signal": "GPIO_EXTI0",
+          "value": "GPIO_EXTI0"
+        },
+        {
+          "signal": "RCC_OSC_IN",
+          "value": "GPIO_ANALOG_OSC"
+        }
+      ]
+    },
+    {
+      "pad": "PF1",
+      "number": 6,
+      "port": "GPIOF",
+      "pin": "GPIO_PIN_1",
+      "functions": [
+        {
+          "signal": "Reset_State",
+          "value": "-1"
+        },
+        {
+          "signal": "GPIO_Input",
+          "value": "GPIO_Input"
+        },
+        {
+          "signal": "GPIO_Output",
+          "value": "GPIO_Output"
+        },
+        {
+          "signal": "GPIO_Analog",
+          "value": "GPIO_Analog",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "USART2_RX",
+          "value": "GPIO_AF9_USART2",
+          "af": 9
+        },
+        {
+          "signal": "TIM15_CH1N",
+          "value": "GPIO_AF11_TIM15",
+          "af": 11
+        },
+        {
+          "signal": "TIM1_CH1N",
+          "value": "GPIO_AF13_TIM1",
+          "af": 13
+        },
+        {
+          "signal": "GPIO_EXTI1",
+          "value": "GPIO_EXTI1"
+        },
+        {
+          "signal": "RCC_OSC_OUT",
+          "value": "GPIO_ANALOG_OSC"
+        }
+      ]
+    },
+    {
+      "pad": "PF2",
+      "number": 7,
+      "port": "GPIOF",
+      "pin": "GPIO_PIN_2",
+      "functions": [
+        {
+          "signal": "Reset_State",
+          "value": "-1"
+        },
+        {
+          "signal": "GPIO_Input",
+          "value": "GPIO_Input"
+        },
+        {
+          "signal": "GPIO_Output",
+          "value": "GPIO_Output"
+        },
+        {
+          "signal": "GPIO_Analog",
+          "value": "GPIO_Analog",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "EVENTOUT",
+          "value": "GPIO_AF0_EVENTOUT",
+          "af": 0
+        },
+        {
+          "signal": "RCC_MCO",
+          "value": "GPIO_AF8_MCO",
+          "af": 8,
+          "description": "MCO4"
+        },
+        {
+          "signal": "TIM1_CH2",
+          "value": "GPIO_AF13_TIM1",
+          "af": 13
+        },
+        {
+          "signal": "GPIO_EXTI2",
+          "value": "GPIO_EXTI2"
+        },
+        {
+          "signal": "NRST",
+          "value": "-2"
+        }
+      ]
+    },
+    {
+      "pad": "PC0",
+      "number": 8,
+      "port": "GPIOC",
+      "pin": "GPIO_PIN_0",
+      "functions": [
+        {
+          "signal": "Reset_State",
+          "value": "-1"
+        },
+        {
+          "signal": "GPIO_Input",
+          "value": "GPIO_Input"
+        },
+        {
+          "signal": "GPIO_Output",
+          "value": "GPIO_Output"
+        },
+        {
+          "signal": "GPIO_Analog",
+          "value": "GPIO_Analog",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "EVENTOUT",
+          "value": "GPIO_AF0_EVENTOUT",
+          "af": 0
+        },
+        {
+          "signal": "SPI1_MISO",
+          "value": "GPIO_AF8_SPI1",
+          "af": 8
+        },
+        {
+          "signal": "I2S1_MCK",
+          "value": "GPIO_AF8_I2S1",
+          "af": 8
+        },
+        {
+          "signal": "USART2_CTS",
+          "value": "GPIO_AF9_USART2",
+          "af": 9
+        },
+        {
+          "signal": "USART3_RTS",
+          "value": "GPIO_AF10_USART3",
+          "af": 10
+        },
+        {
+          "signal": "GPIO_EXTI0",
+          "value": "GPIO_EXTI0"
+        },
+        {
+          "signal": "ADC1_IN10",
+          "value": "GPIO_ANALOG_ADC",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "COMP1_INN15",
+          "value": "GPIO_ANALOG_COMP1",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "COMP2_INN0",
+          "value": "GPIO_ANALOG_COMP2",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "LCD_SEG27",
+          "value": "GPIO_ANALOG_SEG27"
+        }
+      ]
+    },
+    {
+      "pad": "PC1",
+      "number": 9,
+      "port": "GPIOC",
+      "pin": "GPIO_PIN_1",
+      "functions": [
+        {
+          "signal": "Reset_State",
+          "value": "-1"
+        },
+        {
+          "signal": "GPIO_Input",
+          "value": "GPIO_Input"
+        },
+        {
+          "signal": "GPIO_Output",
+          "value": "GPIO_Output"
+        },
+        {
+          "signal": "GPIO_Analog",
+          "value": "GPIO_Analog",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "EVENTOUT",
+          "value": "GPIO_AF0_EVENTOUT",
+          "af": 0
+        },
+        {
+          "signal": "SPI1_MOSI",
+          "value": "GPIO_AF8_SPI1",
+          "af": 8
+        },
+        {
+          "signal": "I2S1_SD",
+          "value": "GPIO_AF8_I2S1",
+          "af": 8
+        },
+        {
+          "signal": "USART2_RTS",
+          "value": "GPIO_AF9_USART2",
+          "af": 9
+        },
+        {
+          "signal": "USART3_CTS",
+          "value": "GPIO_AF10_USART3",
+          "af": 10
+        },
+        {
+          "signal": "TIM15_CH1",
+          "value": "GPIO_AF11_TIM15",
+          "af": 11
+        },
+        {
+          "signal": "GPIO_EXTI1",
+          "value": "GPIO_EXTI1"
+        },
+        {
+          "signal": "ADC1_IN11",
+          "value": "GPIO_ANALOG_ADC",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "COMP1_INP1",
+          "value": "GPIO_ANALOG_COMP1",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "COMP2_INN1",
+          "value": "GPIO_ANALOG_COMP2",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "LCD_SEG26",
+          "value": "GPIO_ANALOG_SEG26"
+        }
+      ]
+    },
+    {
+      "pad": "PC2",
+      "number": 10,
+      "port": "GPIOC",
+      "pin": "GPIO_PIN_2",
+      "functions": [
+        {
+          "signal": "Reset_State",
+          "value": "-1"
+        },
+        {
+          "signal": "GPIO_Input",
+          "value": "GPIO_Input"
+        },
+        {
+          "signal": "GPIO_Output",
+          "value": "GPIO_Output"
+        },
+        {
+          "signal": "GPIO_Analog",
+          "value": "GPIO_Analog",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "EVENTOUT",
+          "value": "GPIO_AF0_EVENTOUT",
+          "af": 0
+        },
+        {
+          "signal": "SPI2_MISO",
+          "value": "GPIO_AF1_SPI2",
+          "af": 1
+        },
+        {
+          "signal": "I2S2_MCK",
+          "value": "GPIO_AF1_I2S2",
+          "af": 1
+        },
+        {
+          "signal": "USART3_TX",
+          "value": "GPIO_AF9_USART3",
+          "af": 9
+        },
+        {
+          "signal": "USART3_RX",
+          "value": "GPIO_AF10_USART3",
+          "af": 10
+        },
+        {
+          "signal": "TIM15_CH2",
+          "value": "GPIO_AF11_TIM15",
+          "af": 11
+        },
+        {
+          "signal": "GPIO_EXTI2",
+          "value": "GPIO_EXTI2"
+        },
+        {
+          "signal": "ADC1_IN12",
+          "value": "GPIO_ANALOG_ADC",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "COMP1_INP2",
+          "value": "GPIO_ANALOG_COMP1",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "COMP2_INN2",
+          "value": "GPIO_ANALOG_COMP2",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "LCD_SEG25",
+          "value": "GPIO_ANALOG_SEG25"
+        }
+      ]
+    },
+    {
+      "pad": "PC3",
+      "number": 11,
+      "port": "GPIOC",
+      "pin": "GPIO_PIN_3",
+      "functions": [
+        {
+          "signal": "Reset_State",
+          "value": "-1"
+        },
+        {
+          "signal": "GPIO_Input",
+          "value": "GPIO_Input"
+        },
+        {
+          "signal": "GPIO_Output",
+          "value": "GPIO_Output"
+        },
+        {
+          "signal": "GPIO_Analog",
+          "value": "GPIO_Analog",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "EVENTOUT",
+          "value": "GPIO_AF0_EVENTOUT",
+          "af": 0
+        },
+        {
+          "signal": "SPI2_MOSI",
+          "value": "GPIO_AF1_SPI2",
+          "af": 1
+        },
+        {
+          "signal": "I2S2_SD",
+          "value": "GPIO_AF1_I2S2",
+          "af": 1
+        },
+        {
+          "signal": "USART3_RX",
+          "value": "GPIO_AF9_USART3",
+          "af": 9
+        },
+        {
+          "signal": "USART3_TX",
+          "value": "GPIO_AF10_USART3",
+          "af": 10
+        },
+        {
+          "signal": "GPIO_EXTI3",
+          "value": "GPIO_EXTI3"
+        },
+        {
+          "signal": "ADC1_IN13",
+          "value": "GPIO_ANALOG_ADC",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "COMP1_INP3",
+          "value": "GPIO_ANALOG_COMP1",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "COMP2_INN3",
+          "value": "GPIO_ANALOG_COMP2",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "LCD_SEG24",
+          "value": "GPIO_ANALOG_SEG24"
+        }
+      ]
+    },
+    {
+      "pad": "VSSA",
+      "number": 12
+    },
+    {
+      "pad": "VCCA",
+      "number": 13
+    },
+    {
+      "pad": "PA0",
+      "number": 14,
+      "port": "GPIOA",
+      "pin": "GPIO_PIN_0",
+      "functions": [
+        {
+          "signal": "Reset_State",
+          "value": "-1"
+        },
+        {
+          "signal": "GPIO_Input",
+          "value": "GPIO_Input"
+        },
+        {
+          "signal": "GPIO_Output",
+          "value": "GPIO_Output"
+        },
+        {
+          "signal": "GPIO_Analog",
+          "value": "GPIO_Analog",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "USART2_CTS",
+          "value": "GPIO_AF1_USART2",
+          "af": 1
+        },
+        {
+          "signal": "TIM2_CH1",
+          "value": "GPIO_AF2_TIM2",
+          "af": 2
+        },
+        {
+          "signal": "TIM2_ETR",
+          "value": "GPIO_AF2_TIM2",
+          "af": 2
+        },
+        {
+          "signal": "USART4_TX",
+          "value": "GPIO_AF4_USART4",
+          "af": 4
+        },
+        {
+          "signal": "COMP1_OUT",
+          "value": "GPIO_AF7_COMP1",
+          "af": 7,
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "SPI2_SCK",
+          "value": "GPIO_AF8_SPI2",
+          "af": 8
+        },
+        {
+          "signal": "GPIO_EXTI0",
+          "value": "GPIO_EXTI0"
+        },
+        {
+          "signal": "ADC1_IN0",
+          "value": "GPIO_ANALOG_ADC",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "COMP1_INP4",
+          "value": "GPIO_ANALOG_COMP1",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "COMP1_INN0",
+          "value": "GPIO_ANALOG_COMP1",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "COMP2_INP0",
+          "value": "GPIO_ANALOG_COMP2",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "COMP2_INN4",
+          "value": "GPIO_ANALOG_COMP2",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "LCD_SEG23",
+          "value": "GPIO_ANALOG_SEG23"
+        }
+      ]
+    },
+    {
+      "pad": "PA1",
+      "number": 15,
+      "port": "GPIOA",
+      "pin": "GPIO_PIN_1",
+      "functions": [
+        {
+          "signal": "Reset_State",
+          "value": "-1"
+        },
+        {
+          "signal": "GPIO_Input",
+          "value": "GPIO_Input"
+        },
+        {
+          "signal": "GPIO_Output",
+          "value": "GPIO_Output"
+        },
+        {
+          "signal": "GPIO_Analog",
+          "value": "GPIO_Analog",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "EVENTOUT",
+          "value": "GPIO_AF0_EVENTOUT",
+          "af": 0
+        },
+        {
+          "signal": "USART2_RTS",
+          "value": "GPIO_AF1_USART2",
+          "af": 1
+        },
+        {
+          "signal": "TIM2_CH2",
+          "value": "GPIO_AF2_TIM2",
+          "af": 2
+        },
+        {
+          "signal": "USART4_RX",
+          "value": "GPIO_AF4_USART4",
+          "af": 4
+        },
+        {
+          "signal": "TIM15_CH1N",
+          "value": "GPIO_AF5_TIM15",
+          "af": 5
+        },
+        {
+          "signal": "I2C1_SMBA",
+          "value": "GPIO_AF6_I2C1",
+          "af": 6
+        },
+        {
+          "signal": "SPI1_SCK",
+          "value": "GPIO_AF8_SPI1",
+          "af": 8
+        },
+        {
+          "signal": "I2S1_CK",
+          "value": "GPIO_AF8_I2S1",
+          "af": 8
+        },
+        {
+          "signal": "SPI2_MOSI",
+          "value": "GPIO_AF9_SPI2",
+          "af": 9
+        },
+        {
+          "signal": "GPIO_EXTI1",
+          "value": "GPIO_EXTI1"
+        },
+        {
+          "signal": "ADC1_IN1",
+          "value": "GPIO_ANALOG_ADC",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "COMP1_INP5",
+          "value": "GPIO_ANALOG_COMP1",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "COMP1_INN1",
+          "value": "GPIO_ANALOG_COMP1",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "COMP2_INP1",
+          "value": "GPIO_ANALOG_COMP2",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "COMP2_INN5",
+          "value": "GPIO_ANALOG_COMP2",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "LCD_SEG22",
+          "value": "GPIO_ANALOG_SEG22"
+        }
+      ]
+    },
+    {
+      "pad": "PA2",
+      "number": 16,
+      "port": "GPIOA",
+      "pin": "GPIO_PIN_2",
+      "functions": [
+        {
+          "signal": "Reset_State",
+          "value": "-1"
+        },
+        {
+          "signal": "GPIO_Input",
+          "value": "GPIO_Input"
+        },
+        {
+          "signal": "GPIO_Output",
+          "value": "GPIO_Output"
+        },
+        {
+          "signal": "GPIO_Analog",
+          "value": "GPIO_Analog",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "TIM15_CH1",
+          "value": "GPIO_AF0_TIM15",
+          "af": 0
+        },
+        {
+          "signal": "USART2_TX",
+          "value": "GPIO_AF1_USART2",
+          "af": 1
+        },
+        {
+          "signal": "TIM2_CH3",
+          "value": "GPIO_AF2_TIM2",
+          "af": 2
+        },
+        {
+          "signal": "COMP2_OUT",
+          "value": "GPIO_AF7_COMP2",
+          "af": 7,
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "SPI1_MOSI",
+          "value": "GPIO_AF8_SPI1",
+          "af": 8
+        },
+        {
+          "signal": "I2S1_SD",
+          "value": "GPIO_AF8_I2S1",
+          "af": 8
+        },
+        {
+          "signal": "SPI2_MISO",
+          "value": "GPIO_AF9_SPI2",
+          "af": 9
+        },
+        {
+          "signal": "GPIO_EXTI2",
+          "value": "GPIO_EXTI2"
+        },
+        {
+          "signal": "ADC1_IN2",
+          "value": "GPIO_ANALOG_ADC",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "COMP1_INP6",
+          "value": "GPIO_ANALOG_COMP1",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "COMP1_INN2",
+          "value": "GPIO_ANALOG_COMP1",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "COMP2_INP2",
+          "value": "GPIO_ANALOG_COMP2",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "LCD_SEG21",
+          "value": "GPIO_ANALOG_SEG21"
+        }
+      ]
+    },
+    {
+      "pad": "PA3",
+      "number": 17,
+      "port": "GPIOA",
+      "pin": "GPIO_PIN_3",
+      "functions": [
+        {
+          "signal": "Reset_State",
+          "value": "-1"
+        },
+        {
+          "signal": "GPIO_Input",
+          "value": "GPIO_Input"
+        },
+        {
+          "signal": "GPIO_Output",
+          "value": "GPIO_Output"
+        },
+        {
+          "signal": "GPIO_Analog",
+          "value": "GPIO_Analog",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "TIM15_CH2",
+          "value": "GPIO_AF0_TIM15",
+          "af": 0
+        },
+        {
+          "signal": "USART2_RX",
+          "value": "GPIO_AF1_USART2",
+          "af": 1
+        },
+        {
+          "signal": "TIM2_CH4",
+          "value": "GPIO_AF2_TIM2",
+          "af": 2
+        },
+        {
+          "signal": "EVENTOUT",
+          "value": "GPIO_AF7_EVENTOUT",
+          "af": 7
+        },
+        {
+          "signal": "SPI2_MSIO",
+          "value": "GPIO_AF8_SPI2",
+          "af": 8
+        },
+        {
+          "signal": "SPI2_NSS",
+          "value": "GPIO_AF9_SPI2",
+          "af": 9
+        },
+        {
+          "signal": "I2S2_WS",
+          "value": "GPIO_AF9_I2S2",
+          "af": 9
+        },
+        {
+          "signal": "GPIO_EXTI3",
+          "value": "GPIO_EXTI3"
+        },
+        {
+          "signal": "ADC1_IN3",
+          "value": "GPIO_ANALOG_ADC",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "COMP1_INP7",
+          "value": "GPIO_ANALOG_COMP1",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "COMP1_INN3",
+          "value": "GPIO_ANALOG_COMP1",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "COMP2_INP3",
+          "value": "GPIO_ANALOG_COMP2",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "LCD_SEG20",
+          "value": "GPIO_ANALOG_SEG20"
+        }
+      ]
+    },
+    {
+      "pad": "PF3",
+      "number": 18,
+      "port": "GPIOF",
+      "pin": "GPIO_PIN_3",
+      "functions": [
+        {
+          "signal": "Reset_State",
+          "value": "-1"
+        },
+        {
+          "signal": "GPIO_Input",
+          "value": "GPIO_Input"
+        },
+        {
+          "signal": "GPIO_Output",
+          "value": "GPIO_Output"
+        },
+        {
+          "signal": "GPIO_Analog",
+          "value": "GPIO_Analog",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "EVENTOUT",
+          "value": "GPIO_AF0_EVENTOUT",
+          "af": 0
+        },
+        {
+          "signal": "I2C1_SCL",
+          "value": "GPIO_AF6_I2C1",
+          "af": 6
+        },
+        {
+          "signal": "I2C2_SCL",
+          "value": "GPIO_AF13_I2C2",
+          "af": 13
+        },
+        {
+          "signal": "GPIO_EXTI3",
+          "value": "GPIO_EXTI3"
+        }
+      ]
+    },
+    {
+      "pad": "PF4",
+      "number": 19,
+      "port": "GPIOF",
+      "pin": "GPIO_PIN_4",
+      "functions": [
+        {
+          "signal": "Reset_State",
+          "value": "-1"
+        },
+        {
+          "signal": "GPIO_Input",
+          "value": "GPIO_Input"
+        },
+        {
+          "signal": "GPIO_Output",
+          "value": "GPIO_Output"
+        },
+        {
+          "signal": "GPIO_Analog",
+          "value": "GPIO_Analog",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "I2C1_SDA",
+          "value": "GPIO_AF6_I2C1",
+          "af": 6
+        },
+        {
+          "signal": "I2C2_SDA",
+          "value": "GPIO_AF13_I2C2",
+          "af": 13
+        },
+        {
+          "signal": "GPIO_EXTI4",
+          "value": "GPIO_EXTI4"
+        }
+      ]
+    },
+    {
+      "pad": "PA4",
+      "number": 20,
+      "port": "GPIOA",
+      "pin": "GPIO_PIN_4",
+      "functions": [
+        {
+          "signal": "Reset_State",
+          "value": "-1"
+        },
+        {
+          "signal": "GPIO_Input",
+          "value": "GPIO_Input"
+        },
+        {
+          "signal": "GPIO_Output",
+          "value": "GPIO_Output"
+        },
+        {
+          "signal": "GPIO_Analog",
+          "value": "GPIO_Analog",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "SPI1_NSS",
+          "value": "GPIO_AF0_SPI1",
+          "af": 0
+        },
+        {
+          "signal": "I2S1_WS",
+          "value": "GPIO_AF0_I2S1",
+          "af": 0
+        },
+        {
+          "signal": "USART2_CK",
+          "value": "GPIO_AF1_USART2",
+          "af": 1
+        },
+        {
+          "signal": "TIM14_CH1",
+          "value": "GPIO_AF4_TIM14",
+          "af": 4
+        },
+        {
+          "signal": "EVENTOUT",
+          "value": "GPIO_AF7_EVENTOUT",
+          "af": 7
+        },
+        {
+          "signal": "SPI2_MOSI",
+          "value": "GPIO_AF8_SPI2",
+          "af": 8
+        },
+        {
+          "signal": "USART2_TX",
+          "value": "GPIO_AF9_USART2",
+          "af": 9
+        },
+        {
+          "signal": "PVD_OUT",
+          "value": "GPIO_AF12_PVD",
+          "af": 12
+        },
+        {
+          "signal": "GPIO_EXTI4",
+          "value": "GPIO_EXTI4"
+        },
+        {
+          "signal": "ADC1_IN4",
+          "value": "GPIO_ANALOG_ADC",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "DAC1_OUT1",
+          "value": "GPIO_ANALOG_DAC"
+        },
+        {
+          "signal": "COMP1_INP8",
+          "value": "GPIO_ANALOG_COMP1",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "COMP1_INN4",
+          "value": "GPIO_ANALOG_COMP1",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "COMP2_INP4",
+          "value": "GPIO_ANALOG_COMP2",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "LCD_SEG19",
+          "value": "GPIO_ANALOG_SEG19"
+        }
+      ]
+    },
+    {
+      "pad": "PA5",
+      "number": 21,
+      "port": "GPIOA",
+      "pin": "GPIO_PIN_5",
+      "functions": [
+        {
+          "signal": "Reset_State",
+          "value": "-1"
+        },
+        {
+          "signal": "GPIO_Input",
+          "value": "GPIO_Input"
+        },
+        {
+          "signal": "GPIO_Output",
+          "value": "GPIO_Output"
+        },
+        {
+          "signal": "GPIO_Analog",
+          "value": "GPIO_Analog",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "SPI1_SCK",
+          "value": "GPIO_AF0_SPI1",
+          "af": 0
+        },
+        {
+          "signal": "I2S1_CK",
+          "value": "GPIO_AF0_I2S1",
+          "af": 0
+        },
+        {
+          "signal": "TIM2_CH1",
+          "value": "GPIO_AF2_TIM2",
+          "af": 2
+        },
+        {
+          "signal": "TIM2_ETR",
+          "value": "GPIO_AF2_TIM2",
+          "af": 2
+        },
+        {
+          "signal": "EVENTOUT",
+          "value": "GPIO_AF7_EVENTOUT",
+          "af": 7
+        },
+        {
+          "signal": "USART3_TX",
+          "value": "GPIO_AF10_USART3",
+          "af": 10
+        },
+        {
+          "signal": "GPIO_EXTI5",
+          "value": "GPIO_EXTI5"
+        },
+        {
+          "signal": "ADC1_IN5",
+          "value": "GPIO_ANALOG_ADC",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "DAC1_OUT2",
+          "value": "GPIO_ANALOG_DAC"
+        },
+        {
+          "signal": "COMP1_INP9",
+          "value": "GPIO_ANALOG_COMP1",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "COMP1_INN5",
+          "value": "GPIO_ANALOG_COMP1",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "COMP2_INP5",
+          "value": "GPIO_ANALOG_COMP2",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "COMP3_INP0",
+          "value": "GPIO_ANALOG_COMP3",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "COMP3_INN0",
+          "value": "GPIO_ANALOG_COMP3",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "LCD_SEG18",
+          "value": "GPIO_ANALOG_SEG18"
+        },
+        {
+          "signal": "OPA2_OUT",
+          "value": "GPIO_ANALOG_OPA2",
+          "shareGroup": "analog_shared"
+        }
+      ]
+    },
+    {
+      "pad": "PA6",
+      "number": 22,
+      "port": "GPIOA",
+      "pin": "GPIO_PIN_6",
+      "functions": [
+        {
+          "signal": "Reset_State",
+          "value": "-1"
+        },
+        {
+          "signal": "GPIO_Input",
+          "value": "GPIO_Input"
+        },
+        {
+          "signal": "GPIO_Output",
+          "value": "GPIO_Output"
+        },
+        {
+          "signal": "GPIO_Analog",
+          "value": "GPIO_Analog",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "SPI1_MISO",
+          "value": "GPIO_AF0_SPI1",
+          "af": 0
+        },
+        {
+          "signal": "I2S1_MCK",
+          "value": "GPIO_AF0_I2S1",
+          "af": 0
+        },
+        {
+          "signal": "TIM3_CH1",
+          "value": "GPIO_AF1_TIM3",
+          "af": 1
+        },
+        {
+          "signal": "TIM1_BKIN",
+          "value": "GPIO_AF2_TIM1",
+          "af": 2
+        },
+        {
+          "signal": "USART3_CTS",
+          "value": "GPIO_AF4_USART3",
+          "af": 4
+        },
+        {
+          "signal": "TIM16_CH1",
+          "value": "GPIO_AF5_TIM16",
+          "af": 5
+        },
+        {
+          "signal": "EVENTOUT",
+          "value": "GPIO_AF6_EVENTOUT",
+          "af": 6
+        },
+        {
+          "signal": "COMP1_OUT",
+          "value": "GPIO_AF7_COMP1",
+          "af": 7,
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "GPIO_EXTI6",
+          "value": "GPIO_EXTI6"
+        },
+        {
+          "signal": "ADC1_IN6",
+          "value": "GPIO_ANALOG_ADC",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "COMP1_INP10",
+          "value": "GPIO_ANALOG_COMP1",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "COMP1_INN6",
+          "value": "GPIO_ANALOG_COMP1",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "OPA2_INN",
+          "value": "GPIO_ANALOG_OPA2",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "LCD_SEG17",
+          "value": "GPIO_ANALOG_SEG17"
+        }
+      ]
+    },
+    {
+      "pad": "PA7",
+      "number": 23,
+      "port": "GPIOA",
+      "pin": "GPIO_PIN_7",
+      "functions": [
+        {
+          "signal": "Reset_State",
+          "value": "-1"
+        },
+        {
+          "signal": "GPIO_Input",
+          "value": "GPIO_Input"
+        },
+        {
+          "signal": "GPIO_Output",
+          "value": "GPIO_Output"
+        },
+        {
+          "signal": "GPIO_Analog",
+          "value": "GPIO_Analog",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "SPI1_MOSI",
+          "value": "GPIO_AF0_SPI1",
+          "af": 0
+        },
+        {
+          "signal": "I2S1_SD",
+          "value": "GPIO_AF0_I2S1",
+          "af": 0
+        },
+        {
+          "signal": "TIM3_CH2",
+          "value": "GPIO_AF1_TIM3",
+          "af": 1
+        },
+        {
+          "signal": "TIM1_CH1N",
+          "value": "GPIO_AF2_TIM1",
+          "af": 2
+        },
+        {
+          "signal": "TIM14_CH1",
+          "value": "GPIO_AF4_TIM14",
+          "af": 4
+        },
+        {
+          "signal": "TIM17_CH1",
+          "value": "GPIO_AF5_TIM17",
+          "af": 5
+        },
+        {
+          "signal": "EVENTOUT",
+          "value": "GPIO_AF6_EVENTOUT",
+          "af": 6
+        },
+        {
+          "signal": "COMP2_OUT",
+          "value": "GPIO_AF7_COMP2",
+          "af": 7,
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "GPIO_EXTI7",
+          "value": "GPIO_EXTI7"
+        },
+        {
+          "signal": "ADC1_IN7",
+          "value": "GPIO_ANALOG_ADC",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "COMP1_INP11",
+          "value": "GPIO_ANALOG_COMP1",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "COMP1_INN7",
+          "value": "GPIO_ANALOG_COMP1",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "OPA2_INP",
+          "value": "GPIO_ANALOG_OPA2",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "LCD_SEG16",
+          "value": "GPIO_ANALOG_SEG16"
+        }
+      ]
+    },
+    {
+      "pad": "PC4",
+      "number": 24,
+      "port": "GPIOC",
+      "pin": "GPIO_PIN_4",
+      "functions": [
+        {
+          "signal": "Reset_State",
+          "value": "-1"
+        },
+        {
+          "signal": "GPIO_Input",
+          "value": "GPIO_Input"
+        },
+        {
+          "signal": "GPIO_Output",
+          "value": "GPIO_Output"
+        },
+        {
+          "signal": "GPIO_Analog",
+          "value": "GPIO_Analog",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "EVENTOUT",
+          "value": "GPIO_AF0_EVENTOUT",
+          "af": 0
+        },
+        {
+          "signal": "USART3_TX",
+          "value": "GPIO_AF1_USART3",
+          "af": 1
+        },
+        {
+          "signal": "COMP3_OUT",
+          "value": "GPIO_AF7_COMP3",
+          "af": 7,
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "SPI1_NSS",
+          "value": "GPIO_AF8_SPI1",
+          "af": 8
+        },
+        {
+          "signal": "I2S1_WS",
+          "value": "GPIO_AF8_I2S1",
+          "af": 8
+        },
+        {
+          "signal": "USART1_TX",
+          "value": "GPIO_AF9_USART1",
+          "af": 9
+        },
+        {
+          "signal": "TIM2_CH1",
+          "value": "GPIO_AF11_TIM2",
+          "af": 11
+        },
+        {
+          "signal": "TIM2_ETR",
+          "value": "GPIO_AF11_TIM2",
+          "af": 11
+        },
+        {
+          "signal": "IR_OUT",
+          "value": "GPIO_AF12_IR",
+          "af": 12
+        },
+        {
+          "signal": "GPIO_EXTI4",
+          "value": "GPIO_EXTI4"
+        },
+        {
+          "signal": "ADC1_IN14",
+          "value": "GPIO_ANALOG_ADC",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "COMP1_INN8",
+          "value": "GPIO_ANALOG_COMP1",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "LCD_SEG15",
+          "value": "GPIO_ANALOG_SEG15"
+        }
+      ]
+    },
+    {
+      "pad": "PC5",
+      "number": 25,
+      "port": "GPIOC",
+      "pin": "GPIO_PIN_5",
+      "functions": [
+        {
+          "signal": "Reset_State",
+          "value": "-1"
+        },
+        {
+          "signal": "GPIO_Input",
+          "value": "GPIO_Input"
+        },
+        {
+          "signal": "GPIO_Output",
+          "value": "GPIO_Output"
+        },
+        {
+          "signal": "GPIO_Analog",
+          "value": "GPIO_Analog",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "USART3_RX",
+          "value": "GPIO_AF1_USART3",
+          "af": 1
+        },
+        {
+          "signal": "SPI1_MOSI",
+          "value": "GPIO_AF8_SPI1",
+          "af": 8
+        },
+        {
+          "signal": "I2S1_SD",
+          "value": "GPIO_AF8_I2S1",
+          "af": 8
+        },
+        {
+          "signal": "USART1_RX",
+          "value": "GPIO_AF9_USART1",
+          "af": 9
+        },
+        {
+          "signal": "TIM2_CH2",
+          "value": "GPIO_AF11_TIM2",
+          "af": 11
+        },
+        {
+          "signal": "GPIO_EXTI5",
+          "value": "GPIO_EXTI5"
+        },
+        {
+          "signal": "ADC1_IN15",
+          "value": "GPIO_ANALOG_ADC",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "COMP1_INN9",
+          "value": "GPIO_ANALOG_COMP1",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "LCD_SEG14",
+          "value": "GPIO_ANALOG_SEG14"
+        }
+      ]
+    },
+    {
+      "pad": "PB0",
+      "number": 26,
+      "port": "GPIOB",
+      "pin": "GPIO_PIN_0",
+      "functions": [
+        {
+          "signal": "Reset_State",
+          "value": "-1"
+        },
+        {
+          "signal": "GPIO_Input",
+          "value": "GPIO_Input"
+        },
+        {
+          "signal": "GPIO_Output",
+          "value": "GPIO_Output"
+        },
+        {
+          "signal": "GPIO_Analog",
+          "value": "GPIO_Analog",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "EVENTOUT",
+          "value": "GPIO_AF0_EVENTOUT",
+          "af": 0
+        },
+        {
+          "signal": "TIM3_CH3",
+          "value": "GPIO_AF1_TIM3",
+          "af": 1
+        },
+        {
+          "signal": "TIM1_CH2N",
+          "value": "GPIO_AF2_TIM1",
+          "af": 2
+        },
+        {
+          "signal": "USART3_CK",
+          "value": "GPIO_AF4_USART3",
+          "af": 4
+        },
+        {
+          "signal": "COMP1_OUT",
+          "value": "GPIO_AF7_COMP1",
+          "af": 7,
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "SPI1_NSS",
+          "value": "GPIO_AF8_SPI1",
+          "af": 8
+        },
+        {
+          "signal": "I2S1_WS",
+          "value": "GPIO_AF8_I2S1",
+          "af": 8
+        },
+        {
+          "signal": "USART3_RX",
+          "value": "GPIO_AF10_USART3",
+          "af": 10
+        },
+        {
+          "signal": "GPIO_EXTI0",
+          "value": "GPIO_EXTI0"
+        },
+        {
+          "signal": "ADC1_IN8",
+          "value": "GPIO_ANALOG_ADC",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "COMP2_INN6",
+          "value": "GPIO_ANALOG_COMP2",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "LCD_SEG13",
+          "value": "GPIO_ANALOG_SEG13"
+        }
+      ]
+    },
+    {
+      "pad": "PB1",
+      "number": 27,
+      "port": "GPIOB",
+      "pin": "GPIO_PIN_1",
+      "functions": [
+        {
+          "signal": "Reset_State",
+          "value": "-1"
+        },
+        {
+          "signal": "GPIO_Input",
+          "value": "GPIO_Input"
+        },
+        {
+          "signal": "GPIO_Output",
+          "value": "GPIO_Output"
+        },
+        {
+          "signal": "GPIO_Analog",
+          "value": "GPIO_Analog",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "TIM14_CH1",
+          "value": "GPIO_AF0_TIM14",
+          "af": 0
+        },
+        {
+          "signal": "TIM3_CH4",
+          "value": "GPIO_AF1_TIM3",
+          "af": 1
+        },
+        {
+          "signal": "TIM1_CH3N",
+          "value": "GPIO_AF2_TIM1",
+          "af": 2
+        },
+        {
+          "signal": "USART3_RTS",
+          "value": "GPIO_AF4_USART3",
+          "af": 4
+        },
+        {
+          "signal": "EVENTOUT",
+          "value": "GPIO_AF7_EVENTOUT",
+          "af": 7
+        },
+        {
+          "signal": "COMP3_OUT",
+          "value": "GPIO_AF11_COMP3",
+          "af": 11,
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "GPIO_EXTI1",
+          "value": "GPIO_EXTI1"
+        },
+        {
+          "signal": "ADC1_IN9",
+          "value": "GPIO_ANALOG_ADC",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "COMP2_INP6",
+          "value": "GPIO_ANALOG_COMP2",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "COMP2_INN7",
+          "value": "GPIO_ANALOG_COMP2",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "COMP3_INP1",
+          "value": "GPIO_ANALOG_COMP3",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "COMP3_INN1",
+          "value": "GPIO_ANALOG_COMP3",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "LCD_SEG12",
+          "value": "GPIO_ANALOG_SEG12"
+        }
+      ]
+    },
+    {
+      "pad": "PB2",
+      "number": 28,
+      "port": "GPIOB",
+      "pin": "GPIO_PIN_2",
+      "functions": [
+        {
+          "signal": "Reset_State",
+          "value": "-1"
+        },
+        {
+          "signal": "GPIO_Input",
+          "value": "GPIO_Input"
+        },
+        {
+          "signal": "GPIO_Output",
+          "value": "GPIO_Output"
+        },
+        {
+          "signal": "GPIO_Analog",
+          "value": "GPIO_Analog",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "EVENTOUT",
+          "value": "GPIO_AF7_EVENTOUT",
+          "af": 7
+        },
+        {
+          "signal": "SPI2_MISO",
+          "value": "GPIO_AF8_SPI2",
+          "af": 8
+        },
+        {
+          "signal": "USART3_TX",
+          "value": "GPIO_AF10_USART3",
+          "af": 10
+        },
+        {
+          "signal": "GPIO_EXTI2",
+          "value": "GPIO_EXTI2"
+        },
+        {
+          "signal": "COMP2_INP7",
+          "value": "GPIO_ANALOG_COMP2",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "COMP2_INN8",
+          "value": "GPIO_ANALOG_COMP2",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "LCD_SEG11",
+          "value": "GPIO_ANALOG_SEG11"
+        }
+      ]
+    },
+    {
+      "pad": "PB10",
+      "number": 29,
+      "port": "GPIOB",
+      "pin": "GPIO_PIN_10",
+      "functions": [
+        {
+          "signal": "Reset_State",
+          "value": "-1"
+        },
+        {
+          "signal": "GPIO_Input",
+          "value": "GPIO_Input"
+        },
+        {
+          "signal": "GPIO_Output",
+          "value": "GPIO_Output"
+        },
+        {
+          "signal": "GPIO_Analog",
+          "value": "GPIO_Analog",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "I2C2_SCL",
+          "value": "GPIO_AF1_I2C2",
+          "af": 1
+        },
+        {
+          "signal": "TIM2_CH3",
+          "value": "GPIO_AF2_TIM2",
+          "af": 2
+        },
+        {
+          "signal": "USART3_TX",
+          "value": "GPIO_AF4_USART3",
+          "af": 4
+        },
+        {
+          "signal": "SPI2_SCK",
+          "value": "GPIO_AF5_SPI2",
+          "af": 5
+        },
+        {
+          "signal": "I2S2_CK",
+          "value": "GPIO_AF5_I2S2",
+          "af": 5
+        },
+        {
+          "signal": "COMP1_OUT",
+          "value": "GPIO_AF7_COMP1",
+          "af": 7,
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "USART2_RTS",
+          "value": "GPIO_AF9_USART2",
+          "af": 9
+        },
+        {
+          "signal": "I2C1_SCL",
+          "value": "GPIO_AF13_I2C1",
+          "af": 13
+        },
+        {
+          "signal": "GPIO_EXTI10",
+          "value": "GPIO_EXTI10"
+        },
+        {
+          "signal": "COMP2_INP8",
+          "value": "GPIO_ANALOG_COMP2",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "LCD_SEG10",
+          "value": "GPIO_ANALOG_SEG10"
+        }
+      ]
+    },
+    {
+      "pad": "PB11",
+      "number": 30,
+      "port": "GPIOB",
+      "pin": "GPIO_PIN_11",
+      "functions": [
+        {
+          "signal": "Reset_State",
+          "value": "-1"
+        },
+        {
+          "signal": "GPIO_Input",
+          "value": "GPIO_Input"
+        },
+        {
+          "signal": "GPIO_Output",
+          "value": "GPIO_Output"
+        },
+        {
+          "signal": "GPIO_Analog",
+          "value": "GPIO_Analog",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "EVENTOUT",
+          "value": "GPIO_AF0_EVENTOUT",
+          "af": 0
+        },
+        {
+          "signal": "I2C2_SDA",
+          "value": "GPIO_AF1_I2C2",
+          "af": 1
+        },
+        {
+          "signal": "TIM2_CH4",
+          "value": "GPIO_AF2_TIM2",
+          "af": 2
+        },
+        {
+          "signal": "USART3_RX",
+          "value": "GPIO_AF4_USART3",
+          "af": 4
+        },
+        {
+          "signal": "COMP2_OUT",
+          "value": "GPIO_AF7_COMP2",
+          "af": 7,
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "SPI2_MOSI",
+          "value": "GPIO_AF8_SPI2",
+          "af": 8
+        },
+        {
+          "signal": "USART2_CTS",
+          "value": "GPIO_AF9_USART2",
+          "af": 9
+        },
+        {
+          "signal": "I2C1_SDA",
+          "value": "GPIO_AF13_I2C1",
+          "af": 13
+        },
+        {
+          "signal": "GPIO_EXTI11",
+          "value": "GPIO_EXTI11"
+        },
+        {
+          "signal": "COMP3_INP2",
+          "value": "GPIO_ANALOG_COMP3",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "COMP3_INN2",
+          "value": "GPIO_ANALOG_COMP3",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "LCD_SEG9",
+          "value": "GPIO_ANALOG_SEG9"
+        }
+      ]
+    },
+    {
+      "pad": "Vss",
+      "number": 31
+    },
+    {
+      "pad": "Vcc",
+      "number": 32
+    },
+    {
+      "pad": "PB12",
+      "number": 33,
+      "port": "GPIOB",
+      "pin": "GPIO_PIN_12",
+      "functions": [
+        {
+          "signal": "Reset_State",
+          "value": "-1"
+        },
+        {
+          "signal": "GPIO_Input",
+          "value": "GPIO_Input"
+        },
+        {
+          "signal": "GPIO_Output",
+          "value": "GPIO_Output"
+        },
+        {
+          "signal": "GPIO_Analog",
+          "value": "GPIO_Analog",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "SPI2_NSS",
+          "value": "GPIO_AF0_SPI2",
+          "af": 0
+        },
+        {
+          "signal": "I2S2_WS",
+          "value": "GPIO_AF0_I2S2",
+          "af": 0
+        },
+        {
+          "signal": "EVENTOUT",
+          "value": "GPIO_AF1_EVENTOUT",
+          "af": 1
+        },
+        {
+          "signal": "TIM1_BKIN",
+          "value": "GPIO_AF2_TIM1",
+          "af": 2
+        },
+        {
+          "signal": "USART3_CK",
+          "value": "GPIO_AF4_USART3",
+          "af": 4
+        },
+        {
+          "signal": "TIM15_BKIN",
+          "value": "GPIO_AF5_TIM15",
+          "af": 5
+        },
+        {
+          "signal": "GPIO_EXTI12",
+          "value": "GPIO_EXTI12"
+        },
+        {
+          "signal": "COMP2_INN15",
+          "value": "GPIO_ANALOG_COMP2",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "OPA3_INN",
+          "value": "GPIO_ANALOG_OPA3",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "LCD_SEG8",
+          "value": "GPIO_ANALOG_SEG8"
+        }
+      ]
+    },
+    {
+      "pad": "PB13",
+      "number": 34,
+      "port": "GPIOB",
+      "pin": "GPIO_PIN_13",
+      "functions": [
+        {
+          "signal": "Reset_State",
+          "value": "-1"
+        },
+        {
+          "signal": "GPIO_Input",
+          "value": "GPIO_Input"
+        },
+        {
+          "signal": "GPIO_Output",
+          "value": "GPIO_Output"
+        },
+        {
+          "signal": "GPIO_Analog",
+          "value": "GPIO_Analog",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "SPI2_SCK",
+          "value": "GPIO_AF0_SPI2",
+          "af": 0
+        },
+        {
+          "signal": "I2S2_CK",
+          "value": "GPIO_AF0_I2S2",
+          "af": 0
+        },
+        {
+          "signal": "TIM1_CH1N",
+          "value": "GPIO_AF2_TIM1",
+          "af": 2
+        },
+        {
+          "signal": "USART3_CTS",
+          "value": "GPIO_AF4_USART3",
+          "af": 4
+        },
+        {
+          "signal": "I2C2_SCL",
+          "value": "GPIO_AF5_I2C2",
+          "af": 5
+        },
+        {
+          "signal": "EVENTOUT",
+          "value": "GPIO_AF7_EVENTOUT",
+          "af": 7
+        },
+        {
+          "signal": "RCC_MCO",
+          "value": "GPIO_AF9_MCO",
+          "af": 9,
+          "description": "MCO3"
+        },
+        {
+          "signal": "TIM15_CH1N",
+          "value": "GPIO_AF11_TIM15",
+          "af": 11
+        },
+        {
+          "signal": "I2C1_SCL",
+          "value": "GPIO_AF13_I2C1",
+          "af": 13
+        },
+        {
+          "signal": "GPIO_EXTI13",
+          "value": "GPIO_EXTI13"
+        },
+        {
+          "signal": "COMP2_INP10",
+          "value": "GPIO_ANALOG_COMP2",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "OPA3_INP",
+          "value": "GPIO_ANALOG_OPA3",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "LCD_SEG7",
+          "value": "GPIO_ANALOG_SEG7"
+        }
+      ]
+    },
+    {
+      "pad": "PB14",
+      "number": 35,
+      "port": "GPIOB",
+      "pin": "GPIO_PIN_14",
+      "functions": [
+        {
+          "signal": "Reset_State",
+          "value": "-1"
+        },
+        {
+          "signal": "GPIO_Input",
+          "value": "GPIO_Input"
+        },
+        {
+          "signal": "GPIO_Output",
+          "value": "GPIO_Output"
+        },
+        {
+          "signal": "GPIO_Analog",
+          "value": "GPIO_Analog",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "SPI2_MISO",
+          "value": "GPIO_AF0_SPI2",
+          "af": 0
+        },
+        {
+          "signal": "I2S2_MCK",
+          "value": "GPIO_AF0_I2S2",
+          "af": 0
+        },
+        {
+          "signal": "TIM15_CH1",
+          "value": "GPIO_AF1_TIM15",
+          "af": 1
+        },
+        {
+          "signal": "TIM1_CH2N",
+          "value": "GPIO_AF2_TIM1",
+          "af": 2
+        },
+        {
+          "signal": "USART3_RTS",
+          "value": "GPIO_AF4_USART3",
+          "af": 4
+        },
+        {
+          "signal": "I2C2_SDA",
+          "value": "GPIO_AF5_I2C2",
+          "af": 5
+        },
+        {
+          "signal": "EVENTOUT",
+          "value": "GPIO_AF7_EVENTOUT",
+          "af": 7
+        },
+        {
+          "signal": "I2C1_SDA",
+          "value": "GPIO_AF13_I2C1",
+          "af": 13
+        },
+        {
+          "signal": "GPIO_EXTI14",
+          "value": "GPIO_EXTI14"
+        },
+        {
+          "signal": "COMP2_INP11",
+          "value": "GPIO_ANALOG_COMP2",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "COMP3_INP3",
+          "value": "GPIO_ANALOG_COMP3",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "COMP3_INN3",
+          "value": "GPIO_ANALOG_COMP3",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "OPA3_OUT",
+          "value": "GPIO_ANALOG_OPA3",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "LCD_SEG6",
+          "value": "GPIO_ANALOG_SEG6"
+        }
+      ]
+    },
+    {
+      "pad": "PB15",
+      "number": 36,
+      "port": "GPIOB",
+      "pin": "GPIO_PIN_15",
+      "functions": [
+        {
+          "signal": "Reset_State",
+          "value": "-1"
+        },
+        {
+          "signal": "GPIO_Input",
+          "value": "GPIO_Input"
+        },
+        {
+          "signal": "GPIO_Output",
+          "value": "GPIO_Output"
+        },
+        {
+          "signal": "GPIO_Analog",
+          "value": "GPIO_Analog",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "SPI2_MOSI",
+          "value": "GPIO_AF0_SPI2",
+          "af": 0
+        },
+        {
+          "signal": "I2S2_SD",
+          "value": "GPIO_AF0_I2S2",
+          "af": 0
+        },
+        {
+          "signal": "TIM15_CH2",
+          "value": "GPIO_AF1_TIM15",
+          "af": 1
+        },
+        {
+          "signal": "TIM1_CH3N",
+          "value": "GPIO_AF2_TIM1",
+          "af": 2
+        },
+        {
+          "signal": "TIM15_CH1N",
+          "value": "GPIO_AF3_TIM15",
+          "af": 3
+        },
+        {
+          "signal": "EVENTOUT",
+          "value": "GPIO_AF7_EVENTOUT",
+          "af": 7
+        },
+        {
+          "signal": "GPIO_EXTI15",
+          "value": "GPIO_EXTI15"
+        },
+        {
+          "signal": "LCD_SEG5",
+          "value": "GPIO_ANALOG_SEG5"
+        }
+      ]
+    },
+    {
+      "pad": "PC6",
+      "number": 37,
+      "port": "GPIOC",
+      "pin": "GPIO_PIN_6",
+      "functions": [
+        {
+          "signal": "Reset_State",
+          "value": "-1"
+        },
+        {
+          "signal": "GPIO_Input",
+          "value": "GPIO_Input"
+        },
+        {
+          "signal": "GPIO_Output",
+          "value": "GPIO_Output"
+        },
+        {
+          "signal": "GPIO_Analog",
+          "value": "GPIO_Analog",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "TIM3_CH1",
+          "value": "GPIO_AF0_TIM3",
+          "af": 0
+        },
+        {
+          "signal": "SPI2_SCK",
+          "value": "GPIO_AF8_SPI2",
+          "af": 8
+        },
+        {
+          "signal": "I2S2_CK",
+          "value": "GPIO_AF8_I2S2",
+          "af": 8
+        },
+        {
+          "signal": "USART4_RX",
+          "value": "GPIO_AF10_USART4",
+          "af": 10
+        },
+        {
+          "signal": "TIM2_CH3",
+          "value": "GPIO_AF11_TIM2",
+          "af": 11
+        },
+        {
+          "signal": "GPIO_EXTI6",
+          "value": "GPIO_EXTI6"
+        },
+        {
+          "signal": "LCD_SEG4",
+          "value": "GPIO_ANALOG_SEG4"
+        }
+      ]
+    },
+    {
+      "pad": "PC7",
+      "number": 38,
+      "port": "GPIOC",
+      "pin": "GPIO_PIN_7",
+      "functions": [
+        {
+          "signal": "Reset_State",
+          "value": "-1"
+        },
+        {
+          "signal": "GPIO_Input",
+          "value": "GPIO_Input"
+        },
+        {
+          "signal": "GPIO_Output",
+          "value": "GPIO_Output"
+        },
+        {
+          "signal": "GPIO_Analog",
+          "value": "GPIO_Analog",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "TIM3_CH2",
+          "value": "GPIO_AF0_TIM3",
+          "af": 0
+        },
+        {
+          "signal": "SPI2_MISO",
+          "value": "GPIO_AF8_SPI2",
+          "af": 8
+        },
+        {
+          "signal": "I2S2_MCK",
+          "value": "GPIO_AF8_I2S2",
+          "af": 8
+        },
+        {
+          "signal": "USART4_TX",
+          "value": "GPIO_AF10_USART4",
+          "af": 10
+        },
+        {
+          "signal": "TIM2_CH4",
+          "value": "GPIO_AF11_TIM2",
+          "af": 11
+        },
+        {
+          "signal": "GPIO_EXTI7",
+          "value": "GPIO_EXTI7"
+        },
+        {
+          "signal": "COMP3_INN4",
+          "value": "GPIO_ANALOG_COMP3",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "LCD_SEG3",
+          "value": "GPIO_ANALOG_SEG3"
+        }
+      ]
+    },
+    {
+      "pad": "PC8",
+      "number": 39,
+      "port": "GPIOC",
+      "pin": "GPIO_PIN_8",
+      "functions": [
+        {
+          "signal": "Reset_State",
+          "value": "-1"
+        },
+        {
+          "signal": "GPIO_Input",
+          "value": "GPIO_Input"
+        },
+        {
+          "signal": "GPIO_Output",
+          "value": "GPIO_Output"
+        },
+        {
+          "signal": "GPIO_Analog",
+          "value": "GPIO_Analog",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "TIM3_CH3",
+          "value": "GPIO_AF0_TIM3",
+          "af": 0
+        },
+        {
+          "signal": "SPI2_MOSI",
+          "value": "GPIO_AF8_SPI2",
+          "af": 8
+        },
+        {
+          "signal": "I2S2_SD",
+          "value": "GPIO_AF8_I2S2",
+          "af": 8
+        },
+        {
+          "signal": "USART4_CTS",
+          "value": "GPIO_AF10_USART4",
+          "af": 10
+        },
+        {
+          "signal": "TIM1_CH1",
+          "value": "GPIO_AF11_TIM1",
+          "af": 11
+        },
+        {
+          "signal": "GPIO_EXTI8",
+          "value": "GPIO_EXTI8"
+        },
+        {
+          "signal": "LCD_SEG2",
+          "value": "GPIO_ANALOG_SEG2"
+        }
+      ]
+    },
+    {
+      "pad": "PC9",
+      "number": 40,
+      "port": "GPIOC",
+      "pin": "GPIO_PIN_9",
+      "functions": [
+        {
+          "signal": "Reset_State",
+          "value": "-1"
+        },
+        {
+          "signal": "GPIO_Input",
+          "value": "GPIO_Input"
+        },
+        {
+          "signal": "GPIO_Output",
+          "value": "GPIO_Output"
+        },
+        {
+          "signal": "GPIO_Analog",
+          "value": "GPIO_Analog",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "TIM3_CH4",
+          "value": "GPIO_AF0_TIM3",
+          "af": 0
+        },
+        {
+          "signal": "SPI2_NSS",
+          "value": "GPIO_AF8_SPI2",
+          "af": 8
+        },
+        {
+          "signal": "I2S2_WS",
+          "value": "GPIO_AF8_I2S2",
+          "af": 8
+        },
+        {
+          "signal": "I2S1_CKIN",
+          "value": "GPIO_AF9_I2S1",
+          "af": 9
+        },
+        {
+          "signal": "USART4_RTS",
+          "value": "GPIO_AF10_USART4",
+          "af": 10
+        },
+        {
+          "signal": "TIM1_CH2",
+          "value": "GPIO_AF11_TIM1",
+          "af": 11
+        },
+        {
+          "signal": "GPIO_EXTI9",
+          "value": "GPIO_EXTI9"
+        },
+        {
+          "signal": "LCD_SEG1",
+          "value": "GPIO_ANALOG_SEG1"
+        }
+      ]
+    },
+    {
+      "pad": "PA8",
+      "number": 41,
+      "port": "GPIOA",
+      "pin": "GPIO_PIN_8",
+      "functions": [
+        {
+          "signal": "Reset_State",
+          "value": "-1"
+        },
+        {
+          "signal": "GPIO_Input",
+          "value": "GPIO_Input"
+        },
+        {
+          "signal": "GPIO_Output",
+          "value": "GPIO_Output"
+        },
+        {
+          "signal": "GPIO_Analog",
+          "value": "GPIO_Analog",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "RCC_MCO",
+          "value": "GPIO_AF0_MCO",
+          "af": 0,
+          "description": "MCO1"
+        },
+        {
+          "signal": "USART1_CK",
+          "value": "GPIO_AF1_USART1",
+          "af": 1
+        },
+        {
+          "signal": "TIM1_CH1",
+          "value": "GPIO_AF2_TIM1",
+          "af": 2
+        },
+        {
+          "signal": "EVENTOUT",
+          "value": "GPIO_AF3_EVENTOUT",
+          "af": 3
+        },
+        {
+          "signal": "CTC_SYNC",
+          "value": "GPIO_AF4_CTC",
+          "af": 4
+        },
+        {
+          "signal": "SPI2_NSS",
+          "value": "GPIO_AF8_SPI2",
+          "af": 8
+        },
+        {
+          "signal": "USART1_TX",
+          "value": "GPIO_AF10_USART1",
+          "af": 10
+        },
+        {
+          "signal": "GPIO_EXTI8",
+          "value": "GPIO_EXTI8"
+        },
+        {
+          "signal": "LCD_COM0",
+          "value": "GPIO_ANALOG_COM0"
+        },
+        {
+          "signal": "OPA1_OUT",
+          "value": "GPIO_ANALOG_OPA1",
+          "shareGroup": "analog_shared"
+        }
+      ]
+    },
+    {
+      "pad": "PA9",
+      "number": 42,
+      "port": "GPIOA",
+      "pin": "GPIO_PIN_9",
+      "functions": [
+        {
+          "signal": "Reset_State",
+          "value": "-1"
+        },
+        {
+          "signal": "GPIO_Input",
+          "value": "GPIO_Input"
+        },
+        {
+          "signal": "GPIO_Output",
+          "value": "GPIO_Output"
+        },
+        {
+          "signal": "GPIO_Analog",
+          "value": "GPIO_Analog",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "TIM15_BKIN",
+          "value": "GPIO_AF0_TIM15",
+          "af": 0
+        },
+        {
+          "signal": "USART1_TX",
+          "value": "GPIO_AF1_USART1",
+          "af": 1
+        },
+        {
+          "signal": "TIM1_CH2",
+          "value": "GPIO_AF2_TIM1",
+          "af": 2
+        },
+        {
+          "signal": "I2C1_SCL",
+          "value": "GPIO_AF6_I2C1",
+          "af": 6
+        },
+        {
+          "signal": "EVENTOUT",
+          "value": "GPIO_AF7_EVENTOUT",
+          "af": 7
+        },
+        {
+          "signal": "SPI2_MISO",
+          "value": "GPIO_AF8_SPI2",
+          "af": 8
+        },
+        {
+          "signal": "RCC_MCO",
+          "value": "GPIO_AF9_MCO",
+          "af": 9,
+          "description": "MCO2"
+        },
+        {
+          "signal": "I2C2_SCL",
+          "value": "GPIO_AF13_I2C2",
+          "af": 13
+        },
+        {
+          "signal": "GPIO_EXTI9",
+          "value": "GPIO_EXTI9"
+        },
+        {
+          "signal": "LCD_COM1",
+          "value": "GPIO_ANALOG_COM1"
+        },
+        {
+          "signal": "OPA1_INP",
+          "value": "GPIO_ANALOG_OPA1",
+          "shareGroup": "analog_shared"
+        }
+      ]
+    },
+    {
+      "pad": "PA10",
+      "number": 43,
+      "port": "GPIOA",
+      "pin": "GPIO_PIN_10",
+      "functions": [
+        {
+          "signal": "Reset_State",
+          "value": "-1"
+        },
+        {
+          "signal": "GPIO_Input",
+          "value": "GPIO_Input"
+        },
+        {
+          "signal": "GPIO_Output",
+          "value": "GPIO_Output"
+        },
+        {
+          "signal": "GPIO_Analog",
+          "value": "GPIO_Analog",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "TIM17_BKIN",
+          "value": "GPIO_AF0_TIM17",
+          "af": 0
+        },
+        {
+          "signal": "USART1_RX",
+          "value": "GPIO_AF1_USART1",
+          "af": 1
+        },
+        {
+          "signal": "TIM1_CH3",
+          "value": "GPIO_AF2_TIM1",
+          "af": 2
+        },
+        {
+          "signal": "I2C1_SDA",
+          "value": "GPIO_AF6_I2C1",
+          "af": 6
+        },
+        {
+          "signal": "EVENTOUT",
+          "value": "GPIO_AF7_EVENTOUT",
+          "af": 7
+        },
+        {
+          "signal": "SPI2_MOSI",
+          "value": "GPIO_AF8_SPI2",
+          "af": 8
+        },
+        {
+          "signal": "I2C2_SDA",
+          "value": "GPIO_AF13_I2C2",
+          "af": 13
+        },
+        {
+          "signal": "GPIO_EXTI10",
+          "value": "GPIO_EXTI10"
+        },
+        {
+          "signal": "LCD_COM2",
+          "value": "GPIO_ANALOG_COM2"
+        },
+        {
+          "signal": "OPA1_INN",
+          "value": "GPIO_ANALOG_OPA1",
+          "shareGroup": "analog_shared"
+        }
+      ]
+    },
+    {
+      "pad": "PA11",
+      "number": 44,
+      "port": "GPIOA",
+      "pin": "GPIO_PIN_11",
+      "functions": [
+        {
+          "signal": "Reset_State",
+          "value": "-1"
+        },
+        {
+          "signal": "GPIO_Input",
+          "value": "GPIO_Input"
+        },
+        {
+          "signal": "GPIO_Output",
+          "value": "GPIO_Output"
+        },
+        {
+          "signal": "GPIO_Analog",
+          "value": "GPIO_Analog",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "EVENTOUT",
+          "value": "GPIO_AF0_EVENTOUT",
+          "af": 0
+        },
+        {
+          "signal": "USART1_CTS",
+          "value": "GPIO_AF1_USART1",
+          "af": 1
+        },
+        {
+          "signal": "TIM1_CH4",
+          "value": "GPIO_AF2_TIM1",
+          "af": 2
+        },
+        {
+          "signal": "CAN1_RX",
+          "value": "GPIO_AF4_CAN",
+          "af": 4
+        },
+        {
+          "signal": "COMP1_OUT",
+          "value": "GPIO_AF7_COMP1",
+          "af": 7,
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "SPI1_MISO",
+          "value": "GPIO_AF8_SPI1",
+          "af": 8
+        },
+        {
+          "signal": "I2S1_MCK",
+          "value": "GPIO_AF8_I2S1",
+          "af": 8
+        },
+        {
+          "signal": "TIM1_BKIN2",
+          "value": "GPIO_AF11_TIM1",
+          "af": 11
+        },
+        {
+          "signal": "GPIO_EXTI11",
+          "value": "GPIO_EXTI11"
+        },
+        {
+          "signal": "USB_DM",
+          "value": "GPIO_ANALOG_USB"
+        },
+        {
+          "signal": "LCD_SEG0",
+          "value": "GPIO_ANALOG_SEG0"
+        }
+      ]
+    },
+    {
+      "pad": "PA12",
+      "number": 45,
+      "port": "GPIOA",
+      "pin": "GPIO_PIN_12",
+      "functions": [
+        {
+          "signal": "Reset_State",
+          "value": "-1"
+        },
+        {
+          "signal": "GPIO_Input",
+          "value": "GPIO_Input"
+        },
+        {
+          "signal": "GPIO_Output",
+          "value": "GPIO_Output"
+        },
+        {
+          "signal": "GPIO_Analog",
+          "value": "GPIO_Analog",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "EVENTOUT",
+          "value": "GPIO_AF0_EVENTOUT",
+          "af": 0
+        },
+        {
+          "signal": "USART1_RTS",
+          "value": "GPIO_AF1_USART1",
+          "af": 1
+        },
+        {
+          "signal": "TIM1_ETR",
+          "value": "GPIO_AF2_TIM1",
+          "af": 2
+        },
+        {
+          "signal": "CAN1_TX",
+          "value": "GPIO_AF4_CAN",
+          "af": 4
+        },
+        {
+          "signal": "COMP2_OUT",
+          "value": "GPIO_AF7_COMP2",
+          "af": 7,
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "SPI1_MOSI",
+          "value": "GPIO_AF8_SPI1",
+          "af": 8
+        },
+        {
+          "signal": "I2S1_SD",
+          "value": "GPIO_AF8_I2S1",
+          "af": 8
+        },
+        {
+          "signal": "I2S1_CKIN",
+          "value": "GPIO_AF9_I2S1",
+          "af": 9
+        },
+        {
+          "signal": "GPIO_EXTI12",
+          "value": "GPIO_EXTI12"
+        },
+        {
+          "signal": "USB_DP",
+          "value": "GPIO_ANALOG_USB"
+        }
+      ]
+    },
+    {
+      "pad": "PA13",
+      "number": 46,
+      "port": "GPIOA",
+      "pin": "GPIO_PIN_13",
+      "functions": [
+        {
+          "signal": "Reset_State",
+          "value": "-1"
+        },
+        {
+          "signal": "GPIO_Input",
+          "value": "GPIO_Input"
+        },
+        {
+          "signal": "GPIO_Output",
+          "value": "GPIO_Output"
+        },
+        {
+          "signal": "GPIO_Analog",
+          "value": "GPIO_Analog",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "SWDIO",
+          "value": "GPIO_AF0_SWJ",
+          "af": 0
+        },
+        {
+          "signal": "IR_OUT",
+          "value": "GPIO_AF1_IR",
+          "af": 1
+        },
+        {
+          "signal": "EVENTOUT",
+          "value": "GPIO_AF7_EVENTOUT",
+          "af": 7
+        },
+        {
+          "signal": "USART1_RX",
+          "value": "GPIO_AF9_USART1",
+          "af": 9
+        },
+        {
+          "signal": "COMP3_OUT",
+          "value": "GPIO_AF11_COMP3",
+          "af": 11,
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "PVD_OUT",
+          "value": "GPIO_AF12_PVD",
+          "af": 12
+        },
+        {
+          "signal": "GPIO_EXTI13",
+          "value": "GPIO_EXTI13"
+        }
+      ]
+    },
+    {
+      "pad": "PF5",
+      "number": 47,
+      "port": "GPIOF",
+      "pin": "GPIO_PIN_5",
+      "functions": [
+        {
+          "signal": "Reset_State",
+          "value": "-1"
+        },
+        {
+          "signal": "GPIO_Input",
+          "value": "GPIO_Input"
+        },
+        {
+          "signal": "GPIO_Output",
+          "value": "GPIO_Output"
+        },
+        {
+          "signal": "GPIO_Analog",
+          "value": "GPIO_Analog",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "TIM1_BKIN2",
+          "value": "GPIO_AF2_TIM1",
+          "af": 2
+        },
+        {
+          "signal": "GPIO_EXTI5",
+          "value": "GPIO_EXTI5"
+        },
+        {
+          "signal": "RTC_OUT",
+          "value": "GPIO_ANALOG_RTC"
+        },
+        {
+          "signal": "LCD_COM3",
+          "value": "GPIO_ANALOG_COM3"
+        }
+      ]
+    },
+    {
+      "pad": "PF6",
+      "number": 48,
+      "port": "GPIOF",
+      "pin": "GPIO_PIN_6",
+      "functions": [
+        {
+          "signal": "Reset_State",
+          "value": "-1"
+        },
+        {
+          "signal": "GPIO_Input",
+          "value": "GPIO_Input"
+        },
+        {
+          "signal": "GPIO_Output",
+          "value": "GPIO_Output"
+        },
+        {
+          "signal": "GPIO_Analog",
+          "value": "GPIO_Analog",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "USART1_CTS",
+          "value": "GPIO_AF4_USART1",
+          "af": 4
+        },
+        {
+          "signal": "GPIO_EXTI6",
+          "value": "GPIO_EXTI6"
+        }
+      ]
+    },
+    {
+      "pad": "PA14",
+      "number": 49,
+      "port": "GPIOA",
+      "pin": "GPIO_PIN_14",
+      "functions": [
+        {
+          "signal": "Reset_State",
+          "value": "-1"
+        },
+        {
+          "signal": "GPIO_Input",
+          "value": "GPIO_Input"
+        },
+        {
+          "signal": "GPIO_Output",
+          "value": "GPIO_Output"
+        },
+        {
+          "signal": "GPIO_Analog",
+          "value": "GPIO_Analog",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "SWCLK",
+          "value": "GPIO_AF0_SWJ",
+          "af": 0
+        },
+        {
+          "signal": "USART2_TX",
+          "value": "GPIO_AF1_USART2",
+          "af": 1
+        },
+        {
+          "signal": "EVENTOUT",
+          "value": "GPIO_AF7_EVENTOUT",
+          "af": 7
+        },
+        {
+          "signal": "USART1_TX",
+          "value": "GPIO_AF9_USART1",
+          "af": 9
+        },
+        {
+          "signal": "PVD_OUT",
+          "value": "GPIO_AF12_PVD",
+          "af": 12
+        },
+        {
+          "signal": "GPIO_EXTI14",
+          "value": "GPIO_EXTI14"
+        }
+      ]
+    },
+    {
+      "pad": "PA15",
+      "number": 50,
+      "port": "GPIOA",
+      "pin": "GPIO_PIN_15",
+      "functions": [
+        {
+          "signal": "Reset_State",
+          "value": "-1"
+        },
+        {
+          "signal": "GPIO_Input",
+          "value": "GPIO_Input"
+        },
+        {
+          "signal": "GPIO_Output",
+          "value": "GPIO_Output"
+        },
+        {
+          "signal": "GPIO_Analog",
+          "value": "GPIO_Analog",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "SPI1_NSS",
+          "value": "GPIO_AF0_SPI1",
+          "af": 0
+        },
+        {
+          "signal": "I2S1_WS",
+          "value": "GPIO_AF0_I2S1",
+          "af": 0
+        },
+        {
+          "signal": "USART2_RX",
+          "value": "GPIO_AF1_USART2",
+          "af": 1
+        },
+        {
+          "signal": "TIM2_CH1",
+          "value": "GPIO_AF2_TIM2",
+          "af": 2
+        },
+        {
+          "signal": "TIM2_ETR",
+          "value": "GPIO_AF2_TIM2",
+          "af": 2
+        },
+        {
+          "signal": "EVENTOUT",
+          "value": "GPIO_AF3_EVENTOUT",
+          "af": 3
+        },
+        {
+          "signal": "USART4_RTS",
+          "value": "GPIO_AF4_USART4",
+          "af": 4
+        },
+        {
+          "signal": "EVENTOUT",
+          "value": "GPIO_AF7_EVENTOUT",
+          "af": 7
+        },
+        {
+          "signal": "USART3_RTS",
+          "value": "GPIO_AF10_USART3",
+          "af": 10
+        },
+        {
+          "signal": "GPIO_EXTI15",
+          "value": "GPIO_EXTI15"
+        }
+      ]
+    },
+    {
+      "pad": "PC10",
+      "number": 51,
+      "port": "GPIOC",
+      "pin": "GPIO_PIN_10",
+      "functions": [
+        {
+          "signal": "Reset_State",
+          "value": "-1"
+        },
+        {
+          "signal": "GPIO_Input",
+          "value": "GPIO_Input"
+        },
+        {
+          "signal": "GPIO_Output",
+          "value": "GPIO_Output"
+        },
+        {
+          "signal": "GPIO_Analog",
+          "value": "GPIO_Analog",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "USART4_TX",
+          "value": "GPIO_AF0_USART4",
+          "af": 0
+        },
+        {
+          "signal": "USART3_TX",
+          "value": "GPIO_AF1_USART3",
+          "af": 1
+        },
+        {
+          "signal": "TIM1_CH3",
+          "value": "GPIO_AF11_TIM1",
+          "af": 11
+        },
+        {
+          "signal": "GPIO_EXTI10",
+          "value": "GPIO_EXTI10"
+        },
+        {
+          "signal": "LCD_COM4",
+          "value": "GPIO_ANALOG_COM4"
+        },
+        {
+          "signal": "LCD_SEG39",
+          "value": "GPIO_ANALOG_SEG39"
+        }
+      ]
+    },
+    {
+      "pad": "PC11",
+      "number": 52,
+      "port": "GPIOC",
+      "pin": "GPIO_PIN_11",
+      "functions": [
+        {
+          "signal": "Reset_State",
+          "value": "-1"
+        },
+        {
+          "signal": "GPIO_Input",
+          "value": "GPIO_Input"
+        },
+        {
+          "signal": "GPIO_Output",
+          "value": "GPIO_Output"
+        },
+        {
+          "signal": "GPIO_Analog",
+          "value": "GPIO_Analog",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "USART4_RX",
+          "value": "GPIO_AF0_USART4",
+          "af": 0
+        },
+        {
+          "signal": "USART3_RX",
+          "value": "GPIO_AF1_USART3",
+          "af": 1
+        },
+        {
+          "signal": "TIM1_CH4",
+          "value": "GPIO_AF11_TIM1",
+          "af": 11
+        },
+        {
+          "signal": "GPIO_EXTI11",
+          "value": "GPIO_EXTI11"
+        },
+        {
+          "signal": "LCD_COM5",
+          "value": "GPIO_ANALOG_COM5"
+        },
+        {
+          "signal": "LCD_SEG38",
+          "value": "GPIO_ANALOG_SEG38"
+        }
+      ]
+    },
+    {
+      "pad": "PC12",
+      "number": 53,
+      "port": "GPIOC",
+      "pin": "GPIO_PIN_12",
+      "functions": [
+        {
+          "signal": "Reset_State",
+          "value": "-1"
+        },
+        {
+          "signal": "GPIO_Input",
+          "value": "GPIO_Input"
+        },
+        {
+          "signal": "GPIO_Output",
+          "value": "GPIO_Output"
+        },
+        {
+          "signal": "GPIO_Analog",
+          "value": "GPIO_Analog",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "USART4_CK",
+          "value": "GPIO_AF0_USART4",
+          "af": 0
+        },
+        {
+          "signal": "USART3_CK",
+          "value": "GPIO_AF1_USART3",
+          "af": 1
+        },
+        {
+          "signal": "TIM14_CH1",
+          "value": "GPIO_AF11_TIM14",
+          "af": 11
+        },
+        {
+          "signal": "GPIO_EXTI12",
+          "value": "GPIO_EXTI12"
+        },
+        {
+          "signal": "LCD_COM6",
+          "value": "GPIO_ANALOG_COM6"
+        },
+        {
+          "signal": "LCD_SEG37",
+          "value": "GPIO_ANALOG_SEG37"
+        }
+      ]
+    },
+    {
+      "pad": "PF7",
+      "number": 54,
+      "port": "GPIOF",
+      "pin": "GPIO_PIN_7",
+      "functions": [
+        {
+          "signal": "Reset_State",
+          "value": "-1"
+        },
+        {
+          "signal": "GPIO_Input",
+          "value": "GPIO_Input"
+        },
+        {
+          "signal": "GPIO_Output",
+          "value": "GPIO_Output"
+        },
+        {
+          "signal": "GPIO_Analog",
+          "value": "GPIO_Analog",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "TIM3_ETR",
+          "value": "GPIO_AF0_TIM3",
+          "af": 0
+        },
+        {
+          "signal": "USART3_RTS",
+          "value": "GPIO_AF1_USART3",
+          "af": 1
+        },
+        {
+          "signal": "TIM1_CH1N",
+          "value": "GPIO_AF11_TIM1",
+          "af": 11
+        },
+        {
+          "signal": "GPIO_EXTI7",
+          "value": "GPIO_EXTI7"
+        },
+        {
+          "signal": "LCD_COM7",
+          "value": "GPIO_ANALOG_COM7"
+        },
+        {
+          "signal": "LCD_SEG36",
+          "value": "GPIO_ANALOG_SEG36"
+        }
+      ]
+    },
+    {
+      "pad": "PB3",
+      "number": 55,
+      "port": "GPIOB",
+      "pin": "GPIO_PIN_3",
+      "functions": [
+        {
+          "signal": "Reset_State",
+          "value": "-1"
+        },
+        {
+          "signal": "GPIO_Input",
+          "value": "GPIO_Input"
+        },
+        {
+          "signal": "GPIO_Output",
+          "value": "GPIO_Output"
+        },
+        {
+          "signal": "GPIO_Analog",
+          "value": "GPIO_Analog",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "SPI1_SCK",
+          "value": "GPIO_AF0_SPI1",
+          "af": 0
+        },
+        {
+          "signal": "I2S1_CK",
+          "value": "GPIO_AF0_I2S1",
+          "af": 0
+        },
+        {
+          "signal": "EVENTOUT",
+          "value": "GPIO_AF1_EVENTOUT",
+          "af": 1
+        },
+        {
+          "signal": "TIM2_CH2",
+          "value": "GPIO_AF2_TIM2",
+          "af": 2
+        },
+        {
+          "signal": "USART1_RTS",
+          "value": "GPIO_AF4_USART1",
+          "af": 4
+        },
+        {
+          "signal": "EVENTOUT",
+          "value": "GPIO_AF7_EVENTOUT",
+          "af": 7
+        },
+        {
+          "signal": "TIM1_CH2",
+          "value": "GPIO_AF11_TIM1",
+          "af": 11
+        },
+        {
+          "signal": "GPIO_EXTI3",
+          "value": "GPIO_EXTI3"
+        },
+        {
+          "signal": "COMP2_INN9",
+          "value": "GPIO_ANALOG_COMP2",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "LCD_SEG35",
+          "value": "GPIO_ANALOG_SEG35"
+        },
+        {
+          "signal": "LCD_VLCDH",
+          "value": "GPIO_ANALOG_VLCDH"
+        }
+      ]
+    },
+    {
+      "pad": "PB4",
+      "number": 56,
+      "port": "GPIOB",
+      "pin": "GPIO_PIN_4",
+      "functions": [
+        {
+          "signal": "Reset_State",
+          "value": "-1"
+        },
+        {
+          "signal": "GPIO_Input",
+          "value": "GPIO_Input"
+        },
+        {
+          "signal": "GPIO_Output",
+          "value": "GPIO_Output"
+        },
+        {
+          "signal": "GPIO_Analog",
+          "value": "GPIO_Analog",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "SPI1_MISO",
+          "value": "GPIO_AF0_SPI1",
+          "af": 0
+        },
+        {
+          "signal": "I2S1_MCK",
+          "value": "GPIO_AF0_I2S1",
+          "af": 0
+        },
+        {
+          "signal": "TIM3_CH1",
+          "value": "GPIO_AF1_TIM3",
+          "af": 1
+        },
+        {
+          "signal": "EVENTOUT",
+          "value": "GPIO_AF2_EVENTOUT",
+          "af": 2
+        },
+        {
+          "signal": "USART1_CTS",
+          "value": "GPIO_AF4_USART1",
+          "af": 4
+        },
+        {
+          "signal": "TIM17_BKIN",
+          "value": "GPIO_AF5_TIM17",
+          "af": 5
+        },
+        {
+          "signal": "TIM1_CH2N",
+          "value": "GPIO_AF11_TIM1",
+          "af": 11
+        },
+        {
+          "signal": "USART1_CK",
+          "value": "GPIO_AF13_USART1",
+          "af": 13
+        },
+        {
+          "signal": "GPIO_EXTI4",
+          "value": "GPIO_EXTI4"
+        },
+        {
+          "signal": "COMP1_INP12",
+          "value": "GPIO_ANALOG_COMP1",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "COMP2_INP12",
+          "value": "GPIO_ANALOG_COMP2",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "LCD_SEG34",
+          "value": "GPIO_ANALOG_SEG34"
+        },
+        {
+          "signal": "LCD_VLCD3",
+          "value": "GPIO_ANALOG_VLCD3"
+        }
+      ]
+    },
+    {
+      "pad": "PB5",
+      "number": 57,
+      "port": "GPIOB",
+      "pin": "GPIO_PIN_5",
+      "functions": [
+        {
+          "signal": "Reset_State",
+          "value": "-1"
+        },
+        {
+          "signal": "GPIO_Input",
+          "value": "GPIO_Input"
+        },
+        {
+          "signal": "GPIO_Output",
+          "value": "GPIO_Output"
+        },
+        {
+          "signal": "GPIO_Analog",
+          "value": "GPIO_Analog",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "SPI1_MOSI",
+          "value": "GPIO_AF0_SPI1",
+          "af": 0
+        },
+        {
+          "signal": "I2S1_SD",
+          "value": "GPIO_AF0_I2S1",
+          "af": 0
+        },
+        {
+          "signal": "TIM3_CH2",
+          "value": "GPIO_AF1_TIM3",
+          "af": 1
+        },
+        {
+          "signal": "TIM16_BKIN",
+          "value": "GPIO_AF2_TIM16",
+          "af": 2
+        },
+        {
+          "signal": "I2C1_SMBA",
+          "value": "GPIO_AF3_I2C1",
+          "af": 3
+        },
+        {
+          "signal": "USART1_CK",
+          "value": "GPIO_AF4_USART1",
+          "af": 4
+        },
+        {
+          "signal": "COMP2_OUT",
+          "value": "GPIO_AF7_COMP2",
+          "af": 7,
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "USART1_RTS",
+          "value": "GPIO_AF9_USART1",
+          "af": 9
+        },
+        {
+          "signal": "TIM1_CH3N",
+          "value": "GPIO_AF11_TIM1",
+          "af": 11
+        },
+        {
+          "signal": "USART1_TX",
+          "value": "GPIO_AF13_USART1",
+          "af": 13
+        },
+        {
+          "signal": "GPIO_EXTI5",
+          "value": "GPIO_EXTI5"
+        },
+        {
+          "signal": "COMP1_INP13",
+          "value": "GPIO_ANALOG_COMP1",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "LCD_SEG33",
+          "value": "GPIO_ANALOG_SEG33"
+        },
+        {
+          "signal": "LCD_VLCD2",
+          "value": "GPIO_ANALOG_VLCD2"
+        }
+      ]
+    },
+    {
+      "pad": "PB6",
+      "number": 58,
+      "port": "GPIOB",
+      "pin": "GPIO_PIN_6",
+      "functions": [
+        {
+          "signal": "Reset_State",
+          "value": "-1"
+        },
+        {
+          "signal": "GPIO_Input",
+          "value": "GPIO_Input"
+        },
+        {
+          "signal": "GPIO_Output",
+          "value": "GPIO_Output"
+        },
+        {
+          "signal": "GPIO_Analog",
+          "value": "GPIO_Analog",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "USART1_TX",
+          "value": "GPIO_AF0_USART1",
+          "af": 0
+        },
+        {
+          "signal": "I2C1_SCL",
+          "value": "GPIO_AF1_I2C1",
+          "af": 1
+        },
+        {
+          "signal": "TIM16_CH1N",
+          "value": "GPIO_AF2_TIM16",
+          "af": 2
+        },
+        {
+          "signal": "EVENTOUT",
+          "value": "GPIO_AF7_EVENTOUT",
+          "af": 7
+        },
+        {
+          "signal": "SPI2_MISO",
+          "value": "GPIO_AF8_SPI2",
+          "af": 8
+        },
+        {
+          "signal": "USART3_CTS",
+          "value": "GPIO_AF10_USART3",
+          "af": 10
+        },
+        {
+          "signal": "TIM1_CH3",
+          "value": "GPIO_AF11_TIM1",
+          "af": 11
+        },
+        {
+          "signal": "I2C2_SCL",
+          "value": "GPIO_AF13_I2C2",
+          "af": 13
+        },
+        {
+          "signal": "GPIO_EXTI6",
+          "value": "GPIO_EXTI6"
+        },
+        {
+          "signal": "COMP1_INP14",
+          "value": "GPIO_ANALOG_COMP1",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "COMP2_INP14",
+          "value": "GPIO_ANALOG_COMP2",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "LCD_SEG32",
+          "value": "GPIO_ANALOG_SEG32"
+        },
+        {
+          "signal": "LCD_VLCD1",
+          "value": "GPIO_ANALOG_VLCD1"
+        }
+      ]
+    },
+    {
+      "pad": "PB7",
+      "number": 59,
+      "port": "GPIOB",
+      "pin": "GPIO_PIN_7",
+      "functions": [
+        {
+          "signal": "Reset_State",
+          "value": "-1"
+        },
+        {
+          "signal": "GPIO_Input",
+          "value": "GPIO_Input"
+        },
+        {
+          "signal": "GPIO_Output",
+          "value": "GPIO_Output"
+        },
+        {
+          "signal": "GPIO_Analog",
+          "value": "GPIO_Analog",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "USART1_RX",
+          "value": "GPIO_AF0_USART1",
+          "af": 0
+        },
+        {
+          "signal": "I2C1_SDA",
+          "value": "GPIO_AF1_I2C1",
+          "af": 1
+        },
+        {
+          "signal": "TIM17_CH1N",
+          "value": "GPIO_AF2_TIM17",
+          "af": 2
+        },
+        {
+          "signal": "USART4_CTS",
+          "value": "GPIO_AF4_USART4",
+          "af": 4
+        },
+        {
+          "signal": "EVENTOUT",
+          "value": "GPIO_AF7_EVENTOUT",
+          "af": 7
+        },
+        {
+          "signal": "SPI2_MOSI",
+          "value": "GPIO_AF8_SPI2",
+          "af": 8
+        },
+        {
+          "signal": "TIM1_CH1",
+          "value": "GPIO_AF11_TIM1",
+          "af": 11
+        },
+        {
+          "signal": "I2C2_SDA",
+          "value": "GPIO_AF13_I2C2",
+          "af": 13
+        },
+        {
+          "signal": "GPIO_EXTI7",
+          "value": "GPIO_EXTI7"
+        },
+        {
+          "signal": "PVD_IN",
+          "value": "GPIO_ANALOG_PVD"
+        },
+        {
+          "signal": "COMP2_INP15",
+          "value": "GPIO_ANALOG_COMP2",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "LCD_SEG31",
+          "value": "GPIO_ANALOG_SEG31"
+        }
+      ]
+    },
+    {
+      "pad": "PF8",
+      "number": 60,
+      "port": "GPIOF",
+      "pin": "GPIO_PIN_8",
+      "functions": [
+        {
+          "signal": "Reset_State",
+          "value": "-1"
+        },
+        {
+          "signal": "GPIO_Input",
+          "value": "GPIO_Input"
+        },
+        {
+          "signal": "GPIO_Output",
+          "value": "GPIO_Output"
+        },
+        {
+          "signal": "GPIO_Analog",
+          "value": "GPIO_Analog",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "GPIO_EXTI8",
+          "value": "GPIO_EXTI8"
+        },
+        {
+          "signal": "LCD_SEG30",
+          "value": "GPIO_ANALOG_SEG30"
+        },
+        {
+          "signal": "BOOT0",
+          "value": "-2"
+        }
+      ]
+    },
+    {
+      "pad": "PB8",
+      "number": 61,
+      "port": "GPIOB",
+      "pin": "GPIO_PIN_8",
+      "functions": [
+        {
+          "signal": "Reset_State",
+          "value": "-1"
+        },
+        {
+          "signal": "GPIO_Input",
+          "value": "GPIO_Input"
+        },
+        {
+          "signal": "GPIO_Output",
+          "value": "GPIO_Output"
+        },
+        {
+          "signal": "GPIO_Analog",
+          "value": "GPIO_Analog",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "I2C1_SCL",
+          "value": "GPIO_AF1_I2C1",
+          "af": 1
+        },
+        {
+          "signal": "TIM16_CH1",
+          "value": "GPIO_AF2_TIM16",
+          "af": 2
+        },
+        {
+          "signal": "CAN1_RX",
+          "value": "GPIO_AF4_CAN",
+          "af": 4
+        },
+        {
+          "signal": "EVENTOUT",
+          "value": "GPIO_AF7_EVENTOUT",
+          "af": 7
+        },
+        {
+          "signal": "SPI2_SCK",
+          "value": "GPIO_AF8_SPI2",
+          "af": 8
+        },
+        {
+          "signal": "USART1_TX",
+          "value": "GPIO_AF9_USART1",
+          "af": 9
+        },
+        {
+          "signal": "USART3_TX",
+          "value": "GPIO_AF10_USART3",
+          "af": 10
+        },
+        {
+          "signal": "TIM15_BKIN",
+          "value": "GPIO_AF11_TIM15",
+          "af": 11
+        },
+        {
+          "signal": "I2C2_SCL",
+          "value": "GPIO_AF13_I2C2",
+          "af": 13
+        },
+        {
+          "signal": "TIM1_CH1N",
+          "value": "GPIO_AF14_TIM1",
+          "af": 14
+        },
+        {
+          "signal": "GPIO_EXTI8",
+          "value": "GPIO_EXTI8"
+        },
+        {
+          "signal": "LCD_SEG29",
+          "value": "GPIO_ANALOG_SEG29"
+        }
+      ]
+    },
+    {
+      "pad": "PB9",
+      "number": 62,
+      "port": "GPIOB",
+      "pin": "GPIO_PIN_9",
+      "functions": [
+        {
+          "signal": "Reset_State",
+          "value": "-1"
+        },
+        {
+          "signal": "GPIO_Input",
+          "value": "GPIO_Input"
+        },
+        {
+          "signal": "GPIO_Output",
+          "value": "GPIO_Output"
+        },
+        {
+          "signal": "GPIO_Analog",
+          "value": "GPIO_Analog",
+          "shareGroup": "analog_shared"
+        },
+        {
+          "signal": "IR_OUT",
+          "value": "GPIO_AF0_IR",
+          "af": 0
+        },
+        {
+          "signal": "I2C1_SDA",
+          "value": "GPIO_AF1_I2C1",
+          "af": 1
+        },
+        {
+          "signal": "TIM17_CH1",
+          "value": "GPIO_AF2_TIM17",
+          "af": 2
+        },
+        {
+          "signal": "EVENTOUT",
+          "value": "GPIO_AF3_EVENTOUT",
+          "af": 3
+        },
+        {
+          "signal": "CAN1_TX",
+          "value": "GPIO_AF4_CAN",
+          "af": 4
+        },
+        {
+          "signal": "SPI2_NSS",
+          "value": "GPIO_AF5_SPI2",
+          "af": 5
+        },
+        {
+          "signal": "I2S2_WS",
+          "value": "GPIO_AF5_I2S2",
+          "af": 5
+        },
+        {
+          "signal": "USART1_RX",
+          "value": "GPIO_AF9_USART1",
+          "af": 9
+        },
+        {
+          "signal": "USART3_RX",
+          "value": "GPIO_AF10_USART3",
+          "af": 10
+        },
+        {
+          "signal": "I2C2_SDA",
+          "value": "GPIO_AF13_I2C2",
+          "af": 13
+        },
+        {
+          "signal": "GPIO_EXTI9",
+          "value": "GPIO_EXTI9"
+        },
+        {
+          "signal": "LCD_SEG28",
+          "value": "GPIO_ANALOG_SEG28"
+        }
+      ]
+    },
+    {
+      "pad": "Vss",
+      "number": 63
+    },
+    {
+      "pad": "Vcc",
+      "number": 64
+    }
+  ]
+}

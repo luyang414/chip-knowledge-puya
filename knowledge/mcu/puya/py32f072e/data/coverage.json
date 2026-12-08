@@ -1,0 +1,340 @@
+{
+  "format": "mcu-coverage-sample/1",
+  "series": "PY32F072E",
+  "items": [
+    {
+      "ipType": "USART",
+      "status": "partial",
+      "parts": [
+        "PY32F072C1BT7-E",
+        "PY32F072C1BU7-E",
+        "PY32F072K3BU7-E",
+        "PY32F072R1BT7-E"
+      ],
+      "scope": "USART1–4 instances, parameters, pins, NVIC, DMA and RCC gate/path",
+      "gaps": []
+    },
+    {
+      "ipType": "ADC",
+      "status": "partial",
+      "parts": [
+        "PY32F072C1BT7-E",
+        "PY32F072C1BU7-E",
+        "PY32F072K3BU7-E",
+        "PY32F072R1BT7-E"
+      ],
+      "scope": "ADC1 regular single-channel software-trigger sampling and regular analog watchdog for external channels; parameters, package pins, RCC gate/path and guide are exported",
+      "gaps": [
+        "Injected conversions and injected watchdog, scan/multi-rank, continuous/discontinuous conversion and external trigger sources are not covered",
+        "Internal channels (VREFINT, VCCA, DAC1/2, OPA1-3, temperature sensor) are not covered",
+        "No board-level accuracy, calibration or build record for this ADC slice is included"
+      ]
+    },
+    {
+      "ipType": "SPI",
+      "status": "partial",
+      "parts": [
+        "PY32F072C1BT7-E",
+        "PY32F072C1BU7-E",
+        "PY32F072K3BU7-E",
+        "PY32F072R1BT7-E"
+      ],
+      "scope": "SPI1/2 master modes, 8/16-bit framing, CPOL/CPHA, software or hardware NSS and PCLK prescaler; parameters, package pins, RCC gate/path and guide are exported",
+      "gaps": [
+        "Slave modes, multi-master arbitration and full timing validation are not covered",
+        "IRQ vectors and DMA request mappings are exported; interrupt, DMA and CRC transfer flows are not behaviorally validated",
+        "No board-level timing, build or external-slave validation is included"
+      ]
+    },
+    {
+      "ipType": "I2C",
+      "status": "partial",
+      "parts": [
+        "PY32F072C1BT7-E",
+        "PY32F072C1BU7-E",
+        "PY32F072K3BU7-E",
+        "PY32F072R1BT7-E"
+      ],
+      "scope": "I2C1/2 basic mode, Standard/Fast speed, 7/10-bit addressing and master transfers; parameters, package pins, RCC gate/path and guide are exported",
+      "gaps": [
+        "Slave mode, SMBus, wakeup and multi-master arbitration are not covered",
+        "IRQ vectors and DMA request mappings are exported; interrupt, DMA and full bus timing are not behaviorally validated",
+        "No board-level pull-up, bus-capacitance or build record is included"
+      ]
+    },
+    {
+      "ipType": "TIM",
+      "status": "partial",
+      "parts": [
+        "PY32F072C1BT7-E",
+        "PY32F072C1BU7-E",
+        "PY32F072K3BU7-E",
+        "PY32F072R1BT7-E"
+      ],
+      "scope": "TIM1/2/3/6/7/14/15/16/17 parameter definitions split by advanced/general/basic profile; validated baseline is internal-clock timebase and counter settings; RCC gate/path and guide are exported",
+      "gaps": [
+        "Output compare, PWM, input capture, encoder and combined channel modes are not behaviorally validated",
+        "Slave/trigger/break/dead-time, DMA and interrupt event configuration are not behaviorally validated",
+        "No board-level waveform, build or timing validation is included"
+      ]
+    },
+    {
+      "ipType": "PVD",
+      "status": "partial",
+      "parts": [
+        "PY32F072C1BT7-E",
+        "PY32F072C1BU7-E",
+        "PY32F072K3BU7-E",
+        "PY32F072R1BT7-E"
+      ],
+      "scope": "PVD: Instance and static parameter definitions, with available pin, IRQ, DMA and RCC queries and a guide to the bundled SDK.",
+      "gaps": [
+        "This coverage entry describes query data and SDK references. Build and board behavior need verification in the target project."
+      ]
+    },
+    {
+      "ipType": "CTC",
+      "status": "partial",
+      "parts": [
+        "PY32F072C1BT7-E",
+        "PY32F072C1BU7-E",
+        "PY32F072K3BU7-E",
+        "PY32F072R1BT7-E"
+      ],
+      "scope": "CTC: Instance and static parameter definitions, with available pin, IRQ, DMA and RCC queries and a guide to the bundled SDK.",
+      "gaps": [
+        "This coverage entry describes query data and SDK references. Build and board behavior need verification in the target project.",
+        "For conditions and ranges outside the query scope, consult the bundled reference manual and the SDK for the selected mode."
+      ]
+    },
+    {
+      "ipType": "IWDG",
+      "status": "partial",
+      "parts": [
+        "PY32F072C1BT7-E",
+        "PY32F072C1BU7-E",
+        "PY32F072K3BU7-E",
+        "PY32F072R1BT7-E"
+      ],
+      "scope": "IWDG: Instance and static parameter definitions, with available pin, IRQ, DMA and RCC queries and a guide to the bundled SDK.",
+      "gaps": [
+        "This coverage entry describes query data and SDK references. Build and board behavior need verification in the target project."
+      ]
+    },
+    {
+      "ipType": "WWDG",
+      "status": "partial",
+      "parts": [
+        "PY32F072C1BT7-E",
+        "PY32F072C1BU7-E",
+        "PY32F072K3BU7-E",
+        "PY32F072R1BT7-E"
+      ],
+      "scope": "WWDG: Instance and static parameter definitions, with available pin, IRQ, DMA and RCC queries and a guide to the bundled SDK.",
+      "gaps": [
+        "This coverage entry describes query data and SDK references. Build and board behavior need verification in the target project."
+      ]
+    },
+    {
+      "ipType": "CAN",
+      "status": "partial",
+      "parts": [
+        "PY32F072C1BT7-E",
+        "PY32F072C1BU7-E",
+        "PY32F072K3BU7-E",
+        "PY32F072R1BT7-E"
+      ],
+      "scope": "CAN1: Instance and static parameter definitions, with available pin, IRQ, DMA and RCC queries and a guide to the bundled SDK.",
+      "gaps": [
+        "This coverage entry describes query data and SDK references. Build and board behavior need verification in the target project.",
+        "For conditions and ranges outside the query scope, consult the bundled reference manual and the SDK for the selected mode."
+      ]
+    },
+    {
+      "ipType": "USB",
+      "status": "partial",
+      "parts": [
+        "PY32F072C1BT7-E",
+        "PY32F072C1BU7-E",
+        "PY32F072K3BU7-E",
+        "PY32F072R1BT7-E"
+      ],
+      "scope": "USB: Instance and static parameter definitions, with available pin, IRQ, DMA and RCC queries and a guide to the bundled SDK.",
+      "gaps": [
+        "This coverage entry describes query data and SDK references. Build and board behavior need verification in the target project."
+      ]
+    },
+    {
+      "ipType": "LPTIM",
+      "status": "partial",
+      "parts": [
+        "PY32F072C1BT7-E",
+        "PY32F072C1BU7-E",
+        "PY32F072K3BU7-E",
+        "PY32F072R1BT7-E"
+      ],
+      "scope": "LPTIM: Instance and static parameter definitions, with available pin, IRQ, DMA and RCC queries and a guide to the bundled SDK.",
+      "gaps": [
+        "This coverage entry describes query data and SDK references. Build and board behavior need verification in the target project."
+      ]
+    },
+    {
+      "ipType": "RTC",
+      "status": "partial",
+      "parts": [
+        "PY32F072C1BT7-E",
+        "PY32F072C1BU7-E",
+        "PY32F072K3BU7-E",
+        "PY32F072R1BT7-E"
+      ],
+      "scope": "RTC: Instance and static parameter definitions, with available pin, IRQ, DMA and RCC queries and a guide to the bundled SDK.",
+      "gaps": [
+        "This coverage entry describes query data and SDK references. Build and board behavior need verification in the target project.",
+        "For conditions and ranges outside the query scope, consult the bundled reference manual and the SDK for the selected mode."
+      ]
+    },
+    {
+      "ipType": "COMP",
+      "status": "partial",
+      "parts": [
+        "PY32F072C1BT7-E",
+        "PY32F072C1BU7-E",
+        "PY32F072K3BU7-E",
+        "PY32F072R1BT7-E"
+      ],
+      "scope": "COMP1, COMP2, COMP3: Instance and static parameter definitions, with available pin, IRQ, DMA and RCC queries and a guide to the bundled SDK.",
+      "gaps": [
+        "This coverage entry describes query data and SDK references. Build and board behavior need verification in the target project.",
+        "For conditions and ranges outside the query scope, consult the bundled reference manual and the SDK for the selected mode."
+      ]
+    },
+    {
+      "ipType": "OPA",
+      "status": "partial",
+      "parts": [
+        "PY32F072C1BT7-E",
+        "PY32F072C1BU7-E",
+        "PY32F072K3BU7-E",
+        "PY32F072R1BT7-E"
+      ],
+      "scope": "OPA1, OPA2, OPA3: Instance and static parameter definitions, with available pin, IRQ, DMA and RCC queries and a guide to the bundled SDK.",
+      "gaps": [
+        "This coverage entry describes query data and SDK references. Build and board behavior need verification in the target project.",
+        "OPA3 is not declared in the QFN32 configuration."
+      ]
+    },
+    {
+      "ipType": "DAC",
+      "status": "partial",
+      "parts": [
+        "PY32F072C1BT7-E",
+        "PY32F072C1BU7-E",
+        "PY32F072K3BU7-E",
+        "PY32F072R1BT7-E"
+      ],
+      "scope": "DAC1: Instance and static parameter definitions, with available pin, IRQ, DMA and RCC queries and a guide to the bundled SDK.",
+      "gaps": [
+        "This coverage entry describes query data and SDK references. Build and board behavior need verification in the target project."
+      ]
+    },
+    {
+      "ipType": "LCD",
+      "status": "partial",
+      "parts": [
+        "PY32F072C1BT7-E",
+        "PY32F072C1BU7-E",
+        "PY32F072K3BU7-E",
+        "PY32F072R1BT7-E"
+      ],
+      "scope": "LCD: Instance and static parameter definitions, with available pin, IRQ, DMA and RCC queries and a guide to the bundled SDK.",
+      "gaps": [
+        "This coverage entry describes query data and SDK references. Build and board behavior need verification in the target project."
+      ]
+    },
+    {
+      "ipType": "I2S",
+      "status": "partial",
+      "parts": [
+        "PY32F072C1BT7-E",
+        "PY32F072C1BU7-E",
+        "PY32F072K3BU7-E",
+        "PY32F072R1BT7-E"
+      ],
+      "scope": "I2S1, I2S2: Instance and static parameter definitions, with available pin, IRQ, DMA and RCC queries and a guide to the bundled SDK.",
+      "gaps": [
+        "This coverage entry describes query data and SDK references. Build and board behavior need verification in the target project."
+      ]
+    },
+    {
+      "ipType": "CRC",
+      "status": "partial",
+      "parts": [
+        "PY32F072C1BT7-E",
+        "PY32F072C1BU7-E",
+        "PY32F072K3BU7-E",
+        "PY32F072R1BT7-E"
+      ],
+      "scope": "CRC: Instance and static parameter definitions, with available pin, IRQ, DMA and RCC queries and a guide to the bundled SDK.",
+      "gaps": [
+        "This coverage entry describes query data and SDK references. Build and board behavior need verification in the target project."
+      ]
+    },
+    {
+      "ipType": "DIV",
+      "status": "partial",
+      "parts": [
+        "PY32F072C1BT7-E",
+        "PY32F072C1BU7-E",
+        "PY32F072K3BU7-E",
+        "PY32F072R1BT7-E"
+      ],
+      "scope": "DIV: Instance and static parameter definitions, with available pin, IRQ, DMA and RCC queries and a guide to the bundled SDK.",
+      "gaps": [
+        "This coverage entry describes query data and SDK references. Build and board behavior need verification in the target project."
+      ]
+    }
+  ],
+  "middleware": {
+    "USB_DEVICE": {
+      "title": "USB 设备类",
+      "implementation": "CherryUSB",
+      "sdkVersion": "1.1.2",
+      "status": "sdk_reference",
+      "requiresInstance": "USB",
+      "guide": "references/knowledge/middleware/USB_DEVICE/README.md",
+      "sdkPath": "Middlewares/Third_Party/CherryUSB",
+      "examplesPath": "Projects/PY32F072E-STK/Applications/USB_Device",
+      "examples": [
+        "USBD_Virtual_COM_Port",
+        "USBD_Keyboard",
+        "USBD_JoyStickMouse",
+        "USBD_USBFlashDisk",
+        "USBD_USBExtFlashDisk",
+        "USBD_Audio",
+        "USBD_LpmRemoteWakeup"
+      ]
+    },
+    "FreeRTOS": {
+      "title": "FreeRTOS",
+      "implementation": "FreeRTOS",
+      "version": "10.5.1",
+      "sdkVersion": "1.1.2",
+      "status": "sdk_reference",
+      "guide": "references/knowledge/middleware/FreeRTOS/README.md",
+      "sdkPath": "Middlewares/Third_Party/FreeRTOS/Source",
+      "examplesPath": "Projects/PY32F072E-STK/Applications/FreeRTOS",
+      "examples": [
+        "FreeRTOS_Task",
+        "FreeRTOS_Queue",
+        "FreeRTOS_Semaphore",
+        "FreeRTOS_Notify",
+        "FreeRTOS_EventGroup",
+        "FreeRTOS_QueueSet",
+        "FreeRTOS_List"
+      ]
+    }
+  },
+  "gaps": [
+    "GPIO, DMA, NVIC and RCC are shared resources. The middleware section lists SDK references for separate project integration."
+  ]
+}

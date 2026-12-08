@@ -1,0 +1,99 @@
+{
+  "parameters": {
+    "Activated": {
+      "label": "启用 USB 设备类",
+      "type": "boolean"
+    },
+    "DeviceClass": {
+      "label": "设备类",
+      "type": "enum",
+      "appliesWhen": {
+        "Activated": {
+          "eq": true
+        }
+      },
+      "options": [
+        {
+          "value": "CDC_ACM",
+          "label": "CDC ACM 虚拟串口",
+          "example": "USBD_Virtual_COM_Port"
+        },
+        {
+          "value": "HID_KEYBOARD",
+          "label": "HID 键盘",
+          "example": "USBD_Keyboard"
+        },
+        {
+          "value": "HID_MOUSE",
+          "label": "HID 鼠标",
+          "example": "USBD_JoyStickMouse"
+        },
+        {
+          "value": "MSC",
+          "label": "MSC 大容量存储"
+        },
+        {
+          "value": "AUDIO",
+          "label": "USB Audio",
+          "example": "USBD_Audio"
+        }
+      ]
+    },
+    "Storage": {
+      "label": "MSC 存储介质",
+      "type": "enum",
+      "appliesWhen": {
+        "Activated": {
+          "eq": true
+        },
+        "DeviceClass": {
+          "eq": "MSC"
+        }
+      },
+      "options": [
+        {
+          "value": "INTERNAL_FLASH",
+          "label": "片内 Flash",
+          "example": "USBD_USBFlashDisk"
+        },
+        {
+          "value": "SPI_FLASH",
+          "label": "外部 SPI Flash",
+          "example": "USBD_USBExtFlashDisk"
+        }
+      ]
+    },
+    "VendorId": {
+      "label": "USB VID",
+      "type": "integer",
+      "min": 0,
+      "max": 65535,
+      "appliesWhen": {
+        "Activated": {
+          "eq": true
+        }
+      }
+    },
+    "ProductId": {
+      "label": "USB PID",
+      "type": "integer",
+      "min": 0,
+      "max": 65535,
+      "appliesWhen": {
+        "Activated": {
+          "eq": true
+        }
+      }
+    }
+  },
+  "hints": [
+    {
+      "scope": "USB_DEVICE",
+      "text": "用 USB 硬件实例核对 DP/DM、48 MHz 时钟与中断。设备描述符、接口、端点和传输回调按所选 SDK 例程及工程核对。VID/PID 取产品实际分配值。"
+    },
+    {
+      "scope": "MSC",
+      "text": "按板级存储和工程分区选介质，核对容量、扇区尺寸、读写回调与用户数据。外接 SPI Flash 还需核对实际 SPI 实例和片选。"
+    }
+  ]
+}

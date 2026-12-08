@@ -1,0 +1,238 @@
+{
+  "format": "mcu-peripheral-config/1",
+  "id": "puya.py32f072e.tim",
+  "kind": "tim",
+  "title": "TIM",
+  "summary": "PY32F072E TIM14 的 HAL 单通道边沿对齐 PWM。",
+  "vendor": "Puya",
+  "series": [
+    "PY32F072E"
+  ],
+  "status": "draft",
+  "instances": [
+    {
+      "names": [
+        "TIM14"
+      ]
+    }
+  ],
+  "modes": [
+    {
+      "name": "pwm",
+      "signals": [
+        "CH1"
+      ],
+      "note": "通过 pins 查询 CH1 复用候选，HAL 通道使用 TIM_CHANNEL_1。"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "Prescaler",
+      "sdkPath": "TIM_Base_InitTypeDef.Prescaler",
+      "type": "integer",
+      "unit": "count",
+      "range": {
+        "min": 0,
+        "max": 65535
+      },
+      "note": "实际分频为 Prescaler + 1。",
+      "modes": [
+        "pwm"
+      ],
+      "source": "sdk-tim-base"
+    },
+    {
+      "name": "CounterMode",
+      "sdkPath": "TIM_Base_InitTypeDef.CounterMode",
+      "type": "enum",
+      "values": [
+        "TIM_COUNTERMODE_UP"
+      ],
+      "modes": [
+        "pwm"
+      ]
+    },
+    {
+      "name": "Period",
+      "sdkPath": "TIM_Base_InitTypeDef.Period",
+      "type": "integer",
+      "unit": "count",
+      "range": {
+        "min": 1,
+        "max": 65535
+      },
+      "source": "rm-tim14-period",
+      "modes": [
+        "pwm"
+      ]
+    },
+    {
+      "name": "AutoReloadPreload",
+      "sdkPath": "TIM_Base_InitTypeDef.AutoReloadPreload",
+      "type": "enum",
+      "values": [
+        "TIM_AUTORELOAD_PRELOAD_DISABLE",
+        "TIM_AUTORELOAD_PRELOAD_ENABLE"
+      ],
+      "modes": [
+        "pwm"
+      ]
+    },
+    {
+      "name": "OCMode",
+      "sdkPath": "TIM_OC_InitTypeDef.OCMode",
+      "type": "enum",
+      "values": [
+        "TIM_OCMODE_PWM1",
+        "TIM_OCMODE_PWM2"
+      ],
+      "modes": [
+        "pwm"
+      ],
+      "source": "sdk-tim-pwm"
+    },
+    {
+      "name": "Pulse",
+      "sdkPath": "TIM_OC_InitTypeDef.Pulse",
+      "type": "integer",
+      "unit": "count",
+      "range": {
+        "min": 0,
+        "max": 65535
+      },
+      "modes": [
+        "pwm"
+      ]
+    },
+    {
+      "name": "OCPolarity",
+      "sdkPath": "TIM_OC_InitTypeDef.OCPolarity",
+      "type": "enum",
+      "values": [
+        "TIM_OCPOLARITY_HIGH",
+        "TIM_OCPOLARITY_LOW"
+      ],
+      "modes": [
+        "pwm"
+      ]
+    },
+    {
+      "name": "OCFastMode",
+      "sdkPath": "TIM_OC_InitTypeDef.OCFastMode",
+      "type": "enum",
+      "values": [
+        "TIM_OCFAST_DISABLE"
+      ],
+      "modes": [
+        "pwm"
+      ],
+      "note": "普通单通道 PWM 可禁用快速模式。"
+    }
+  ],
+  "constraints": [
+    {
+      "id": "pwm-period-nonzero",
+      "statement": "HAL 对 Period 的字段注释包含 0。TIM14 PWM 必须使用 1–65535，因为 ARR=0 时计数器不工作。Prescaler=0 仍表示不分频。",
+      "severity": "error",
+      "source": [
+        "rm-tim14-period"
+      ],
+      "verified": true
+    },
+    {
+      "id": "pwm-frequency",
+      "statement": "TIM14 只向上计数。PWM 频率 = rcc 返回的 TIM 工作时钟 / (Prescaler+1) / (Period+1)。",
+      "severity": "info",
+      "source": [
+        "rm-tim14",
+        "rm-tim14-prescaler",
+        "rm-tim14-period"
+      ],
+      "verified": true
+    },
+    {
+      "id": "pwm-duty",
+      "statement": "PWM1、有效高电平时，占空比等于 min(Pulse, Period+1)/(Period+1)；Pulse=0 为 0%。若需要 100%，需确认 Period+1 可由 CCR1 表示。PWM2 或反极性时按实际输出电平换算。",
+      "severity": "info",
+      "source": [
+        "rm-tim14-pwm"
+      ],
+      "verified": true
+    },
+    {
+      "id": "pwm-start",
+      "statement": "用 HAL_TIM_PWM_Init、HAL_TIM_PWM_ConfigChannel 和 HAL_TIM_PWM_Start 配置并启动 CH1；引脚和工作时钟仍查 pins 与 rcc。",
+      "severity": "info",
+      "source": [
+        "sdk-tim-pwm-flow"
+      ],
+      "verified": true
+    }
+  ],
+  "templateContract": "PY32F072E@1.1.2/TIM",
+  "sources": [
+    {
+      "id": "rm-tim14",
+      "type": "chunk",
+      "title": "TIM14 主要特性",
+      "locator": "749a25a7010ae054"
+    },
+    {
+      "id": "rm-tim14-prescaler",
+      "type": "chunk",
+      "title": "TIM14 预分频器",
+      "locator": "1808667ed9b07ef0"
+    },
+    {
+      "id": "rm-tim14-period",
+      "type": "chunk",
+      "title": "TIM14 自动重载寄存器",
+      "locator": "d66da100eba3ad51"
+    },
+    {
+      "id": "rm-tim14-pwm",
+      "type": "chunk",
+      "title": "TIM14 PWM 模式",
+      "locator": "93f1eee839c6518a"
+    },
+    {
+      "id": "sdk-tim-base",
+      "type": "sdk-header",
+      "title": "SDK 1.1.2 TIM_Base_InitTypeDef",
+      "locator": "Drivers/PY32F072E_HAL_Driver/Inc/py32f072e_hal_tim.h#L60"
+    },
+    {
+      "id": "sdk-tim-pwm",
+      "type": "sdk-header",
+      "title": "SDK 1.1.2 PWM 模式验证宏",
+      "locator": "Drivers/PY32F072E_HAL_Driver/Inc/py32f072e_hal_tim.h#L1701"
+    },
+    {
+      "id": "sdk-tim-pwm-flow",
+      "type": "sdk-source",
+      "title": "SDK 1.1.2 PWM 接入流程",
+      "locator": "Drivers/PY32F072E_HAL_Driver/Src/py32f072e_hal_tim.c#L78"
+    }
+  ],
+  "coverage": [
+    {
+      "scope": "pwm",
+      "status": "documented",
+      "gap": "HAL 单通道、边沿对齐 PWM。"
+    },
+    {
+      "scope": "other TIM paths",
+      "status": "not-covered",
+      "gap": "其他实例和工作方式通过现有资源及指南查询回查。"
+    }
+  ],
+  "build": {
+    "sourceVersions": {
+      "templateContract": "PY32F072E@1.1.2/TIM",
+      "sdk": "1.1.2",
+      "manual": "V0.2"
+    },
+    "generator": "build-config/0.1",
+    "generatedAt": "2026-11-30"
+  }
+}

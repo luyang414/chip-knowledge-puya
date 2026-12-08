@@ -1,0 +1,975 @@
+{
+  "channels": [
+    {
+      "name": "DMA1_Channel1",
+      "irq": "DMA1_Channel1_IRQn"
+    },
+    {
+      "name": "DMA1_Channel2",
+      "irq": "DMA1_Channel2_3_IRQn"
+    },
+    {
+      "name": "DMA1_Channel3",
+      "irq": "DMA1_Channel2_3_IRQn"
+    },
+    {
+      "name": "DMA1_Channel4",
+      "irq": "DMA1_Channel4_5_6_7_IRQn"
+    },
+    {
+      "name": "DMA1_Channel5",
+      "irq": "DMA1_Channel4_5_6_7_IRQn"
+    },
+    {
+      "name": "DMA1_Channel6",
+      "irq": "DMA1_Channel4_5_6_7_IRQn"
+    },
+    {
+      "name": "DMA1_Channel7",
+      "irq": "DMA1_Channel4_5_6_7_IRQn"
+    }
+  ],
+  "requests": {
+    "USART1": [
+      {
+        "request": "USART1_RD",
+        "direction": "RX",
+        "transfer": "p2m",
+        "hal": "DMA_CHANNEL_MAP_USART1_RD",
+        "ll": "LL_SYSCFG_DMA_MAP_USART1_RD",
+        "handleField": "hdmarx",
+        "channels": [
+          "DMA1_Channel1",
+          "DMA1_Channel2",
+          "DMA1_Channel3",
+          "DMA1_Channel4",
+          "DMA1_Channel5",
+          "DMA1_Channel6",
+          "DMA1_Channel7"
+        ]
+      },
+      {
+        "request": "USART1_WR",
+        "direction": "TX",
+        "transfer": "m2p",
+        "hal": "DMA_CHANNEL_MAP_USART1_WR",
+        "ll": "LL_SYSCFG_DMA_MAP_USART1_WR",
+        "handleField": "hdmatx",
+        "channels": [
+          "DMA1_Channel1",
+          "DMA1_Channel2",
+          "DMA1_Channel3",
+          "DMA1_Channel4",
+          "DMA1_Channel5",
+          "DMA1_Channel6",
+          "DMA1_Channel7"
+        ]
+      }
+    ],
+    "USART2": [
+      {
+        "request": "USART2_RD",
+        "direction": "RX",
+        "transfer": "p2m",
+        "hal": "DMA_CHANNEL_MAP_USART2_RD",
+        "ll": "LL_SYSCFG_DMA_MAP_USART2_RD",
+        "handleField": "hdmarx",
+        "channels": [
+          "DMA1_Channel1",
+          "DMA1_Channel2",
+          "DMA1_Channel3",
+          "DMA1_Channel4",
+          "DMA1_Channel5",
+          "DMA1_Channel6",
+          "DMA1_Channel7"
+        ]
+      },
+      {
+        "request": "USART2_WR",
+        "direction": "TX",
+        "transfer": "m2p",
+        "hal": "DMA_CHANNEL_MAP_USART2_WR",
+        "ll": "LL_SYSCFG_DMA_MAP_USART2_WR",
+        "handleField": "hdmatx",
+        "channels": [
+          "DMA1_Channel1",
+          "DMA1_Channel2",
+          "DMA1_Channel3",
+          "DMA1_Channel4",
+          "DMA1_Channel5",
+          "DMA1_Channel6",
+          "DMA1_Channel7"
+        ]
+      }
+    ],
+    "USART3": [
+      {
+        "request": "USART3_RD",
+        "direction": "RX",
+        "transfer": "p2m",
+        "hal": "DMA_CHANNEL_MAP_USART3_RD",
+        "ll": "LL_SYSCFG_DMA_MAP_USART3_RD",
+        "handleField": "hdmarx",
+        "channels": [
+          "DMA1_Channel1",
+          "DMA1_Channel2",
+          "DMA1_Channel3",
+          "DMA1_Channel4",
+          "DMA1_Channel5",
+          "DMA1_Channel6",
+          "DMA1_Channel7"
+        ]
+      },
+      {
+        "request": "USART3_WR",
+        "direction": "TX",
+        "transfer": "m2p",
+        "hal": "DMA_CHANNEL_MAP_USART3_WR",
+        "ll": "LL_SYSCFG_DMA_MAP_USART3_WR",
+        "handleField": "hdmatx",
+        "channels": [
+          "DMA1_Channel1",
+          "DMA1_Channel2",
+          "DMA1_Channel3",
+          "DMA1_Channel4",
+          "DMA1_Channel5",
+          "DMA1_Channel6",
+          "DMA1_Channel7"
+        ]
+      }
+    ],
+    "USART4": [
+      {
+        "request": "USART4_RD",
+        "direction": "RX",
+        "transfer": "p2m",
+        "hal": "DMA_CHANNEL_MAP_USART4_RD",
+        "ll": "LL_SYSCFG_DMA_MAP_USART4_RD",
+        "handleField": "hdmarx",
+        "channels": [
+          "DMA1_Channel1",
+          "DMA1_Channel2",
+          "DMA1_Channel3",
+          "DMA1_Channel4",
+          "DMA1_Channel5",
+          "DMA1_Channel6",
+          "DMA1_Channel7"
+        ]
+      },
+      {
+        "request": "USART4_WR",
+        "direction": "TX",
+        "transfer": "m2p",
+        "hal": "DMA_CHANNEL_MAP_USART4_WR",
+        "ll": "LL_SYSCFG_DMA_MAP_USART4_WR",
+        "handleField": "hdmatx",
+        "channels": [
+          "DMA1_Channel1",
+          "DMA1_Channel2",
+          "DMA1_Channel3",
+          "DMA1_Channel4",
+          "DMA1_Channel5",
+          "DMA1_Channel6",
+          "DMA1_Channel7"
+        ]
+      }
+    ],
+    "ADC1": [
+      {
+        "request": "ADC1",
+        "direction": "RX",
+        "transfer": "p2m",
+        "hal": "DMA_CHANNEL_MAP_ADC1",
+        "ll": "LL_SYSCFG_DMA_MAP_ADC1",
+        "handleField": "DMA_Handle",
+        "channels": [
+          "DMA1_Channel1",
+          "DMA1_Channel2",
+          "DMA1_Channel3",
+          "DMA1_Channel4",
+          "DMA1_Channel5",
+          "DMA1_Channel6",
+          "DMA1_Channel7"
+        ]
+      }
+    ],
+    "SPI1": [
+      {
+        "request": "SPI1_RD",
+        "direction": "RX",
+        "transfer": "p2m",
+        "hal": "DMA_CHANNEL_MAP_SPI1_RD",
+        "ll": "LL_SYSCFG_DMA_MAP_SPI1_RD",
+        "handleField": "hdmarx",
+        "channels": [
+          "DMA1_Channel1",
+          "DMA1_Channel2",
+          "DMA1_Channel3",
+          "DMA1_Channel4",
+          "DMA1_Channel5",
+          "DMA1_Channel6",
+          "DMA1_Channel7"
+        ]
+      },
+      {
+        "request": "SPI1_WR",
+        "direction": "TX",
+        "transfer": "m2p",
+        "hal": "DMA_CHANNEL_MAP_SPI1_WR",
+        "ll": "LL_SYSCFG_DMA_MAP_SPI1_WR",
+        "handleField": "hdmatx",
+        "channels": [
+          "DMA1_Channel1",
+          "DMA1_Channel2",
+          "DMA1_Channel3",
+          "DMA1_Channel4",
+          "DMA1_Channel5",
+          "DMA1_Channel6",
+          "DMA1_Channel7"
+        ]
+      }
+    ],
+    "SPI2": [
+      {
+        "request": "SPI2_RD",
+        "direction": "RX",
+        "transfer": "p2m",
+        "hal": "DMA_CHANNEL_MAP_SPI2_RD",
+        "ll": "LL_SYSCFG_DMA_MAP_SPI2_RD",
+        "handleField": "hdmarx",
+        "channels": [
+          "DMA1_Channel1",
+          "DMA1_Channel2",
+          "DMA1_Channel3",
+          "DMA1_Channel4",
+          "DMA1_Channel5",
+          "DMA1_Channel6",
+          "DMA1_Channel7"
+        ]
+      },
+      {
+        "request": "SPI2_WR",
+        "direction": "TX",
+        "transfer": "m2p",
+        "hal": "DMA_CHANNEL_MAP_SPI2_WR",
+        "ll": "LL_SYSCFG_DMA_MAP_SPI2_WR",
+        "handleField": "hdmatx",
+        "channels": [
+          "DMA1_Channel1",
+          "DMA1_Channel2",
+          "DMA1_Channel3",
+          "DMA1_Channel4",
+          "DMA1_Channel5",
+          "DMA1_Channel6",
+          "DMA1_Channel7"
+        ]
+      }
+    ],
+    "I2C1": [
+      {
+        "request": "I2C1_RD",
+        "direction": "RX",
+        "transfer": "p2m",
+        "hal": "DMA_CHANNEL_MAP_I2C1_RD",
+        "ll": "LL_SYSCFG_DMA_MAP_I2C1_RD",
+        "handleField": "hdmarx",
+        "channels": [
+          "DMA1_Channel1",
+          "DMA1_Channel2",
+          "DMA1_Channel3",
+          "DMA1_Channel4",
+          "DMA1_Channel5",
+          "DMA1_Channel6",
+          "DMA1_Channel7"
+        ]
+      },
+      {
+        "request": "I2C1_WR",
+        "direction": "TX",
+        "transfer": "m2p",
+        "hal": "DMA_CHANNEL_MAP_I2C1_WR",
+        "ll": "LL_SYSCFG_DMA_MAP_I2C1_WR",
+        "handleField": "hdmatx",
+        "channels": [
+          "DMA1_Channel1",
+          "DMA1_Channel2",
+          "DMA1_Channel3",
+          "DMA1_Channel4",
+          "DMA1_Channel5",
+          "DMA1_Channel6",
+          "DMA1_Channel7"
+        ]
+      }
+    ],
+    "I2C2": [
+      {
+        "request": "I2C2_RD",
+        "direction": "RX",
+        "transfer": "p2m",
+        "hal": "DMA_CHANNEL_MAP_I2C2_RD",
+        "ll": "LL_SYSCFG_DMA_MAP_I2C2_RD",
+        "handleField": "hdmarx",
+        "channels": [
+          "DMA1_Channel1",
+          "DMA1_Channel2",
+          "DMA1_Channel3",
+          "DMA1_Channel4",
+          "DMA1_Channel5",
+          "DMA1_Channel6",
+          "DMA1_Channel7"
+        ]
+      },
+      {
+        "request": "I2C2_WR",
+        "direction": "TX",
+        "transfer": "m2p",
+        "hal": "DMA_CHANNEL_MAP_I2C2_WR",
+        "ll": "LL_SYSCFG_DMA_MAP_I2C2_WR",
+        "handleField": "hdmatx",
+        "channels": [
+          "DMA1_Channel1",
+          "DMA1_Channel2",
+          "DMA1_Channel3",
+          "DMA1_Channel4",
+          "DMA1_Channel5",
+          "DMA1_Channel6",
+          "DMA1_Channel7"
+        ]
+      }
+    ],
+    "TIM1": [
+      {
+        "request": "TIM1_CH1",
+        "direction": "RX",
+        "transfer": "p2m",
+        "hal": "DMA_CHANNEL_MAP_TIM1_CH1",
+        "ll": "LL_SYSCFG_DMA_MAP_TIM1_CH1",
+        "handleField": "hdma",
+        "channels": [
+          "DMA1_Channel1",
+          "DMA1_Channel2",
+          "DMA1_Channel3",
+          "DMA1_Channel4",
+          "DMA1_Channel5",
+          "DMA1_Channel6",
+          "DMA1_Channel7"
+        ]
+      },
+      {
+        "request": "TIM1_CH2",
+        "direction": "RX",
+        "transfer": "p2m",
+        "hal": "DMA_CHANNEL_MAP_TIM1_CH2",
+        "ll": "LL_SYSCFG_DMA_MAP_TIM1_CH2",
+        "handleField": "hdma",
+        "channels": [
+          "DMA1_Channel1",
+          "DMA1_Channel2",
+          "DMA1_Channel3",
+          "DMA1_Channel4",
+          "DMA1_Channel5",
+          "DMA1_Channel6",
+          "DMA1_Channel7"
+        ]
+      },
+      {
+        "request": "TIM1_CH3",
+        "direction": "RX",
+        "transfer": "p2m",
+        "hal": "DMA_CHANNEL_MAP_TIM1_CH3",
+        "ll": "LL_SYSCFG_DMA_MAP_TIM1_CH3",
+        "handleField": "hdma",
+        "channels": [
+          "DMA1_Channel1",
+          "DMA1_Channel2",
+          "DMA1_Channel3",
+          "DMA1_Channel4",
+          "DMA1_Channel5",
+          "DMA1_Channel6",
+          "DMA1_Channel7"
+        ]
+      },
+      {
+        "request": "TIM1_CH4",
+        "direction": "RX",
+        "transfer": "p2m",
+        "hal": "DMA_CHANNEL_MAP_TIM1_CH4",
+        "ll": "LL_SYSCFG_DMA_MAP_TIM1_CH4",
+        "handleField": "hdma",
+        "channels": [
+          "DMA1_Channel1",
+          "DMA1_Channel2",
+          "DMA1_Channel3",
+          "DMA1_Channel4",
+          "DMA1_Channel5",
+          "DMA1_Channel6",
+          "DMA1_Channel7"
+        ]
+      },
+      {
+        "request": "TIM1_COM",
+        "direction": "RX",
+        "transfer": "p2m",
+        "hal": "DMA_CHANNEL_MAP_TIM1_COM",
+        "ll": "LL_SYSCFG_DMA_MAP_TIM1_COM",
+        "handleField": "hdma",
+        "channels": [
+          "DMA1_Channel1",
+          "DMA1_Channel2",
+          "DMA1_Channel3",
+          "DMA1_Channel4",
+          "DMA1_Channel5",
+          "DMA1_Channel6",
+          "DMA1_Channel7"
+        ]
+      },
+      {
+        "request": "TIM1_TRIG",
+        "direction": "RX",
+        "transfer": "p2m",
+        "hal": "DMA_CHANNEL_MAP_TIM1_TRG",
+        "ll": "LL_SYSCFG_DMA_MAP_TIM1_TRG",
+        "handleField": "hdma",
+        "channels": [
+          "DMA1_Channel1",
+          "DMA1_Channel2",
+          "DMA1_Channel3",
+          "DMA1_Channel4",
+          "DMA1_Channel5",
+          "DMA1_Channel6",
+          "DMA1_Channel7"
+        ]
+      },
+      {
+        "request": "TIM1_UP",
+        "direction": "RX",
+        "transfer": "p2m",
+        "hal": "DMA_CHANNEL_MAP_TIM1_UP",
+        "ll": "LL_SYSCFG_DMA_MAP_TIM1_UP",
+        "handleField": "hdma",
+        "channels": [
+          "DMA1_Channel1",
+          "DMA1_Channel2",
+          "DMA1_Channel3",
+          "DMA1_Channel4",
+          "DMA1_Channel5",
+          "DMA1_Channel6",
+          "DMA1_Channel7"
+        ]
+      }
+    ],
+    "TIM2": [
+      {
+        "request": "TIM2_CH1",
+        "direction": "RX",
+        "transfer": "p2m",
+        "hal": "DMA_CHANNEL_MAP_TIM2_CH1",
+        "ll": "LL_SYSCFG_DMA_MAP_TIM2_CH1",
+        "handleField": "hdma",
+        "channels": [
+          "DMA1_Channel1",
+          "DMA1_Channel2",
+          "DMA1_Channel3",
+          "DMA1_Channel4",
+          "DMA1_Channel5",
+          "DMA1_Channel6",
+          "DMA1_Channel7"
+        ]
+      },
+      {
+        "request": "TIM2_CH2",
+        "direction": "RX",
+        "transfer": "p2m",
+        "hal": "DMA_CHANNEL_MAP_TIM2_CH2",
+        "ll": "LL_SYSCFG_DMA_MAP_TIM2_CH2",
+        "handleField": "hdma",
+        "channels": [
+          "DMA1_Channel1",
+          "DMA1_Channel2",
+          "DMA1_Channel3",
+          "DMA1_Channel4",
+          "DMA1_Channel5",
+          "DMA1_Channel6",
+          "DMA1_Channel7"
+        ]
+      },
+      {
+        "request": "TIM2_CH3",
+        "direction": "RX",
+        "transfer": "p2m",
+        "hal": "DMA_CHANNEL_MAP_TIM2_CH3",
+        "ll": "LL_SYSCFG_DMA_MAP_TIM2_CH3",
+        "handleField": "hdma",
+        "channels": [
+          "DMA1_Channel1",
+          "DMA1_Channel2",
+          "DMA1_Channel3",
+          "DMA1_Channel4",
+          "DMA1_Channel5",
+          "DMA1_Channel6",
+          "DMA1_Channel7"
+        ]
+      },
+      {
+        "request": "TIM2_CH4",
+        "direction": "RX",
+        "transfer": "p2m",
+        "hal": "DMA_CHANNEL_MAP_TIM2_CH4",
+        "ll": "LL_SYSCFG_DMA_MAP_TIM2_CH4",
+        "handleField": "hdma",
+        "channels": [
+          "DMA1_Channel1",
+          "DMA1_Channel2",
+          "DMA1_Channel3",
+          "DMA1_Channel4",
+          "DMA1_Channel5",
+          "DMA1_Channel6",
+          "DMA1_Channel7"
+        ]
+      },
+      {
+        "request": "TIM2_UP",
+        "direction": "RX",
+        "transfer": "p2m",
+        "hal": "DMA_CHANNEL_MAP_TIM2_UP",
+        "ll": "LL_SYSCFG_DMA_MAP_TIM2_UP",
+        "handleField": "hdma",
+        "channels": [
+          "DMA1_Channel1",
+          "DMA1_Channel2",
+          "DMA1_Channel3",
+          "DMA1_Channel4",
+          "DMA1_Channel5",
+          "DMA1_Channel6",
+          "DMA1_Channel7"
+        ]
+      },
+      {
+        "request": "TIM2_TRIG",
+        "direction": "RX",
+        "transfer": "p2m",
+        "hal": "DMA_CHANNEL_MAP_TIM2_TRG",
+        "ll": "LL_SYSCFG_DMA_MAP_TIM2_TRG",
+        "handleField": "hdma",
+        "channels": [
+          "DMA1_Channel1",
+          "DMA1_Channel2",
+          "DMA1_Channel3",
+          "DMA1_Channel4",
+          "DMA1_Channel5",
+          "DMA1_Channel6",
+          "DMA1_Channel7"
+        ]
+      }
+    ],
+    "TIM3": [
+      {
+        "request": "TIM3_CH1",
+        "direction": "RX",
+        "transfer": "p2m",
+        "hal": "DMA_CHANNEL_MAP_TIM3_CH1",
+        "ll": "LL_SYSCFG_DMA_MAP_TIM3_CH1",
+        "handleField": "hdma",
+        "channels": [
+          "DMA1_Channel1",
+          "DMA1_Channel2",
+          "DMA1_Channel3",
+          "DMA1_Channel4",
+          "DMA1_Channel5",
+          "DMA1_Channel6",
+          "DMA1_Channel7"
+        ]
+      },
+      {
+        "request": "TIM3_CH2",
+        "direction": "RX",
+        "transfer": "p2m",
+        "hal": "DMA_CHANNEL_MAP_TIM3_CH2",
+        "ll": "LL_SYSCFG_DMA_MAP_TIM3_CH2",
+        "handleField": "hdma",
+        "channels": [
+          "DMA1_Channel1",
+          "DMA1_Channel2",
+          "DMA1_Channel3",
+          "DMA1_Channel4",
+          "DMA1_Channel5",
+          "DMA1_Channel6",
+          "DMA1_Channel7"
+        ]
+      },
+      {
+        "request": "TIM3_CH3",
+        "direction": "RX",
+        "transfer": "p2m",
+        "hal": "DMA_CHANNEL_MAP_TIM3_CH3",
+        "ll": "LL_SYSCFG_DMA_MAP_TIM3_CH3",
+        "handleField": "hdma",
+        "channels": [
+          "DMA1_Channel1",
+          "DMA1_Channel2",
+          "DMA1_Channel3",
+          "DMA1_Channel4",
+          "DMA1_Channel5",
+          "DMA1_Channel6",
+          "DMA1_Channel7"
+        ]
+      },
+      {
+        "request": "TIM3_CH4",
+        "direction": "RX",
+        "transfer": "p2m",
+        "hal": "DMA_CHANNEL_MAP_TIM3_CH4",
+        "ll": "LL_SYSCFG_DMA_MAP_TIM3_CH4",
+        "handleField": "hdma",
+        "channels": [
+          "DMA1_Channel1",
+          "DMA1_Channel2",
+          "DMA1_Channel3",
+          "DMA1_Channel4",
+          "DMA1_Channel5",
+          "DMA1_Channel6",
+          "DMA1_Channel7"
+        ]
+      },
+      {
+        "request": "TIM3_UP",
+        "direction": "RX",
+        "transfer": "p2m",
+        "hal": "DMA_CHANNEL_MAP_TIM3_UP",
+        "ll": "LL_SYSCFG_DMA_MAP_TIM3_UP",
+        "handleField": "hdma",
+        "channels": [
+          "DMA1_Channel1",
+          "DMA1_Channel2",
+          "DMA1_Channel3",
+          "DMA1_Channel4",
+          "DMA1_Channel5",
+          "DMA1_Channel6",
+          "DMA1_Channel7"
+        ]
+      },
+      {
+        "request": "TIM3_TRIG",
+        "direction": "RX",
+        "transfer": "p2m",
+        "hal": "DMA_CHANNEL_MAP_TIM3_TRG",
+        "ll": "LL_SYSCFG_DMA_MAP_TIM3_TRG",
+        "handleField": "hdma",
+        "channels": [
+          "DMA1_Channel1",
+          "DMA1_Channel2",
+          "DMA1_Channel3",
+          "DMA1_Channel4",
+          "DMA1_Channel5",
+          "DMA1_Channel6",
+          "DMA1_Channel7"
+        ]
+      }
+    ],
+    "TIM6": [
+      {
+        "request": "TIM6_UP",
+        "direction": "RX",
+        "transfer": "p2m",
+        "hal": "DMA_CHANNEL_MAP_TIM6_UP",
+        "ll": "LL_SYSCFG_DMA_MAP_TIM6_UP",
+        "handleField": "hdma",
+        "channels": [
+          "DMA1_Channel1",
+          "DMA1_Channel2",
+          "DMA1_Channel3",
+          "DMA1_Channel4",
+          "DMA1_Channel5",
+          "DMA1_Channel6",
+          "DMA1_Channel7"
+        ]
+      }
+    ],
+    "TIM7": [
+      {
+        "request": "TIM7_UP",
+        "direction": "RX",
+        "transfer": "p2m",
+        "hal": "DMA_CHANNEL_MAP_TIM7_UP",
+        "ll": "LL_SYSCFG_DMA_MAP_TIM7_UP",
+        "handleField": "hdma",
+        "channels": [
+          "DMA1_Channel1",
+          "DMA1_Channel2",
+          "DMA1_Channel3",
+          "DMA1_Channel4",
+          "DMA1_Channel5",
+          "DMA1_Channel6",
+          "DMA1_Channel7"
+        ]
+      }
+    ],
+    "TIM15": [
+      {
+        "request": "TIM15_CH1",
+        "direction": "RX",
+        "transfer": "p2m",
+        "hal": "DMA_CHANNEL_MAP_TIM15_CH1",
+        "ll": "LL_SYSCFG_DMA_MAP_TIM15_CH1",
+        "handleField": "hdma",
+        "channels": [
+          "DMA1_Channel1",
+          "DMA1_Channel2",
+          "DMA1_Channel3",
+          "DMA1_Channel4",
+          "DMA1_Channel5",
+          "DMA1_Channel6",
+          "DMA1_Channel7"
+        ]
+      },
+      {
+        "request": "TIM15_CH2",
+        "direction": "RX",
+        "transfer": "p2m",
+        "hal": "DMA_CHANNEL_MAP_TIM15_CH2",
+        "ll": "LL_SYSCFG_DMA_MAP_TIM15_CH2",
+        "handleField": "hdma",
+        "channels": [
+          "DMA1_Channel1",
+          "DMA1_Channel2",
+          "DMA1_Channel3",
+          "DMA1_Channel4",
+          "DMA1_Channel5",
+          "DMA1_Channel6",
+          "DMA1_Channel7"
+        ]
+      },
+      {
+        "request": "TIM15_UP",
+        "direction": "RX",
+        "transfer": "p2m",
+        "hal": "DMA_CHANNEL_MAP_TIM15_UP",
+        "ll": "LL_SYSCFG_DMA_MAP_TIM15_UP",
+        "handleField": "hdma",
+        "channels": [
+          "DMA1_Channel1",
+          "DMA1_Channel2",
+          "DMA1_Channel3",
+          "DMA1_Channel4",
+          "DMA1_Channel5",
+          "DMA1_Channel6",
+          "DMA1_Channel7"
+        ]
+      },
+      {
+        "request": "TIM15_TRIG",
+        "direction": "RX",
+        "transfer": "p2m",
+        "hal": "DMA_CHANNEL_MAP_TIM15_TRG",
+        "ll": "LL_SYSCFG_DMA_MAP_TIM15_TRG",
+        "handleField": "hdma",
+        "channels": [
+          "DMA1_Channel1",
+          "DMA1_Channel2",
+          "DMA1_Channel3",
+          "DMA1_Channel4",
+          "DMA1_Channel5",
+          "DMA1_Channel6",
+          "DMA1_Channel7"
+        ]
+      },
+      {
+        "request": "TIM15_COM",
+        "direction": "RX",
+        "transfer": "p2m",
+        "hal": "DMA_CHANNEL_MAP_TIM15_COM",
+        "ll": "LL_SYSCFG_DMA_MAP_TIM15_COM",
+        "handleField": "hdma",
+        "channels": [
+          "DMA1_Channel1",
+          "DMA1_Channel2",
+          "DMA1_Channel3",
+          "DMA1_Channel4",
+          "DMA1_Channel5",
+          "DMA1_Channel6",
+          "DMA1_Channel7"
+        ]
+      }
+    ],
+    "TIM16": [
+      {
+        "request": "TIM16_CH1",
+        "direction": "RX",
+        "transfer": "p2m",
+        "hal": "DMA_CHANNEL_MAP_TIM16_CH1",
+        "ll": "LL_SYSCFG_DMA_MAP_TIM16_CH1",
+        "handleField": "hdma",
+        "channels": [
+          "DMA1_Channel1",
+          "DMA1_Channel2",
+          "DMA1_Channel3",
+          "DMA1_Channel4",
+          "DMA1_Channel5",
+          "DMA1_Channel6",
+          "DMA1_Channel7"
+        ]
+      },
+      {
+        "request": "TIM16_UP",
+        "direction": "RX",
+        "transfer": "p2m",
+        "hal": "DMA_CHANNEL_MAP_TIM16_UP",
+        "ll": "LL_SYSCFG_DMA_MAP_TIM16_UP",
+        "handleField": "hdma",
+        "channels": [
+          "DMA1_Channel1",
+          "DMA1_Channel2",
+          "DMA1_Channel3",
+          "DMA1_Channel4",
+          "DMA1_Channel5",
+          "DMA1_Channel6",
+          "DMA1_Channel7"
+        ]
+      }
+    ],
+    "TIM17": [
+      {
+        "request": "TIM17_CH1",
+        "direction": "RX",
+        "transfer": "p2m",
+        "hal": "DMA_CHANNEL_MAP_TIM17_CH1",
+        "ll": "LL_SYSCFG_DMA_MAP_TIM17_CH1",
+        "handleField": "hdma",
+        "channels": [
+          "DMA1_Channel1",
+          "DMA1_Channel2",
+          "DMA1_Channel3",
+          "DMA1_Channel4",
+          "DMA1_Channel5",
+          "DMA1_Channel6",
+          "DMA1_Channel7"
+        ]
+      },
+      {
+        "request": "TIM17_UP",
+        "direction": "RX",
+        "transfer": "p2m",
+        "hal": "DMA_CHANNEL_MAP_TIM17_UP",
+        "ll": "LL_SYSCFG_DMA_MAP_TIM17_UP",
+        "handleField": "hdma",
+        "channels": [
+          "DMA1_Channel1",
+          "DMA1_Channel2",
+          "DMA1_Channel3",
+          "DMA1_Channel4",
+          "DMA1_Channel5",
+          "DMA1_Channel6",
+          "DMA1_Channel7"
+        ]
+      }
+    ],
+    "DAC1": [
+      {
+        "request": "DAC1_CH1",
+        "direction": "TX",
+        "transfer": "m2p",
+        "hal": "DMA_CHANNEL_MAP_DAC1",
+        "ll": "LL_SYSCFG_DMA_MAP_DAC1",
+        "handleField": "DMA_Handle1",
+        "channels": [
+          "DMA1_Channel1",
+          "DMA1_Channel2",
+          "DMA1_Channel3",
+          "DMA1_Channel4",
+          "DMA1_Channel5",
+          "DMA1_Channel6",
+          "DMA1_Channel7"
+        ]
+      },
+      {
+        "request": "DAC1_CH2",
+        "direction": "TX",
+        "transfer": "m2p",
+        "hal": "DMA_CHANNEL_MAP_DAC2",
+        "ll": "LL_SYSCFG_DMA_MAP_DAC2",
+        "handleField": "DMA_Handle2",
+        "channels": [
+          "DMA1_Channel1",
+          "DMA1_Channel2",
+          "DMA1_Channel3",
+          "DMA1_Channel4",
+          "DMA1_Channel5",
+          "DMA1_Channel6",
+          "DMA1_Channel7"
+        ]
+      }
+    ],
+    "I2S1": [
+      {
+        "request": "I2S1_RD",
+        "direction": "RX",
+        "transfer": "p2m",
+        "hal": "DMA_CHANNEL_MAP_SPI1_RD",
+        "ll": "LL_SYSCFG_DMA_MAP_SPI1_RD",
+        "handleField": "hdmarx",
+        "channels": [
+          "DMA1_Channel1",
+          "DMA1_Channel2",
+          "DMA1_Channel3",
+          "DMA1_Channel4",
+          "DMA1_Channel5",
+          "DMA1_Channel6",
+          "DMA1_Channel7"
+        ]
+      },
+      {
+        "request": "I2S1_WR",
+        "direction": "TX",
+        "transfer": "m2p",
+        "hal": "DMA_CHANNEL_MAP_SPI1_WR",
+        "ll": "LL_SYSCFG_DMA_MAP_SPI1_WR",
+        "handleField": "hdmatx",
+        "channels": [
+          "DMA1_Channel1",
+          "DMA1_Channel2",
+          "DMA1_Channel3",
+          "DMA1_Channel4",
+          "DMA1_Channel5",
+          "DMA1_Channel6",
+          "DMA1_Channel7"
+        ]
+      }
+    ],
+    "I2S2": [
+      {
+        "request": "I2S2_RD",
+        "direction": "RX",
+        "transfer": "p2m",
+        "hal": "DMA_CHANNEL_MAP_SPI2_RD",
+        "ll": "LL_SYSCFG_DMA_MAP_SPI2_RD",
+        "handleField": "hdmarx",
+        "channels": [
+          "DMA1_Channel1",
+          "DMA1_Channel2",
+          "DMA1_Channel3",
+          "DMA1_Channel4",
+          "DMA1_Channel5",
+          "DMA1_Channel6",
+          "DMA1_Channel7"
+        ]
+      },
+      {
+        "request": "I2S2_WR",
+        "direction": "TX",
+        "transfer": "m2p",
+        "hal": "DMA_CHANNEL_MAP_SPI2_WR",
+        "ll": "LL_SYSCFG_DMA_MAP_SPI2_WR",
+        "handleField": "hdmatx",
+        "channels": [
+          "DMA1_Channel1",
+          "DMA1_Channel2",
+          "DMA1_Channel3",
+          "DMA1_Channel4",
+          "DMA1_Channel5",
+          "DMA1_Channel6",
+          "DMA1_Channel7"
+        ]
+      }
+    ]
+  }
+}

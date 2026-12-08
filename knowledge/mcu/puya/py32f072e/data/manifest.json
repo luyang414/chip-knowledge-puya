@@ -1,0 +1,70 @@
+{
+  "format": "mcu-template-pack-sample/1",
+  "id": "puya.py32f072e",
+  "version": "0.1.40",
+  "vendor": "Puya",
+  "series": "PY32F072E",
+  "devices": [
+    "PY32F072C1BT7-E",
+    "PY32F072C1BU7-E",
+    "PY32F072K3BU7-E",
+    "PY32F072R1BT7-E"
+  ],
+  "coveredIpTypes": [
+    "USART",
+    "ADC",
+    "SPI",
+    "I2C",
+    "TIM",
+    "PVD",
+    "CTC",
+    "IWDG",
+    "WWDG",
+    "CAN",
+    "USB",
+    "LPTIM",
+    "RTC",
+    "COMP",
+    "OPA",
+    "DAC",
+    "LCD",
+    "I2S",
+    "CRC",
+    "DIV"
+  ],
+  "clock": "clock.json",
+  "projectProfile": "project/profile.json",
+  "projectProfiles": [
+    "project/profiles/PY32F072E.json"
+  ],
+  "coverage": "coverage.json",
+  "ipGuides": {
+    "USART": "ips/USART/README.md",
+    "ADC": "ips/ADC/README.md",
+    "SPI": "ips/SPI/README.md",
+    "I2C": "ips/I2C/README.md",
+    "TIM": "ips/TIM/README.md",
+    "PVD": "ips/PVD/README.md",
+    "CTC": "ips/CTC/README.md",
+    "IWDG": "ips/IWDG/README.md",
+    "WWDG": "ips/WWDG/README.md",
+    "CAN": "ips/CAN/README.md",
+    "USB": "ips/USB/README.md",
+    "LPTIM": "ips/LPTIM/README.md",
+    "RTC": "ips/RTC/README.md",
+    "COMP": "ips/COMP/README.md",
+    "OPA": "ips/OPA/README.md",
+    "DAC": "ips/DAC/README.md",
+    "LCD": "ips/LCD/README.md",
+    "I2S": "ips/I2S/README.md",
+    "CRC": "ips/CRC/README.md",
+    "DIV": "ips/DIV/README.md"
+  },
+  "notice": "NOTICE.md",
+  "codeReference": {
+    "sdkVersion": "1.1.2",
+    "api": "HAL",
+    "device": "PY32F072C1BT7-E",
+    "example": "USART2 asynchronous DMA RX"
+  }
+}

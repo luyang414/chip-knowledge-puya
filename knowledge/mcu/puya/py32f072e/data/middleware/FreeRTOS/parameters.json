@@ -1,0 +1,66 @@
+{
+  "parameters": {
+    "Activated": {
+      "label": "启用 FreeRTOS",
+      "type": "boolean"
+    },
+    "TickRateHz": {
+      "label": "内核 tick 频率",
+      "type": "integer",
+      "min": 1,
+      "unit": "Hz",
+      "referenceValue": 1000,
+      "appliesWhen": {
+        "Activated": {
+          "eq": true
+        }
+      }
+    },
+    "HeapSizeBytes": {
+      "label": "FreeRTOS 堆大小",
+      "type": "integer",
+      "min": 1,
+      "unit": "bytes",
+      "referenceValue": 10240,
+      "appliesWhen": {
+        "Activated": {
+          "eq": true
+        }
+      }
+    },
+    "TaskStackDepth": {
+      "label": "任务栈深度",
+      "type": "integer",
+      "min": 1,
+      "unit": "StackType_t",
+      "referenceValue": 128,
+      "appliesWhen": {
+        "Activated": {
+          "eq": true
+        }
+      }
+    },
+    "MaxPriorities": {
+      "label": "任务优先级数量",
+      "type": "integer",
+      "min": 1,
+      "unit": "levels",
+      "referenceValue": 4,
+      "appliesWhen": {
+        "Activated": {
+          "eq": true
+        }
+      }
+    }
+  },
+  "hints": [
+    {
+      "scope": "FreeRTOS",
+      "text": "参考值来自包内 FreeRTOSConfig.h 和 FreeRTOS_Task 例程。按目标 RAM、时钟、任务需求及当前 port 核对选值。"
+    },
+    {
+      "scope": "Timebase",
+      "text": "核对 SVC、PendSV、SysTick 与 HAL tick 的归属。FreeRTOS_Task 示例用 SysTick 调度、TIM14 提供 HAL tick。"
+    }
+  ]
+}

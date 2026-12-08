@@ -1,0 +1,1086 @@
+{
+  "format": "mcu-clock-tree/1",
+  "series": "PY32F403",
+  "vendor": "Puya",
+  "source": "X6 时钟画布 F403",
+  "nodes": [
+    {
+      "id": "HSI_SRC",
+      "kind": "source",
+      "label": "HSI8M",
+      "options": [
+        {
+          "value": 8000000,
+          "label": "8M",
+          "hz": 8000000
+        }
+      ]
+    },
+    {
+      "id": "HSE_SRC",
+      "kind": "source",
+      "label": "HSE(4-32MHz)"
+    },
+    {
+      "id": "LSI_SRC",
+      "kind": "source",
+      "label": "LSI",
+      "fixedHz": 32768
+    },
+    {
+      "id": "LSE_SRC",
+      "kind": "source",
+      "label": "LSE",
+      "fixedHz": 32768
+    },
+    {
+      "id": "HSI10M_SRC",
+      "kind": "source",
+      "label": "HSI10M",
+      "fixedHz": 10000000
+    },
+    {
+      "id": "HSI48M_SRC",
+      "kind": "source",
+      "label": "HSI48M",
+      "fixedHz": 48000000
+    },
+    {
+      "id": "PLL_SRC_SEL",
+      "kind": "mux",
+      "label": "PLLSRC",
+      "options": [
+        {
+          "value": "HSI8M",
+          "label": "HSI8M",
+          "source": "HSI_SRC"
+        },
+        {
+          "value": "PLLXTPRE",
+          "label": "HSE",
+          "source": "PLL_XTPRE_SEL"
+        }
+      ]
+    },
+    {
+      "id": "PLL_XTPRE_SEL",
+      "kind": "mux",
+      "label": "PLLXTPRE",
+      "options": [
+        {
+          "value": "HSEDIV",
+          "label": "HSE/2",
+          "source": "HSE_CLK_DIV"
+        },
+        {
+          "value": "HSE",
+          "label": "HSE",
+          "source": "HSE_SRC"
+        }
+      ]
+    },
+    {
+      "id": "PLL_MUL",
+      "kind": "multiplier",
+      "label": "PLL",
+      "options": [
+        {
+          "value": "PLLMUL2",
+          "label": "x2",
+          "factor": 2
+        },
+        {
+          "value": "PLLMUL3",
+          "label": "x3",
+          "factor": 3
+        },
+        {
+          "value": "PLLMUL4",
+          "label": "x4",
+          "factor": 4
+        },
+        {
+          "value": "PLLMUL5",
+          "label": "x5",
+          "factor": 5
+        },
+        {
+          "value": "PLLMUL6",
+          "label": "x6",
+          "factor": 6
+        },
+        {
+          "value": "PLLMUL7",
+          "label": "x7",
+          "factor": 7
+        },
+        {
+          "value": "PLLMUL8",
+          "label": "x8",
+          "factor": 8
+        },
+        {
+          "value": "PLLMUL9",
+          "label": "x9",
+          "factor": 9
+        },
+        {
+          "value": "PLLMUL10",
+          "label": "x10",
+          "factor": 10
+        },
+        {
+          "value": "PLLMUL11",
+          "label": "x11",
+          "factor": 11
+        },
+        {
+          "value": "PLLMUL12",
+          "label": "x12",
+          "factor": 12
+        },
+        {
+          "value": "PLLMUL13",
+          "label": "x13",
+          "factor": 13
+        },
+        {
+          "value": "PLLMUL14",
+          "label": "x14",
+          "factor": 14
+        },
+        {
+          "value": "PLLMUL15",
+          "label": "x15",
+          "factor": 15
+        },
+        {
+          "value": "PLLMUL16",
+          "label": "x16",
+          "factor": 16
+        },
+        {
+          "value": "PLLMUL17",
+          "label": "x17",
+          "factor": 17
+        },
+        {
+          "value": "PLLMUL18",
+          "label": "x18",
+          "factor": 18
+        },
+        {
+          "value": "PLLMUL19",
+          "label": "x19",
+          "factor": 19
+        },
+        {
+          "value": "PLLMUL20",
+          "label": "x20",
+          "factor": 20
+        },
+        {
+          "value": "PLLMUL21",
+          "label": "x21",
+          "factor": 21
+        },
+        {
+          "value": "PLLMUL22",
+          "label": "x22",
+          "factor": 22
+        },
+        {
+          "value": "PLLMUL23",
+          "label": "x23",
+          "factor": 23
+        },
+        {
+          "value": "PLLMUL24",
+          "label": "x24",
+          "factor": 24
+        },
+        {
+          "value": "PLLMUL25",
+          "label": "x25",
+          "factor": 25
+        },
+        {
+          "value": "PLLMUL26",
+          "label": "x26",
+          "factor": 26
+        },
+        {
+          "value": "PLLMUL27",
+          "label": "x27",
+          "factor": 27
+        },
+        {
+          "value": "PLLMUL28",
+          "label": "x28",
+          "factor": 28
+        },
+        {
+          "value": "PLLMUL29",
+          "label": "x29",
+          "factor": 29
+        },
+        {
+          "value": "PLLMUL30",
+          "label": "x30",
+          "factor": 30
+        },
+        {
+          "value": "PLLMUL31",
+          "label": "x31",
+          "factor": 31
+        },
+        {
+          "value": "PLLMUL32",
+          "label": "x32",
+          "factor": 32
+        },
+        {
+          "value": "PLLMUL33",
+          "label": "x33",
+          "factor": 33
+        },
+        {
+          "value": "PLLMUL34",
+          "label": "x34",
+          "factor": 34
+        },
+        {
+          "value": "PLLMUL35",
+          "label": "x35",
+          "factor": 35
+        },
+        {
+          "value": "PLLMUL36",
+          "label": "x36",
+          "factor": 36
+        },
+        {
+          "value": "PLLMUL37",
+          "label": "x37",
+          "factor": 37
+        },
+        {
+          "value": "PLLMUL38",
+          "label": "x38",
+          "factor": 38
+        },
+        {
+          "value": "PLLMUL39",
+          "label": "x39",
+          "factor": 39
+        },
+        {
+          "value": "PLLMUL40",
+          "label": "x40",
+          "factor": 40
+        },
+        {
+          "value": "PLLMUL41",
+          "label": "x41",
+          "factor": 41
+        },
+        {
+          "value": "PLLMUL42",
+          "label": "x42",
+          "factor": 42
+        },
+        {
+          "value": "PLLMUL43",
+          "label": "x43",
+          "factor": 43
+        },
+        {
+          "value": "PLLMUL44",
+          "label": "x44",
+          "factor": 44
+        },
+        {
+          "value": "PLLMUL45",
+          "label": "x45",
+          "factor": 45
+        },
+        {
+          "value": "PLLMUL46",
+          "label": "x46",
+          "factor": 46
+        },
+        {
+          "value": "PLLMUL47",
+          "label": "x47",
+          "factor": 47
+        },
+        {
+          "value": "PLLMUL48",
+          "label": "x48",
+          "factor": 48
+        },
+        {
+          "value": "PLLMUL49",
+          "label": "x49",
+          "factor": 49
+        },
+        {
+          "value": "PLLMUL50",
+          "label": "x50",
+          "factor": 50
+        },
+        {
+          "value": "PLLMUL51",
+          "label": "x51",
+          "factor": 51
+        },
+        {
+          "value": "PLLMUL52",
+          "label": "x52",
+          "factor": 52
+        },
+        {
+          "value": "PLLMUL53",
+          "label": "x53",
+          "factor": 53
+        },
+        {
+          "value": "PLLMUL54",
+          "label": "x54",
+          "factor": 54
+        },
+        {
+          "value": "PLLMUL55",
+          "label": "x55",
+          "factor": 55
+        },
+        {
+          "value": "PLLMUL56",
+          "label": "x56",
+          "factor": 56
+        },
+        {
+          "value": "PLLMUL57",
+          "label": "x57",
+          "factor": 57
+        },
+        {
+          "value": "PLLMUL58",
+          "label": "x58",
+          "factor": 58
+        },
+        {
+          "value": "PLLMUL59",
+          "label": "x59",
+          "factor": 59
+        },
+        {
+          "value": "PLLMUL60",
+          "label": "x60",
+          "factor": 60
+        },
+        {
+          "value": "PLLMUL61",
+          "label": "x61",
+          "factor": 61
+        },
+        {
+          "value": "PLLMUL62",
+          "label": "x62",
+          "factor": 62
+        },
+        {
+          "value": "PLLMUL63",
+          "label": "x63",
+          "factor": 63
+        }
+      ],
+      "inid": "PLL_SRC_SEL"
+    },
+    {
+      "id": "SYSCLK_SEL",
+      "kind": "mux",
+      "label": "SW",
+      "options": [
+        {
+          "value": "HSI8M",
+          "label": "HSI8M",
+          "source": "HSI_SRC"
+        },
+        {
+          "value": "PLL",
+          "label": "PLL",
+          "source": "PLL_MUL"
+        },
+        {
+          "value": "HSE",
+          "label": "HSE",
+          "source": "HSE_SRC"
+        }
+      ]
+    },
+    {
+      "id": "SYSCLK_CLK",
+      "kind": "output",
+      "label": "SYSCLK",
+      "inid": "SYSCLK_SEL",
+      "limits": {
+        "maxHz": 72000000
+      }
+    },
+    {
+      "id": "AHB_DIV",
+      "kind": "divider",
+      "label": "AHB PRESC",
+      "options": [
+        {
+          "value": "div1",
+          "label": "/1",
+          "factor": 1
+        },
+        {
+          "value": "div2",
+          "label": "/2",
+          "factor": 2
+        },
+        {
+          "value": "div4",
+          "label": "/4",
+          "factor": 4
+        },
+        {
+          "value": "div8",
+          "label": "/8",
+          "factor": 8
+        },
+        {
+          "value": "div16",
+          "label": "/16",
+          "factor": 16
+        },
+        {
+          "value": "div64",
+          "label": "/64",
+          "factor": 64
+        },
+        {
+          "value": "div128",
+          "label": "/128",
+          "factor": 128
+        },
+        {
+          "value": "div256",
+          "label": "/256",
+          "factor": 256
+        },
+        {
+          "value": "div512",
+          "label": "/512",
+          "factor": 512
+        }
+      ],
+      "inid": "SYSCLK_CLK"
+    },
+    {
+      "id": "HCLK_CLK",
+      "kind": "output",
+      "label": "HCLK",
+      "inid": "AHB_DIV"
+    },
+    {
+      "id": "APB1_DIV",
+      "kind": "divider",
+      "label": "APB1 PRESC",
+      "options": [
+        {
+          "value": "div1",
+          "label": "/1",
+          "factor": 1
+        },
+        {
+          "value": "div2",
+          "label": "/2",
+          "factor": 2
+        },
+        {
+          "value": "div4",
+          "label": "/4",
+          "factor": 4
+        },
+        {
+          "value": "div8",
+          "label": "/8",
+          "factor": 8
+        },
+        {
+          "value": "div16",
+          "label": "/16",
+          "factor": 16
+        }
+      ],
+      "inid": "HCLK_CLK"
+    },
+    {
+      "id": "PCLK1_CLK",
+      "kind": "output",
+      "label": "PCLK1",
+      "inid": "APB1_DIV"
+    },
+    {
+      "id": "APB2_DIV",
+      "kind": "divider",
+      "label": "APB2 PRESC",
+      "options": [
+        {
+          "value": "div1",
+          "label": "/1",
+          "factor": 1
+        },
+        {
+          "value": "div2",
+          "label": "/2",
+          "factor": 2
+        },
+        {
+          "value": "div4",
+          "label": "/4",
+          "factor": 4
+        },
+        {
+          "value": "div8",
+          "label": "/8",
+          "factor": 8
+        },
+        {
+          "value": "div16",
+          "label": "/16",
+          "factor": 16
+        }
+      ],
+      "inid": "HCLK_CLK"
+    },
+    {
+      "id": "PCLK2_CLK",
+      "kind": "output",
+      "label": "PCLK2",
+      "inid": "APB2_DIV"
+    },
+    {
+      "id": "APB1_TIM_DIV",
+      "kind": "divider",
+      "label": "APB1 TIM DIV",
+      "control": "APB1_DIV",
+      "mode": "doubleUnlessDiv1",
+      "inid": "PCLK1_CLK"
+    },
+    {
+      "id": "APB1_TIM_CLK",
+      "kind": "output",
+      "label": "APB1 Timers",
+      "inid": "APB1_TIM_DIV"
+    },
+    {
+      "id": "APB2_TIM_DIV",
+      "kind": "divider",
+      "label": "APB2 TIM DIV",
+      "control": "APB2_DIV",
+      "mode": "doubleUnlessDiv1",
+      "inid": "PCLK2_CLK"
+    },
+    {
+      "id": "APB2_TIM_CLK",
+      "kind": "output",
+      "label": "APB2 Timers",
+      "inid": "APB2_TIM_DIV"
+    },
+    {
+      "id": "ADC_DIV",
+      "kind": "divider",
+      "label": "ADC_CLK_DIV",
+      "options": [
+        {
+          "value": "div2",
+          "label": "/2",
+          "factor": 2
+        },
+        {
+          "value": "div4",
+          "label": "/4",
+          "factor": 4
+        },
+        {
+          "value": "div6",
+          "label": "/6",
+          "factor": 6
+        },
+        {
+          "value": "div8",
+          "label": "/8",
+          "factor": 8
+        },
+        {
+          "value": "div12",
+          "label": "/12",
+          "factor": 12
+        },
+        {
+          "value": "div16",
+          "label": "/16",
+          "factor": 16
+        }
+      ],
+      "inid": "PCLK2_CLK"
+    },
+    {
+      "id": "ADC_CLK",
+      "kind": "output",
+      "label": "ADC",
+      "inid": "ADC_DIV"
+    },
+    {
+      "id": "MCO_SEL",
+      "kind": "mux",
+      "label": "MCO",
+      "options": [
+        {
+          "value": "LSE",
+          "label": "LSE",
+          "source": "LSE_SRC"
+        },
+        {
+          "value": "LSI",
+          "label": "LSI",
+          "source": "LSI_SRC"
+        },
+        {
+          "value": "PLL",
+          "label": "PLL",
+          "source": "PLL_MUL"
+        },
+        {
+          "value": "SYSCLK",
+          "label": "SYSCLK",
+          "source": "SYSCLK_CLK"
+        },
+        {
+          "value": "HSE",
+          "label": "HSE",
+          "source": "HSE_SRC"
+        },
+        {
+          "value": "HSI8M",
+          "label": "HSI8M",
+          "source": "HSI_SRC"
+        },
+        {
+          "value": "HSI48M",
+          "label": "HSI48M",
+          "source": "HSI48M_SRC"
+        }
+      ]
+    },
+    {
+      "id": "MCO_DIV",
+      "kind": "divider",
+      "label": "MCO PRESC",
+      "options": [
+        {
+          "value": "div1",
+          "label": "/1",
+          "factor": 1
+        },
+        {
+          "value": "div2",
+          "label": "/2",
+          "factor": 2
+        },
+        {
+          "value": "div4",
+          "label": "/4",
+          "factor": 4
+        },
+        {
+          "value": "div8",
+          "label": "/8",
+          "factor": 8
+        },
+        {
+          "value": "div16",
+          "label": "/16",
+          "factor": 16
+        },
+        {
+          "value": "div32",
+          "label": "/32",
+          "factor": 32
+        },
+        {
+          "value": "div64",
+          "label": "/64",
+          "factor": 64
+        },
+        {
+          "value": "div128",
+          "label": "/128",
+          "factor": 128
+        }
+      ],
+      "inid": "MCO_SEL"
+    },
+    {
+      "id": "MCO_CLK",
+      "kind": "output",
+      "label": "MCO",
+      "inid": "MCO_DIV"
+    },
+    {
+      "id": "RTC_SEL",
+      "kind": "mux",
+      "label": "RTCSEL",
+      "options": [
+        {
+          "value": "LSI",
+          "label": "LSI",
+          "source": "LSI_SRC"
+        },
+        {
+          "value": "LSE",
+          "label": "LSE",
+          "source": "LSE_SRC"
+        },
+        {
+          "value": "HSE_DIV128",
+          "label": "HSE/128",
+          "source": "HSE_128_DIV"
+        }
+      ]
+    },
+    {
+      "id": "HSE_128_DIV",
+      "kind": "divider",
+      "label": "HSE/128",
+      "fixedFactor": 128,
+      "inid": "HSE_SRC"
+    },
+    {
+      "id": "RTC_CLK",
+      "kind": "output",
+      "label": "RTC",
+      "inid": "RTC_SEL"
+    },
+    {
+      "id": "HSE_CLK_DIV",
+      "kind": "divider",
+      "label": "HSE_CLK_DIV",
+      "options": [
+        {
+          "value": "div2",
+          "label": "/2",
+          "factor": 2
+        }
+      ],
+      "inid": "HSE_SRC"
+    },
+    {
+      "id": "USB_SEL",
+      "kind": "mux",
+      "label": "USBSEL",
+      "options": [
+        {
+          "value": "HSI48M",
+          "label": "HSI48M",
+          "source": "HSI48M_SRC"
+        },
+        {
+          "value": "PLL",
+          "label": "PLL",
+          "source": "PLL_USB_CLK_DIV"
+        }
+      ]
+    },
+    {
+      "id": "PLL_USB_CLK_DIV",
+      "kind": "divider",
+      "label": "PLL USB DIV",
+      "options": [
+        {
+          "value": "div1",
+          "label": "/1",
+          "factor": 1
+        },
+        {
+          "value": "div15",
+          "label": "/1.5",
+          "factor": 1.5
+        },
+        {
+          "value": "div2",
+          "label": "/2",
+          "factor": 2
+        },
+        {
+          "value": "div25",
+          "label": "/2.5",
+          "factor": 2.5
+        },
+        {
+          "value": "div3",
+          "label": "/3",
+          "factor": 3
+        },
+        {
+          "value": "div35",
+          "label": "/3.5",
+          "factor": 3.5
+        },
+        {
+          "value": "div4",
+          "label": "/4",
+          "factor": 4
+        }
+      ],
+      "inid": "PLL_MUL"
+    },
+    {
+      "id": "USB_CLK",
+      "kind": "output",
+      "label": "USB",
+      "inid": "USB_SEL"
+    },
+    {
+      "id": "CAN_SEL",
+      "kind": "mux",
+      "label": "CANSEL",
+      "options": [
+        {
+          "value": "HSE",
+          "label": "HSE",
+          "source": "HSE_SRC"
+        },
+        {
+          "value": "PLL",
+          "label": "PLL",
+          "source": "PLL_CAN_CLK_DIV"
+        }
+      ]
+    },
+    {
+      "id": "PLL_CAN_CLK_DIV",
+      "kind": "divider",
+      "label": "PLL CAN DIV",
+      "options": [
+        {
+          "value": "div1",
+          "label": "/1",
+          "factor": 1
+        },
+        {
+          "value": "div2",
+          "label": "/2",
+          "factor": 2
+        },
+        {
+          "value": "div3",
+          "label": "/3",
+          "factor": 3
+        },
+        {
+          "value": "div4",
+          "label": "/4",
+          "factor": 4
+        },
+        {
+          "value": "div5",
+          "label": "/5",
+          "factor": 5
+        },
+        {
+          "value": "div6",
+          "label": "/6",
+          "factor": 6
+        },
+        {
+          "value": "div7",
+          "label": "/7",
+          "factor": 7
+        },
+        {
+          "value": "div8",
+          "label": "/8",
+          "factor": 8
+        }
+      ],
+      "inid": "PLL_MUL"
+    },
+    {
+      "id": "CAN_CLK",
+      "kind": "output",
+      "label": "CAN",
+      "inid": "CAN_SEL"
+    },
+    {
+      "id": "I2S_CLK",
+      "kind": "output",
+      "label": "I2S",
+      "inid": "SYSCLK_CLK"
+    },
+    {
+      "id": "SDIO_CLK",
+      "kind": "output",
+      "label": "SDIO",
+      "inid": "HCLK_CLK"
+    },
+    {
+      "id": "FCLK_CLK",
+      "kind": "output",
+      "label": "AHB slave",
+      "inid": "HCLK_CLK"
+    },
+    {
+      "id": "SYSTICK_DIV",
+      "kind": "divider",
+      "label": "SYSTICK_DIV",
+      "options": [
+        {
+          "value": "div8",
+          "label": "/8",
+          "factor": 8
+        }
+      ],
+      "inid": "AHB_DIV"
+    },
+    {
+      "id": "SYSTICK_CLK",
+      "kind": "output",
+      "label": "Cortex-M4F Systick",
+      "inid": "SYSTICK_DIV"
+    },
+    {
+      "id": "IWDG_CLK",
+      "kind": "output",
+      "label": "IWDG",
+      "inid": "LSI_SRC"
+    },
+    {
+      "id": "RCC_CLK",
+      "kind": "output",
+      "label": "RCC",
+      "inid": "HSI10M_SRC"
+    }
+  ],
+  "consumerPaths": {
+    "SYSCLK": [
+      "SYSCLK_SEL",
+      "SYSCLK_CLK"
+    ],
+    "HCLK": [
+      "SYSCLK_SEL",
+      "SYSCLK_CLK",
+      "AHB_DIV",
+      "HCLK_CLK"
+    ],
+    "PCLK1": [
+      "SYSCLK_SEL",
+      "SYSCLK_CLK",
+      "AHB_DIV",
+      "HCLK_CLK",
+      "APB1_DIV",
+      "PCLK1_CLK"
+    ],
+    "PCLK2": [
+      "SYSCLK_SEL",
+      "SYSCLK_CLK",
+      "AHB_DIV",
+      "HCLK_CLK",
+      "APB2_DIV",
+      "PCLK2_CLK"
+    ],
+    "APB1_TIM": [
+      "SYSCLK_SEL",
+      "SYSCLK_CLK",
+      "AHB_DIV",
+      "HCLK_CLK",
+      "APB1_DIV",
+      "PCLK1_CLK",
+      "APB1_TIM_DIV",
+      "APB1_TIM_CLK"
+    ],
+    "APB2_TIM": [
+      "SYSCLK_SEL",
+      "SYSCLK_CLK",
+      "AHB_DIV",
+      "HCLK_CLK",
+      "APB2_DIV",
+      "PCLK2_CLK",
+      "APB2_TIM_DIV",
+      "APB2_TIM_CLK"
+    ],
+    "ADC": [
+      "SYSCLK_SEL",
+      "SYSCLK_CLK",
+      "AHB_DIV",
+      "HCLK_CLK",
+      "APB2_DIV",
+      "PCLK2_CLK",
+      "ADC_DIV",
+      "ADC_CLK"
+    ],
+    "MCO": [
+      "MCO_SEL",
+      "MCO_DIV",
+      "MCO_CLK"
+    ],
+    "RTC": [
+      "RTC_SEL",
+      "RTC_CLK"
+    ],
+    "USB": [
+      "USB_SEL",
+      "USB_CLK"
+    ],
+    "CAN": [
+      "CAN_SEL",
+      "CAN_CLK"
+    ],
+    "I2S": [
+      "SYSCLK_SEL",
+      "SYSCLK_CLK",
+      "I2S_CLK"
+    ],
+    "SDIO": [
+      "SYSCLK_SEL",
+      "SYSCLK_CLK",
+      "AHB_DIV",
+      "HCLK_CLK",
+      "SDIO_CLK"
+    ],
+    "FCLK": [
+      "SYSCLK_SEL",
+      "SYSCLK_CLK",
+      "AHB_DIV",
+      "HCLK_CLK",
+      "FCLK_CLK"
+    ],
+    "SYSTICK": [
+      "SYSCLK_SEL",
+      "SYSCLK_CLK",
+      "AHB_DIV",
+      "SYSTICK_DIV",
+      "SYSTICK_CLK"
+    ],
+    "IWDG": [
+      "LSI_SRC",
+      "IWDG_CLK"
+    ],
+    "RCC": [
+      "HSI10M_SRC",
+      "RCC_CLK"
+    ]
+  },
+  "formulas": {
+    "PCLK": "HCLK / PPRE",
+    "TIM_PCLK": "PPRE == 1 ? PCLK : PCLK * 2",
+    "ADC_CLK": "PCLK / ADCDIV"
+  },
+  "gaps": []
+}

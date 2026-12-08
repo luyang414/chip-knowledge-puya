@@ -1,0 +1,33 @@
+{
+  "series": "PY32F072E",
+  "domain": "mcu",
+  "vendor": "puya",
+  "subject": "py32f072e",
+  "parts": [
+    { "id": "PY32F072C1BT7-E", "package": "LQFP48", "pinCount": 48 },
+    { "id": "PY32F072C1BU7-E", "package": "QFN48", "pinCount": 48 },
+    { "id": "PY32F072K3BU7-E", "package": "QFN32", "pinCount": 32 },
+    { "id": "PY32F072R1BT7-E", "package": "LQFP64", "pinCount": 64 }
+  ],
+  "skill": {
+    "skill_id": "kb-mcu-puya-py32f072e",
+    "version": "0.1.40",
+    "title": "普冉 PY32F072E 知识包",
+    "capabilities": ["usart", "adc", "spi", "i2c", "tim", "pvd", "ctc", "iwdg", "wwdg", "can", "usb", "lptim", "rtc", "comp", "opa", "dac", "lcd", "i2s", "crc", "div"],
+    "query_binding": {
+      "format": "vendor-query-binding/1",
+      "request": ["packageId", "packageVersion", "device", "package"],
+      "response": ["packageId", "packageVersion", "device", "package"]
+    },
+    "license": "Vendor terms apply to the original files.",
+    "distribution": "distributable"
+  },
+  "build": { "entry": "scripts/build-candidate.mjs" },
+  "inputs": {
+    "rawRoot": "env:RAW_ROOT",
+    "v3Root": "env:V3_ROOT",
+    "coreJson": "raw:system/core.json",
+    "coverageJson": "raw:v3/coverage.json",
+    "ideCjs": "v3:v3/chip/PY32F072E/ide.cjs"
+  }
+}

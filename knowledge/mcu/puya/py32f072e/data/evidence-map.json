@@ -1,0 +1,513 @@
+{
+  "format": "mcu-knowledge-evidence/0.1",
+  "facts": {
+    "calculation.tim.pwm": [
+      { "source_id": "PY32F072E-reference-v0.2", "chunk_id": "64393e968a35aa24", "match": "PWM模式1" },
+      { "source_id": "PY32F072E-reference-v0.2", "chunk_id": "62c32d6ac026c6c8", "match": "预分频器" }
+    ],
+    "calculation.tim.dead_time": [
+      { "source_id": "PY32F072E-reference-v0.2", "chunk_id": "43aea331e871ddca", "match": "死区发生器设置" },
+      { "source_id": "PY32F072E-reference-v0.2", "chunk_id": "6c32188774316062", "match": "时钟分频因子" }
+    ],
+    "calculation.adc.conversion_time": [
+      { "source_id": "PY32F072E-reference-v0.2", "chunk_id": "19f3f77399018691", "match": "总转换时间" },
+      { "source_id": "PY32F072E-reference-v0.2", "chunk_id": "aaaac93bf1b46480", "match": "每种分辨率的最小转换时间" },
+      { "source_id": "PY32F072E-reference-v0.2", "chunk_id": "9720a6cd1cd18b45", "match": "选择通道x的采样时间" }
+    ],
+    "peripheral-field.ADC_InitTypeDef.ExternalTrigConv": [
+      {
+        "source_id": "PY32F072E-sdk-v1.1.2",
+        "sdk_path": "PY32F072E_Firmware_V1.1.2/Drivers/PY32F072E_HAL_Driver/Inc/py32f072e_hal_adc.h",
+        "line": 88,
+        "match": "uint32_t ExternalTrigConv;"
+      },
+      {
+        "source_id": "PY32F072E-sdk-v1.1.2",
+        "sdk_path": "PY32F072E_Firmware_V1.1.2/Drivers/PY32F072E_HAL_Driver/Inc/py32f072e_hal_adc_ex.h",
+        "line": 351,
+        "match": "#define IS_ADC_EXTTRIG("
+      }
+    ],
+    "peripheral-field.TIM_Base_InitTypeDef.Prescaler": [
+      {
+        "source_id": "PY32F072E-sdk-v1.1.2",
+        "sdk_path": "PY32F072E_Firmware_V1.1.2/Drivers/PY32F072E_HAL_Driver/Inc/py32f072e_hal_tim.h",
+        "line": 60,
+        "match": "uint32_t Prescaler;"
+      },
+      {
+        "source_id": "PY32F072E-sdk-v1.1.2",
+        "sdk_path": "PY32F072E_Firmware_V1.1.2/Drivers/PY32F072E_HAL_Driver/Inc/py32f072e_hal_tim.h",
+        "line": 61,
+        "match": "Max_Data = 0xFFFF"
+      },
+      {
+        "source_id": "PY32F072E-reference-v0.2",
+        "chunk_id": "1808667ed9b07ef0",
+        "match": "预分频器"
+      }
+    ],
+    "peripheral-field.TIM_Base_InitTypeDef.Period": [
+      {
+        "source_id": "PY32F072E-reference-v0.2",
+        "chunk_id": "d66da100eba3ad51",
+        "match": "计数器不工作"
+      },
+      {
+        "source_id": "PY32F072E-sdk-v1.1.2",
+        "sdk_path": "PY32F072E_Firmware_V1.1.2/Drivers/PY32F072E_HAL_Driver/Inc/py32f072e_hal_tim.h",
+        "line": 66,
+        "match": "uint32_t Period;"
+      }
+    ],
+    "peripheral-field.TIM_OC_InitTypeDef.OCMode": [
+      {
+        "source_id": "PY32F072E-sdk-v1.1.2",
+        "sdk_path": "PY32F072E_Firmware_V1.1.2/Drivers/PY32F072E_HAL_Driver/Inc/py32f072e_hal_tim.h",
+        "line": 1701,
+        "match": "#define IS_TIM_PWM_MODE("
+      },
+      {
+        "source_id": "PY32F072E-sdk-v1.1.2",
+        "sdk_path": "PY32F072E_Firmware_V1.1.2/Drivers/PY32F072E_HAL_Driver/Src/py32f072e_hal_tim.c",
+        "line": 3589,
+        "match": "IS_TIM_PWM_MODE(sConfig->OCMode)"
+      }
+    ],
+    "peripheral-config.adc.software-trigger": [
+      {
+        "source_id": "PY32F072E-sdk-v1.1.2",
+        "sdk_path": "PY32F072E_Firmware_V1.1.2/Drivers/PY32F072E_HAL_Driver/Inc/py32f072e_hal_adc.h",
+        "line": 89,
+        "match": "If set to ADC_SOFTWARE_START"
+      }
+    ],
+    "peripheral-config.adc.single-rank": [
+      {
+        "source_id": "PY32F072E-sdk-v1.1.2",
+        "sdk_path": "PY32F072E_Firmware_V1.1.2/Drivers/PY32F072E_HAL_Driver/Inc/py32f072e_hal_adc.h",
+        "line": 70,
+        "match": "uint32_t ScanConvMode;"
+      },
+      {
+        "source_id": "PY32F072E-sdk-v1.1.2",
+        "sdk_path": "PY32F072E_Firmware_V1.1.2/Drivers/PY32F072E_HAL_Driver/Inc/py32f072e_hal_adc.h",
+        "line": 372,
+        "match": "#define ADC_REGULAR_RANK_1 "
+      }
+    ],
+    "peripheral-config.adc.sample-time-clock": [
+      {
+        "source_id": "PY32F072E-sdk-v1.1.2",
+        "sdk_path": "PY32F072E_Firmware_V1.1.2/Drivers/PY32F072E_HAL_Driver/Inc/py32f072e_hal_adc.h",
+        "line": 109,
+        "match": "Unit: ADC clock cycles"
+      }
+    ],
+    "peripheral-config.adc.calibrate-before-conversion": [
+      {
+        "source_id": "PY32F072E-sdk-v1.1.2",
+        "sdk_path": "PY32F072E_Firmware_V1.1.2/Projects/PY32F072E-STK/Example/ADC/ADC_SingleConversion_TriggerSW_IT/Src/main.c",
+        "line": 119,
+        "match": "HAL_ADCEx_Calibration_Start(&AdcHandle)"
+      }
+    ],
+    "peripheral-config.tim.pwm-period-nonzero": [
+      {
+        "source_id": "PY32F072E-reference-v0.2",
+        "chunk_id": "d66da100eba3ad51",
+        "match": "计数器不工作"
+      }
+    ],
+    "peripheral-config.tim.pwm-frequency": [
+      {
+        "source_id": "PY32F072E-reference-v0.2",
+        "chunk_id": "749a25a7010ae054",
+        "match": "向上计数器"
+      },
+      {
+        "source_id": "PY32F072E-reference-v0.2",
+        "chunk_id": "1808667ed9b07ef0",
+        "match": "预分频器"
+      },
+      {
+        "source_id": "PY32F072E-reference-v0.2",
+        "chunk_id": "d66da100eba3ad51",
+        "match": "计数器不工作"
+      }
+    ],
+    "peripheral-config.tim.pwm-duty": [
+      {
+        "source_id": "PY32F072E-reference-v0.2",
+        "chunk_id": "93f1eee839c6518a",
+        "match": "占空比"
+      }
+    ],
+    "peripheral-config.tim.pwm-start": [
+      {
+        "source_id": "PY32F072E-sdk-v1.1.2",
+        "sdk_path": "PY32F072E_Firmware_V1.1.2/Drivers/PY32F072E_HAL_Driver/Src/py32f072e_hal_tim.c",
+        "line": 78,
+        "match": "HAL_TIM_PWM_ConfigChannel"
+      },
+      {
+        "source_id": "PY32F072E-sdk-v1.1.2",
+        "sdk_path": "PY32F072E_Firmware_V1.1.2/Drivers/PY32F072E_HAL_Driver/Src/py32f072e_hal_tim.c",
+        "line": 90,
+        "match": "HAL_TIM_PWM_Start()"
+      }
+    ],
+    "pins:USART1:TX:PA9:1": [
+      {
+        "source_id": "PY32F072E-datasheet-v1.2",
+        "chunk_id": "99e82b8fa2b7002f",
+        "section_slug": "054-3-1-端口a复用功能映射",
+        "match": "PA9 | TIM15_BKIN | USART1_TX"
+      },
+      {
+        "source_id": "PY32F072E-sdk-v1.1.2",
+        "sdk_path": "PY32F072E_Firmware_V1.1.2/Drivers/PY32F072E_HAL_Driver/Inc/py32f072e_hal_gpio_ex.h",
+        "line": 83,
+        "match": "GPIO_AF1_USART1"
+      }
+    ],
+    "pins:USART1:RX:PA10:1": [
+      {
+        "source_id": "PY32F072E-datasheet-v1.2",
+        "chunk_id": "99e82b8fa2b7002f",
+        "section_slug": "054-3-1-端口a复用功能映射",
+        "match": "PA10 | TIM17 BKIN | USART1_RX"
+      },
+      {
+        "source_id": "PY32F072E-sdk-v1.1.2",
+        "sdk_path": "PY32F072E_Firmware_V1.1.2/Drivers/PY32F072E_HAL_Driver/Inc/py32f072e_hal_gpio_ex.h",
+        "line": 83,
+        "match": "GPIO_AF1_USART1"
+      }
+    ],
+    "rcc:USART1:gate": [
+      {
+        "source_id": "PY32F072E-reference-v0.2",
+        "chunk_id": "ad88a10d91b12c71",
+        "section_slug": "126-8-5-16-apb外设时钟使能寄存器2-rcc_apbenr2",
+        "match": "USART1EN"
+      },
+      {
+        "source_id": "PY32F072E-sdk-v1.1.2",
+        "sdk_path": "PY32F072E_Firmware_V1.1.2/Drivers/PY32F072E_HAL_Driver/Inc/py32f072e_hal_rcc.h",
+        "line": 1004,
+        "match": "RCC_APBENR2_USART1EN"
+      }
+    ],
+    "rcc:ADC1:gate": [
+      {
+        "source_id": "PY32F072E-sdk-v1.1.2",
+        "sdk_path": "PY32F072E_Firmware_V1.1.2/Drivers/PY32F072E_HAL_Driver/Inc/py32f072e_hal_rcc.h",
+        "line": 1048,
+        "match": "RCC_APBENR2_ADCEN"
+      }
+    ],
+    "rcc:ADC1:divider": [
+      {
+        "source_id": "PY32F072E-reference-v0.2",
+        "chunk_id": "c750a5b1fedef332",
+        "section_slug": "309-16-3-4-adc时钟",
+        "match": "RCC_CR.ADC_DIV"
+      },
+      {
+        "source_id": "PY32F072E-sdk-v1.1.2",
+        "sdk_path": "PY32F072E_Firmware_V1.1.2/Drivers/CMSIS/Device/PY32F072E/Include/py32f072ex6.h",
+        "line": 4397,
+        "match": "RCC_CR_ADC_DIV_Pos"
+      }
+    ],
+    "rcc:TIM2:gate": [
+      {
+        "source_id": "PY32F072E-sdk-v1.1.2",
+        "sdk_path": "PY32F072E_Firmware_V1.1.2/Drivers/PY32F072E_HAL_Driver/Inc/py32f072e_hal_rcc.h",
+        "line": 959,
+        "match": "RCC_APBENR1_TIM2EN"
+      }
+    ],
+    "rcc:TIM2:multiplier": [
+      {
+        "source_id": "PY32F072E-reference-v0.2",
+        "chunk_id": "50a373d9bb8de2c6",
+        "section_slug": "113-8-5-3-时钟配置寄存器-rcc_cfgr",
+        "match": "14： 12 | PPRE[2： 0]"
+      },
+      {
+        "source_id": "PY32F072E-sdk-v1.1.2",
+        "sdk_path": "PY32F072E_Firmware_V1.1.2/Drivers/PY32F072E_HAL_Driver/Src/py32f072e_hal_timebase_tim_template.c",
+        "line": 89,
+        "match": "uwTimclock = 2 * HAL_RCC_GetPCLK1Freq()"
+      }
+    ],
+    "rcc:PVD:gate": [
+      {
+        "source_id": "PY32F072E-sdk-v1.1.2",
+        "sdk_path": "PY32F072E_Firmware_V1.1.2/Drivers/CMSIS/Device/PY32F072E/Include/py32f072exB.h",
+        "line": 4815,
+        "match": "RCC_APBENR1_PWREN"
+      },
+      {
+        "source_id": "PY32F072E-sdk-v1.1.2",
+        "sdk_path": "PY32F072E_Firmware_V1.1.2/Drivers/PY32F072E_HAL_Driver/Inc/py32f072e_hal_rcc.h",
+        "line": 840,
+        "match": "__HAL_RCC_PWR_CLK_ENABLE"
+      }
+    ],
+    "rcc:CTC:gate": [
+      {
+        "source_id": "PY32F072E-sdk-v1.1.2",
+        "sdk_path": "PY32F072E_Firmware_V1.1.2/Drivers/CMSIS/Device/PY32F072E/Include/py32f072exB.h",
+        "line": 4812,
+        "match": "RCC_APBENR1_CTCEN"
+      },
+      {
+        "source_id": "PY32F072E-sdk-v1.1.2",
+        "sdk_path": "PY32F072E_Firmware_V1.1.2/Drivers/PY32F072E_HAL_Driver/Inc/py32f072e_hal_rcc.h",
+        "line": 877,
+        "match": "__HAL_RCC_CTC_CLK_ENABLE"
+      }
+    ],
+    "rcc:WWDG:gate": [
+      {
+        "source_id": "PY32F072E-sdk-v1.1.2",
+        "sdk_path": "PY32F072E_Firmware_V1.1.2/Drivers/CMSIS/Device/PY32F072E/Include/py32f072exB.h",
+        "line": 4784,
+        "match": "RCC_APBENR1_WWDGEN"
+      },
+      {
+        "source_id": "PY32F072E-sdk-v1.1.2",
+        "sdk_path": "PY32F072E_Firmware_V1.1.2/Drivers/PY32F072E_HAL_Driver/Inc/py32f072e_hal_rcc.h",
+        "line": 773,
+        "match": "__HAL_RCC_WWDG_CLK_ENABLE"
+      }
+    ],
+    "rcc:CAN1:gate": [
+      {
+        "source_id": "PY32F072E-sdk-v1.1.2",
+        "sdk_path": "PY32F072E_Firmware_V1.1.2/Drivers/CMSIS/Device/PY32F072E/Include/py32f072exB.h",
+        "line": 4809,
+        "match": "RCC_APBENR1_CAN1EN"
+      },
+      {
+        "source_id": "PY32F072E-sdk-v1.1.2",
+        "sdk_path": "PY32F072E_Firmware_V1.1.2/Drivers/PY32F072E_HAL_Driver/Inc/py32f072e_hal_rcc.h",
+        "line": 887,
+        "match": "__HAL_RCC_CAN1_CLK_ENABLE"
+      }
+    ],
+    "rcc:USB:gate": [
+      {
+        "source_id": "PY32F072E-sdk-v1.1.2",
+        "sdk_path": "PY32F072E_Firmware_V1.1.2/Drivers/CMSIS/Device/PY32F072E/Include/py32f072exB.h",
+        "line": 4805,
+        "match": "RCC_APBENR1_USBEN"
+      },
+      {
+        "source_id": "PY32F072E-sdk-v1.1.2",
+        "sdk_path": "PY32F072E_Firmware_V1.1.2/Drivers/PY32F072E_HAL_Driver/Inc/py32f072e_hal_rcc.h",
+        "line": 897,
+        "match": "__HAL_RCC_USB_CLK_ENABLE"
+      }
+    ],
+    "rcc:LPTIM:gate": [
+      {
+        "source_id": "PY32F072E-sdk-v1.1.2",
+        "sdk_path": "PY32F072E_Firmware_V1.1.2/Drivers/CMSIS/Device/PY32F072E/Include/py32f072exB.h",
+        "line": 4827,
+        "match": "RCC_APBENR1_LPTIMEN"
+      },
+      {
+        "source_id": "PY32F072E-sdk-v1.1.2",
+        "sdk_path": "PY32F072E_Firmware_V1.1.2/Drivers/PY32F072E_HAL_Driver/Inc/py32f072e_hal_rcc.h",
+        "line": 848,
+        "match": "__HAL_RCC_LPTIM_CLK_ENABLE"
+      }
+    ],
+    "rcc:RTC:gate": [
+      {
+        "source_id": "PY32F072E-sdk-v1.1.2",
+        "sdk_path": "PY32F072E_Firmware_V1.1.2/Drivers/CMSIS/Device/PY32F072E/Include/py32f072exB.h",
+        "line": 4921,
+        "match": "RCC_BDCR_RTCEN"
+      },
+      {
+        "source_id": "PY32F072E-sdk-v1.1.2",
+        "sdk_path": "PY32F072E_Firmware_V1.1.2/Drivers/PY32F072E_HAL_Driver/Inc/py32f072e_hal_rcc.h",
+        "line": 1702,
+        "match": "__HAL_RCC_RTC_ENABLE"
+      }
+    ],
+    "rcc:COMP1:gate": [
+      {
+        "source_id": "PY32F072E-sdk-v1.1.2",
+        "sdk_path": "PY32F072E_Firmware_V1.1.2/Drivers/CMSIS/Device/PY32F072E/Include/py32f072exB.h",
+        "line": 4863,
+        "match": "RCC_APBENR2_COMP1EN"
+      },
+      {
+        "source_id": "PY32F072E-sdk-v1.1.2",
+        "sdk_path": "PY32F072E_Firmware_V1.1.2/Drivers/PY32F072E_HAL_Driver/Inc/py32f072e_hal_rcc.h",
+        "line": 1055,
+        "match": "__HAL_RCC_COMP1_CLK_ENABLE"
+      }
+    ],
+    "rcc:COMP2:gate": [
+      {
+        "source_id": "PY32F072E-sdk-v1.1.2",
+        "sdk_path": "PY32F072E_Firmware_V1.1.2/Drivers/CMSIS/Device/PY32F072E/Include/py32f072exB.h",
+        "line": 4866,
+        "match": "RCC_APBENR2_COMP2EN"
+      },
+      {
+        "source_id": "PY32F072E-sdk-v1.1.2",
+        "sdk_path": "PY32F072E_Firmware_V1.1.2/Drivers/PY32F072E_HAL_Driver/Inc/py32f072e_hal_rcc.h",
+        "line": 1065,
+        "match": "__HAL_RCC_COMP2_CLK_ENABLE"
+      }
+    ],
+    "rcc:COMP3:gate": [
+      {
+        "source_id": "PY32F072E-sdk-v1.1.2",
+        "sdk_path": "PY32F072E_Firmware_V1.1.2/Drivers/CMSIS/Device/PY32F072E/Include/py32f072exB.h",
+        "line": 4869,
+        "match": "RCC_APBENR2_COMP3EN"
+      },
+      {
+        "source_id": "PY32F072E-sdk-v1.1.2",
+        "sdk_path": "PY32F072E_Firmware_V1.1.2/Drivers/PY32F072E_HAL_Driver/Inc/py32f072e_hal_rcc.h",
+        "line": 1075,
+        "match": "__HAL_RCC_COMP3_CLK_ENABLE"
+      }
+    ],
+    "rcc:OPA1:gate": [
+      {
+        "source_id": "PY32F072E-sdk-v1.1.2",
+        "sdk_path": "PY32F072E_Firmware_V1.1.2/Drivers/CMSIS/Device/PY32F072E/Include/py32f072exB.h",
+        "line": 4824,
+        "match": "RCC_APBENR1_OPAEN"
+      },
+      {
+        "source_id": "PY32F072E-sdk-v1.1.2",
+        "sdk_path": "PY32F072E_Firmware_V1.1.2/Drivers/PY32F072E_HAL_Driver/Inc/py32f072e_hal_rcc.h",
+        "line": 857,
+        "match": "__HAL_RCC_OPA_CLK_ENABLE"
+      }
+    ],
+    "rcc:OPA2:gate": [
+      {
+        "source_id": "PY32F072E-sdk-v1.1.2",
+        "sdk_path": "PY32F072E_Firmware_V1.1.2/Drivers/CMSIS/Device/PY32F072E/Include/py32f072exB.h",
+        "line": 4824,
+        "match": "RCC_APBENR1_OPAEN"
+      },
+      {
+        "source_id": "PY32F072E-sdk-v1.1.2",
+        "sdk_path": "PY32F072E_Firmware_V1.1.2/Drivers/PY32F072E_HAL_Driver/Inc/py32f072e_hal_rcc.h",
+        "line": 857,
+        "match": "__HAL_RCC_OPA_CLK_ENABLE"
+      }
+    ],
+    "rcc:OPA3:gate": [
+      {
+        "source_id": "PY32F072E-sdk-v1.1.2",
+        "sdk_path": "PY32F072E_Firmware_V1.1.2/Drivers/CMSIS/Device/PY32F072E/Include/py32f072exB.h",
+        "line": 4824,
+        "match": "RCC_APBENR1_OPAEN"
+      },
+      {
+        "source_id": "PY32F072E-sdk-v1.1.2",
+        "sdk_path": "PY32F072E_Firmware_V1.1.2/Drivers/PY32F072E_HAL_Driver/Inc/py32f072e_hal_rcc.h",
+        "line": 857,
+        "match": "__HAL_RCC_OPA_CLK_ENABLE"
+      }
+    ],
+    "rcc:DAC1:gate": [
+      {
+        "source_id": "PY32F072E-sdk-v1.1.2",
+        "sdk_path": "PY32F072E_Firmware_V1.1.2/Drivers/CMSIS/Device/PY32F072E/Include/py32f072exB.h",
+        "line": 4821,
+        "match": "RCC_APBENR1_DAC1EN"
+      },
+      {
+        "source_id": "PY32F072E-sdk-v1.1.2",
+        "sdk_path": "PY32F072E_Firmware_V1.1.2/Drivers/PY32F072E_HAL_Driver/Inc/py32f072e_hal_rcc.h",
+        "line": 867,
+        "match": "__HAL_RCC_DAC1_CLK_ENABLE"
+      }
+    ],
+    "rcc:LCD:gate": [
+      {
+        "source_id": "PY32F072E-sdk-v1.1.2",
+        "sdk_path": "PY32F072E_Firmware_V1.1.2/Drivers/CMSIS/Device/PY32F072E/Include/py32f072exB.h",
+        "line": 4872,
+        "match": "RCC_APBENR2_LCDEN"
+      },
+      {
+        "source_id": "PY32F072E-sdk-v1.1.2",
+        "sdk_path": "PY32F072E_Firmware_V1.1.2/Drivers/PY32F072E_HAL_Driver/Inc/py32f072e_hal_rcc.h",
+        "line": 1095,
+        "match": "__HAL_RCC_LCD_CLK_ENABLE"
+      }
+    ],
+    "rcc:I2S1:gate": [
+      {
+        "source_id": "PY32F072E-sdk-v1.1.2",
+        "sdk_path": "PY32F072E_Firmware_V1.1.2/Drivers/CMSIS/Device/PY32F072E/Include/py32f072exB.h",
+        "line": 4845,
+        "match": "RCC_APBENR2_SPI1EN"
+      },
+      {
+        "source_id": "PY32F072E-sdk-v1.1.2",
+        "sdk_path": "PY32F072E_Firmware_V1.1.2/Drivers/PY32F072E_HAL_Driver/Inc/py32f072e_hal_rcc.h",
+        "line": 994,
+        "match": "__HAL_RCC_SPI1_CLK_ENABLE"
+      }
+    ],
+    "rcc:I2S2:gate": [
+      {
+        "source_id": "PY32F072E-sdk-v1.1.2",
+        "sdk_path": "PY32F072E_Firmware_V1.1.2/Drivers/CMSIS/Device/PY32F072E/Include/py32f072exB.h",
+        "line": 4787,
+        "match": "RCC_APBENR1_SPI2EN"
+      },
+      {
+        "source_id": "PY32F072E-sdk-v1.1.2",
+        "sdk_path": "PY32F072E_Firmware_V1.1.2/Drivers/PY32F072E_HAL_Driver/Inc/py32f072e_hal_rcc.h",
+        "line": 783,
+        "match": "__HAL_RCC_SPI2_CLK_ENABLE"
+      }
+    ],
+    "rcc:CRC:gate": [
+      {
+        "source_id": "PY32F072E-sdk-v1.1.2",
+        "sdk_path": "PY32F072E_Firmware_V1.1.2/Drivers/CMSIS/Device/PY32F072E/Include/py32f072exB.h",
+        "line": 4761,
+        "match": "RCC_AHBENR_CRCEN"
+      },
+      {
+        "source_id": "PY32F072E-sdk-v1.1.2",
+        "sdk_path": "PY32F072E_Firmware_V1.1.2/Drivers/PY32F072E_HAL_Driver/Inc/py32f072e_hal_rcc.h",
+        "line": 664,
+        "match": "__HAL_RCC_CRC_CLK_ENABLE"
+      }
+    ],
+    "rcc:DIV:gate": [
+      {
+        "source_id": "PY32F072E-sdk-v1.1.2",
+        "sdk_path": "PY32F072E_Firmware_V1.1.2/Drivers/CMSIS/Device/PY32F072E/Include/py32f072exB.h",
+        "line": 4764,
+        "match": "RCC_AHBENR_DIVEN"
+      },
+      {
+        "source_id": "PY32F072E-sdk-v1.1.2",
+        "sdk_path": "PY32F072E_Firmware_V1.1.2/Drivers/PY32F072E_HAL_Driver/Inc/py32f072e_hal_rcc.h",
+        "line": 672,
+        "match": "__HAL_RCC_DIV_CLK_ENABLE"
+      }
+    ]
+  }
+}

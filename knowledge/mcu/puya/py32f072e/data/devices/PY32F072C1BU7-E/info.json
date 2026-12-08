@@ -1,0 +1,15 @@
+{
+  "device": "PY32F072C1BU7-E",
+  "series": "PY32F072E",
+  "vendor": "Puya",
+  "package": "QFN48",
+  "core": "cortex-m0+",
+  "flash": "128",
+  "ram": "16",
+  "io": "42",
+  "maxFrequency": "72",
+  "supportedLibraries": [
+    "HAL",
+    "LL"
+  ]
+}

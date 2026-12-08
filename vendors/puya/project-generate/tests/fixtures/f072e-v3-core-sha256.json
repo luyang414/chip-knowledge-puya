@@ -1,0 +1,24 @@
+{
+  "HAL": {
+    "Core/INC/gpio.h": "f1c69b8dd771d1c44b59925021654259e9dc8938a47d5a85c2e79ea6f3550010",
+    "Core/INC/main.h": "40f0339b6ea1416eaf79ebce5e26ead1af02f2535a363f27a9649ad170aa4778",
+    "Core/INC/py32f072e_hal_conf.h": "f5706af1b30441176f48ba1ac0dc20850363108f1a9c1ff226589a0148612b9b",
+    "Core/INC/py32f072e_it.h": "35c7f0261d570d1b58d681a1614c20fdcacd7c809eb1f6d9afb59d7c6f71e834",
+    "Core/INC/rcc.h": "3cc0d196ddd415b4eadfb5a7d99cd0f7ff3abc412df6702babce4d27f8e47e3a",
+    "Core/SRC/gpio.c": "c1c485be6aec414afd938c92464d882b9e1c552181fcd31a32c54b9a86e8415c",
+    "Core/SRC/main.c": "40c3f439cfda757b08cd266c2ebfddaafee8b9fd83af2109688975b53923a6e5",
+    "Core/SRC/py32f072e_hal_msp.c": "17f2d24ee4528416c224f38132297bf82ab90992a1bd6d813e60cc183f8bb271",
+    "Core/SRC/py32f072e_it.c": "32ea4042846cc4cc2bcd9ec84b87b3162731022e1566927d554115e0b07708bb",
+    "Core/SRC/rcc.c": "2c66165ada7f332e6eed24e93cca1dfdcbd3b0b52b520852621ab1ebbe88e897"
+  },
+  "LL": {
+    "Core/INC/gpio.h": "f1c69b8dd771d1c44b59925021654259e9dc8938a47d5a85c2e79ea6f3550010",
+    "Core/INC/main.h": "883ef609fba05d1534a3d73470944d3e49e50683844a19d531a0f0ac44f75aac",
+    "Core/INC/py32f072e_it.h": "35c7f0261d570d1b58d681a1614c20fdcacd7c809eb1f6d9afb59d7c6f71e834",
+    "Core/INC/rcc.h": "3cc0d196ddd415b4eadfb5a7d99cd0f7ff3abc412df6702babce4d27f8e47e3a",
+    "Core/SRC/gpio.c": "c1c485be6aec414afd938c92464d882b9e1c552181fcd31a32c54b9a86e8415c",
+    "Core/SRC/main.c": "10753146df84da62547001f9150626a2654fe02315cff1596f8f772e436e6697",
+    "Core/SRC/py32f072e_it.c": "ef67c144fc9736cbd00903d3acade0a25ffe300070e1476fd06c84db3c16737c",
+    "Core/SRC/rcc.c": "cabedfad775182a32a640cd6a91ac8e20a308f7d62527d08e726b50eb4d22162"
+  }
+}

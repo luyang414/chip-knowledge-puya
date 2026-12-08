@@ -1,0 +1,20 @@
+{
+  "name": "chip-knowledge-puya",
+  "private": true,
+  "version": "0.1.0",
+  "description": "普冉 PY32F072E 知识包、固件工程模板与厂商制作工具",
+  "type": "module",
+  "scripts": {
+    "knowledge:build": "node tools/build/build.mjs",
+    "knowledge:verify": "node tools/build/verify.mjs",
+    "knowledge:pack": "node tools/build/build.mjs --series mcu/puya/py32f072e && node tools/build/pack-release.mjs",
+    "knowledge:test": "node tools/build/test.mjs",
+    "generator:test": "node --test vendors/puya/project-generate/contract/tests/contract.test.mjs vendors/puya/project-generate/tests/plan.test.mjs vendors/puya/project-generate/tests/create.test.mjs vendors/puya/project-generate/tests/bundle.test.mjs vendors/puya/project-generate/tests/import.test.mjs",
+    "assets:pack": "node tools/build/build.mjs --series mcu/puya/py32f072e && node tools/build/pack-studio-assets.mjs",
+    "assets:upload": "node tools/build/upload-studio-assets.mjs",
+    "review:serve": "node tools/vendor-knowledge/serve-review.mjs"
+  },
+  "devDependencies": {
+    "7zip-bin": "5.2.0"
+  }
+}

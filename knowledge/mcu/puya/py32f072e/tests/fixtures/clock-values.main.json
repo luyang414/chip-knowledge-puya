@@ -1,0 +1,15 @@
+{
+  "format": "mcu-clock-config/1",
+  "part": "PY32F072R1BT7-E",
+  "packageName": "LQFP64",
+  "values": {
+    "HSI_SRC": 24000000,
+    "HSE_SRC": 24000000,
+    "PLL_SRC_SEL": "HSI",
+    "PLL_MUL": "PLLMUL3",
+    "SYSCLK_SEL": "HSISYS",
+    "AHB_DIV": "div4",
+    "APB_DIV": "div1",
+    "ADC_DIV": "div2"
+  }
+}

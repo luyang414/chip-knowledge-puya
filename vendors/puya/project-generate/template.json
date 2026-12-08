@@ -1,0 +1,214 @@
+{
+  "templateId": "puya",
+  "version": "0.2.9",
+  "vendor": "puya",
+  "templateKind": "starter",
+  "title": "普冉 PY32F072E 工程模板",
+  "distribution": "distributable",
+  "supports": [
+    {
+      "series": "PY32F072E",
+      "part": "PY32F072R1BT7-E",
+      "packageName": "LQFP64",
+      "library": "HAL",
+      "toolchain": "MDK-ARM",
+      "sdkVersion": "1.1.2",
+      "devicePack": "Puya.PY32F0xx_DFP.1.2.7"
+    },
+    {
+      "series": "PY32F072E",
+      "part": "PY32F072C1BT7-E",
+      "packageName": "LQFP48",
+      "library": "HAL",
+      "toolchain": "MDK-ARM",
+      "sdkVersion": "1.1.2",
+      "devicePack": "Puya.PY32F0xx_DFP.1.2.7"
+    },
+    {
+      "series": "PY32F072E",
+      "part": "PY32F072C1BU7-E",
+      "packageName": "QFN48",
+      "library": "HAL",
+      "toolchain": "MDK-ARM",
+      "sdkVersion": "1.1.2",
+      "devicePack": "Puya.PY32F0xx_DFP.1.2.7"
+    },
+    {
+      "series": "PY32F072E",
+      "part": "PY32F072K3BU7-E",
+      "packageName": "QFN32",
+      "library": "HAL",
+      "toolchain": "MDK-ARM",
+      "sdkVersion": "1.1.2",
+      "devicePack": "Puya.PY32F0xx_DFP.1.2.7"
+    },
+    {
+      "series": "PY32F072E",
+      "part": "PY32F072R1BT7-E",
+      "packageName": "LQFP64",
+      "library": "LL",
+      "toolchain": "MDK-ARM",
+      "sdkVersion": "1.1.2",
+      "devicePack": "Puya.PY32F0xx_DFP.1.2.7"
+    },
+    {
+      "series": "PY32F072E",
+      "part": "PY32F072C1BT7-E",
+      "packageName": "LQFP48",
+      "library": "LL",
+      "toolchain": "MDK-ARM",
+      "sdkVersion": "1.1.2",
+      "devicePack": "Puya.PY32F0xx_DFP.1.2.7"
+    },
+    {
+      "series": "PY32F072E",
+      "part": "PY32F072R1BT7-E",
+      "packageName": "LQFP64",
+      "library": "HAL",
+      "toolchain": "Makefile",
+      "sdkVersion": "1.1.2"
+    },
+    {
+      "series": "PY32F072E",
+      "part": "PY32F072C1BT7-E",
+      "packageName": "LQFP48",
+      "library": "HAL",
+      "toolchain": "Makefile",
+      "sdkVersion": "1.1.2"
+    },
+    {
+      "series": "PY32F072E",
+      "part": "PY32F072C1BU7-E",
+      "packageName": "QFN48",
+      "library": "HAL",
+      "toolchain": "Makefile",
+      "sdkVersion": "1.1.2"
+    },
+    {
+      "series": "PY32F072E",
+      "part": "PY32F072K3BU7-E",
+      "packageName": "QFN32",
+      "library": "HAL",
+      "toolchain": "Makefile",
+      "sdkVersion": "1.1.2"
+    },
+    {
+      "series": "PY32F072E",
+      "part": "PY32F072R1BT7-E",
+      "packageName": "LQFP64",
+      "library": "LL",
+      "toolchain": "Makefile",
+      "sdkVersion": "1.1.2"
+    },
+    {
+      "series": "PY32F072E",
+      "part": "PY32F072C1BT7-E",
+      "packageName": "LQFP48",
+      "library": "LL",
+      "toolchain": "Makefile",
+      "sdkVersion": "1.1.2"
+    },
+    {
+      "series": "PY32F072E",
+      "part": "PY32F072R1BT7-E",
+      "packageName": "LQFP64",
+      "library": "HAL",
+      "toolchain": "CMake",
+      "sdkVersion": "1.1.2"
+    },
+    {
+      "series": "PY32F072E",
+      "part": "PY32F072C1BT7-E",
+      "packageName": "LQFP48",
+      "library": "HAL",
+      "toolchain": "CMake",
+      "sdkVersion": "1.1.2"
+    },
+    {
+      "series": "PY32F072E",
+      "part": "PY32F072C1BU7-E",
+      "packageName": "QFN48",
+      "library": "HAL",
+      "toolchain": "CMake",
+      "sdkVersion": "1.1.2"
+    },
+    {
+      "series": "PY32F072E",
+      "part": "PY32F072K3BU7-E",
+      "packageName": "QFN32",
+      "library": "HAL",
+      "toolchain": "CMake",
+      "sdkVersion": "1.1.2"
+    },
+    {
+      "series": "PY32F072E",
+      "part": "PY32F072R1BT7-E",
+      "packageName": "LQFP64",
+      "library": "LL",
+      "toolchain": "CMake",
+      "sdkVersion": "1.1.2"
+    },
+    {
+      "series": "PY32F072E",
+      "part": "PY32F072C1BT7-E",
+      "packageName": "LQFP48",
+      "library": "LL",
+      "toolchain": "CMake",
+      "sdkVersion": "1.1.2"
+    },
+    {
+      "series": "PY32F072E",
+      "part": "PY32F072R1BT7-E",
+      "packageName": "LQFP64",
+      "library": "HAL",
+      "toolchain": "IAR",
+      "sdkVersion": "1.1.2"
+    },
+    {
+      "series": "PY32F072E",
+      "part": "PY32F072C1BT7-E",
+      "packageName": "LQFP48",
+      "library": "HAL",
+      "toolchain": "IAR",
+      "sdkVersion": "1.1.2"
+    },
+    {
+      "series": "PY32F072E",
+      "part": "PY32F072C1BU7-E",
+      "packageName": "QFN48",
+      "library": "HAL",
+      "toolchain": "IAR",
+      "sdkVersion": "1.1.2"
+    },
+    {
+      "series": "PY32F072E",
+      "part": "PY32F072K3BU7-E",
+      "packageName": "QFN32",
+      "library": "HAL",
+      "toolchain": "IAR",
+      "sdkVersion": "1.1.2"
+    },
+    {
+      "series": "PY32F072E",
+      "part": "PY32F072R1BT7-E",
+      "packageName": "LQFP64",
+      "library": "LL",
+      "toolchain": "IAR",
+      "sdkVersion": "1.1.2"
+    },
+    {
+      "series": "PY32F072E",
+      "part": "PY32F072C1BT7-E",
+      "packageName": "LQFP48",
+      "library": "LL",
+      "toolchain": "IAR",
+      "sdkVersion": "1.1.2"
+    }
+  ],
+  "skill": {
+    "entry": "SKILL.md",
+    "references": [
+      "ide/project/AGENTS.md"
+    ]
+  }
+}

@@ -1,0 +1,975 @@
+{
+  "modelFormat": "mcu-generation-model/1",
+  "profile": {
+    "format": "mcu-project-profile/1",
+    "series": "PY32F072E",
+    "path": "project/profiles/PY32F072E.json",
+    "legacyProfile": "project/profile.json"
+  },
+  "request": {
+    "part": "PY32F072C1BT7-E",
+    "series": "PY32F072E",
+    "package": "LQFP48",
+    "library": "HAL",
+    "toolchain": "MDK-ARM",
+    "projectName": "demo",
+    "driverCopy": "need"
+  },
+  "target": {
+    "part": "PY32F072C1BT7-E",
+    "package": "LQFP48",
+    "pinCount": 48,
+    "device": "PY32F072ExB",
+    "define": "PY32F072ExB",
+    "memory": {
+      "flashBytes": 131072,
+      "ramBytes": 16384
+    },
+    "stack": {
+      "minBytes": 512
+    },
+    "heap": {
+      "heapBytes": 256
+    }
+  },
+  "sdk": {
+    "version": "1.1.2",
+    "layout": {
+      "drivers": "Drivers",
+      "system": "Templates/PY32F072Exx_Templates/Src/system_py32f072e.c",
+      "cmsisInclude": "Drivers/CMSIS/Include",
+      "deviceInclude": "Drivers/CMSIS/Device/PY32F072E/Include",
+      "driverInclude": "Drivers/PY32F072E_HAL_Driver/Inc"
+    }
+  },
+  "ide": {
+    "id": "MDK-ARM",
+    "root": "MDK-ARM",
+    "referenceBase": "MDK-ARM",
+    "projectFile": "MDK-ARM/demo.uvprojx",
+    "projectOptions": "MDK-ARM/demo.uvoptx",
+    "buildCommand": {
+      "steps": [
+        {
+          "executable": "UV4",
+          "args": [
+            "-b",
+            "demo.uvprojx",
+            "-o",
+            "build.log"
+          ],
+          "cwd": "MDK-ARM",
+          "shell": false
+        }
+      ]
+    }
+  },
+  "codegen": {
+    "variant": "f072e",
+    "core": "cortex-m0plus",
+    "hal": {
+      "header": "py32f0xx_hal.h",
+      "oscillators": {
+        "HSI": 8000000,
+        "HSE": 24000000,
+        "HSI48": 48000000,
+        "LSI": 32768,
+        "LSE": 32768
+      },
+      "modules": [
+        {
+          "define": "HAL_RCC_MODULE_ENABLED",
+          "header": "py32f072e_hal_rcc.h",
+          "sources": [
+            "Drivers/PY32F072E_HAL_Driver/Src/py32f072e_hal_rcc.c",
+            "Drivers/PY32F072E_HAL_Driver/Src/py32f072e_hal_rcc_ex.c"
+          ],
+          "enabled": true
+        },
+        {
+          "define": "HAL_CORTEX_MODULE_ENABLED",
+          "header": "py32f072e_hal_cortex.h",
+          "sources": [
+            "Drivers/PY32F072E_HAL_Driver/Src/py32f072e_hal_cortex.c"
+          ],
+          "enabled": true
+        },
+        {
+          "define": "HAL_DMA_MODULE_ENABLED",
+          "header": "py32f072e_hal_dma.h",
+          "sources": [
+            "Drivers/PY32F072E_HAL_Driver/Src/py32f072e_hal_dma.c"
+          ],
+          "enabled": true
+        },
+        {
+          "define": "HAL_FLASH_MODULE_ENABLED",
+          "header": "py32f072e_hal_flash.h",
+          "sources": [
+            "Drivers/PY32F072E_HAL_Driver/Src/py32f072e_hal_flash.c"
+          ],
+          "enabled": true
+        },
+        {
+          "define": "HAL_GPIO_MODULE_ENABLED",
+          "header": "py32f072e_hal_gpio.h",
+          "sources": [
+            "Drivers/PY32F072E_HAL_Driver/Src/py32f072e_hal_gpio.c"
+          ],
+          "enabled": true
+        },
+        {
+          "define": "HAL_PWR_MODULE_ENABLED",
+          "header": "py32f072e_hal_pwr.h",
+          "sources": [
+            "Drivers/PY32F072E_HAL_Driver/Src/py32f072e_hal_pwr.c"
+          ],
+          "enabled": true
+        },
+        {
+          "define": "HAL_EXTI_MODULE_ENABLED",
+          "header": "py32f072e_hal_exti.h",
+          "sources": [
+            "Drivers/PY32F072E_HAL_Driver/Src/py32f072e_hal_exti.c"
+          ],
+          "enabled": true
+        },
+        {
+          "define": "HAL_ADC_MODULE_ENABLED",
+          "header": "py32f072e_hal_adc.h",
+          "sources": [
+            "Drivers/PY32F072E_HAL_Driver/Src/py32f072e_hal_adc.c",
+            "Drivers/PY32F072E_HAL_Driver/Src/py32f072e_hal_adc_ex.c"
+          ],
+          "enabled": false
+        },
+        {
+          "define": "HAL_I2C_MODULE_ENABLED",
+          "header": "py32f072e_hal_i2c.h",
+          "sources": [
+            "Drivers/PY32F072E_HAL_Driver/Src/py32f072e_hal_i2c.c"
+          ],
+          "enabled": false
+        },
+        {
+          "define": "HAL_SPI_MODULE_ENABLED",
+          "header": "py32f072e_hal_spi.h",
+          "sources": [
+            "Drivers/PY32F072E_HAL_Driver/Src/py32f072e_hal_spi.c"
+          ],
+          "enabled": false
+        },
+        {
+          "define": "HAL_I2S_MODULE_ENABLED",
+          "header": "py32f072e_hal_i2s.h",
+          "sources": [
+            "Drivers/PY32F072E_HAL_Driver/Src/py32f072e_hal_i2s.c"
+          ],
+          "enabled": false
+        },
+        {
+          "define": "HAL_TIM_MODULE_ENABLED",
+          "header": "py32f072e_hal_tim.h",
+          "sources": [
+            "Drivers/PY32F072E_HAL_Driver/Src/py32f072e_hal_tim.c",
+            "Drivers/PY32F072E_HAL_Driver/Src/py32f072e_hal_tim_ex.c"
+          ],
+          "enabled": false
+        },
+        {
+          "define": "HAL_LPTIM_MODULE_ENABLED",
+          "header": "py32f072e_hal_lptim.h",
+          "sources": [
+            "Drivers/PY32F072E_HAL_Driver/Src/py32f072e_hal_lptim.c"
+          ],
+          "enabled": false
+        },
+        {
+          "define": "HAL_USART_MODULE_ENABLED",
+          "header": "py32f072e_hal_usart.h",
+          "sources": [
+            "Drivers/PY32F072E_HAL_Driver/Src/py32f072e_hal_usart.c"
+          ],
+          "enabled": false
+        },
+        {
+          "define": "HAL_UART_MODULE_ENABLED",
+          "header": "py32f072e_hal_uart.h",
+          "sources": [
+            "Drivers/PY32F072E_HAL_Driver/Src/py32f072e_hal_uart.c"
+          ],
+          "enabled": false
+        },
+        {
+          "define": "HAL_IRDA_MODULE_ENABLED",
+          "header": "py32f072e_hal_irda.h",
+          "sources": [
+            "Drivers/PY32F072E_HAL_Driver/Src/py32f072e_hal_irda.c"
+          ],
+          "enabled": false
+        },
+        {
+          "define": "HAL_SMARTCARD_MODULE_ENABLED",
+          "header": "py32f072e_hal_smartcard.h",
+          "sources": [
+            "Drivers/PY32F072E_HAL_Driver/Src/py32f072e_hal_smartcard.c"
+          ],
+          "enabled": false
+        },
+        {
+          "define": "HAL_RTC_MODULE_ENABLED",
+          "header": "py32f072e_hal_rtc.h",
+          "sources": [
+            "Drivers/PY32F072E_HAL_Driver/Src/py32f072e_hal_rtc.c",
+            "Drivers/PY32F072E_HAL_Driver/Src/py32f072e_hal_rtc_ex.c"
+          ],
+          "enabled": false
+        },
+        {
+          "define": "HAL_COMP_MODULE_ENABLED",
+          "header": "py32f072e_hal_comp.h",
+          "sources": [
+            "Drivers/PY32F072E_HAL_Driver/Src/py32f072e_hal_comp.c"
+          ],
+          "enabled": false
+        },
+        {
+          "define": "HAL_OPA_MODULE_ENABLED",
+          "header": "py32f072e_hal_opa.h",
+          "sources": [
+            "Drivers/PY32F072E_HAL_Driver/Src/py32f072e_hal_opa.c",
+            "Drivers/PY32F072E_HAL_Driver/Src/py32f072e_hal_opa_ex.c"
+          ],
+          "enabled": false
+        },
+        {
+          "define": "HAL_CTC_MODULE_ENABLED",
+          "header": "py32f072e_hal_ctc.h",
+          "sources": [
+            "Drivers/PY32F072E_HAL_Driver/Src/py32f072e_hal_ctc.c"
+          ],
+          "enabled": false
+        },
+        {
+          "define": "HAL_IWDG_MODULE_ENABLED",
+          "header": "py32f072e_hal_iwdg.h",
+          "sources": [
+            "Drivers/PY32F072E_HAL_Driver/Src/py32f072e_hal_iwdg.c"
+          ],
+          "enabled": false
+        },
+        {
+          "define": "HAL_WWDG_MODULE_ENABLED",
+          "header": "py32f072e_hal_wwdg.h",
+          "sources": [
+            "Drivers/PY32F072E_HAL_Driver/Src/py32f072e_hal_wwdg.c"
+          ],
+          "enabled": false
+        },
+        {
+          "define": "HAL_LCD_MODULE_ENABLED",
+          "header": "py32f072e_hal_lcd.h",
+          "sources": [
+            "Drivers/PY32F072E_HAL_Driver/Src/py32f072e_hal_lcd.c"
+          ],
+          "enabled": false
+        },
+        {
+          "define": "HAL_CRC_MODULE_ENABLED",
+          "header": "py32f072e_hal_crc.h",
+          "sources": [
+            "Drivers/PY32F072E_HAL_Driver/Src/py32f072e_hal_crc.c"
+          ],
+          "enabled": false
+        },
+        {
+          "define": "HAL_DIV_MODULE_ENABLED",
+          "header": "py32f072e_hal_div.h",
+          "sources": [
+            "Drivers/PY32F072E_HAL_Driver/Src/py32f072e_hal_div.c"
+          ],
+          "enabled": false
+        },
+        {
+          "define": "HAL_CAN_MODULE_ENABLED",
+          "header": "py32f072e_hal_can.h",
+          "sources": [
+            "Drivers/PY32F072E_HAL_Driver/Src/py32f072e_hal_can.c"
+          ],
+          "enabled": false
+        },
+        {
+          "define": "HAL_DAC_MODULE_ENABLED",
+          "header": "py32f072e_hal_dac.h",
+          "sources": [
+            "Drivers/PY32F072E_HAL_Driver/Src/py32f072e_hal_dac.c",
+            "Drivers/PY32F072E_HAL_Driver/Src/py32f072e_hal_dac_ex.c"
+          ],
+          "enabled": false
+        }
+      ]
+    },
+    "ll": {
+      "headers": [
+        "py32f072e_ll_system.h",
+        "py32f072e_ll_bus.h",
+        "py32f072e_ll_rcc.h",
+        "py32f072e_ll_pwr.h",
+        "py32f072e_ll_utils.h",
+        "py32f072e_ll_dma.h",
+        "py32f072e_ll_cortex.h",
+        "py32f072e_ll_exti.h",
+        "py32f072e_ll_gpio.h"
+      ]
+    },
+    "mdk": {
+      "packId": "Puya.PY32F0xx_DFP.1.2.7",
+      "packUrl": "https://www.puyasemi.com/uploadfiles/",
+      "flashAlgorithm": "CMSIS/Flash/PY063xx_128.FLM",
+      "flashBytes": 131072,
+      "fpu": false,
+      "registerFile": "Drivers/CMSIS/Device/PY32F0xx/Include/py32f0xx.h",
+      "svd": "CMSIS/SVD/PY32F072Exx.svd"
+    }
+  },
+  "defines": [
+    "USE_HAL_DRIVER",
+    "PY32F072ExB"
+  ],
+  "includes": [
+    "../Core/INC",
+    "../Drivers/CMSIS/Include",
+    "../Drivers/CMSIS/Device/PY32F072E/Include",
+    "../Drivers/PY32F072E_HAL_Driver/Inc"
+  ],
+  "groups": [
+    {
+      "name": "Application/MDK-ARM",
+      "files": [
+        "startup_py32f072exx.s"
+      ]
+    },
+    {
+      "name": "Application/User/Core",
+      "files": [
+        "../Core/SRC/main.c",
+        "../Core/SRC/rcc.c",
+        "../Core/SRC/gpio.c",
+        "../Core/SRC/py32f072e_it.c",
+        "../Core/SRC/py32f072e_hal_msp.c"
+      ]
+    },
+    {
+      "name": "Drivers/CMSIS",
+      "files": [
+        "../Core/SRC/system_py32f072e.c"
+      ]
+    },
+    {
+      "name": "Drivers/PY32F072E_HAL_Driver",
+      "files": [
+        "../Drivers/PY32F072E_HAL_Driver/Src/py32f072e_hal.c",
+        "../Drivers/PY32F072E_HAL_Driver/Src/py32f072e_hal_rcc.c",
+        "../Drivers/PY32F072E_HAL_Driver/Src/py32f072e_hal_rcc_ex.c",
+        "../Drivers/PY32F072E_HAL_Driver/Src/py32f072e_hal_cortex.c",
+        "../Drivers/PY32F072E_HAL_Driver/Src/py32f072e_hal_dma.c",
+        "../Drivers/PY32F072E_HAL_Driver/Src/py32f072e_hal_flash.c",
+        "../Drivers/PY32F072E_HAL_Driver/Src/py32f072e_hal_gpio.c",
+        "../Drivers/PY32F072E_HAL_Driver/Src/py32f072e_hal_pwr.c",
+        "../Drivers/PY32F072E_HAL_Driver/Src/py32f072e_hal_exti.c"
+      ]
+    }
+  ],
+  "files": [
+    {
+      "target": ".gitignore",
+      "role": "gitignore",
+      "kind": "file",
+      "source": {
+        "base": "template",
+        "path": "ide/project.gitignore"
+      },
+      "includeInProject": false
+    },
+    {
+      "target": "AGENTS.md",
+      "role": "project-auxiliary",
+      "kind": "file",
+      "source": {
+        "base": "template",
+        "path": "ide/project/AGENTS.md"
+      },
+      "includeInProject": false
+    },
+    {
+      "target": "CLAUDE.md",
+      "role": "project-auxiliary",
+      "kind": "file",
+      "source": {
+        "base": "template",
+        "path": "ide/project/CLAUDE.md"
+      },
+      "includeInProject": false
+    },
+    {
+      "target": ".claude/settings.json",
+      "role": "project-auxiliary",
+      "kind": "file",
+      "source": {
+        "base": "template",
+        "path": "ide/project/.claude/settings.json"
+      },
+      "includeInProject": false
+    },
+    {
+      "target": ".claude/hooks/check-peripheral.cjs",
+      "role": "project-auxiliary",
+      "kind": "file",
+      "source": {
+        "base": "template",
+        "path": "ide/project/.claude/hooks/check-peripheral.cjs"
+      },
+      "includeInProject": false
+    },
+    {
+      "target": "Core/INC/main.h",
+      "role": "header",
+      "kind": "file",
+      "source": {
+        "base": "template",
+        "path": "core/common/main.h"
+      },
+      "includeInProject": true,
+      "render": {
+        "mode": "placeholders",
+        "placeholders": [
+          "project",
+          "serial",
+          "device",
+          "vendor",
+          "serialupper",
+          "libraryincludes",
+          "initialization",
+          "halheader",
+          "haldefines",
+          "halincludes",
+          "hsi",
+          "hse",
+          "hsi48",
+          "lsi",
+          "lse",
+          "peripheralheaders",
+          "peripheralinit"
+        ]
+      }
+    },
+    {
+      "target": "Core/INC/rcc.h",
+      "role": "header",
+      "kind": "file",
+      "source": {
+        "base": "template",
+        "path": "core/common/rcc.h"
+      },
+      "includeInProject": true,
+      "render": {
+        "mode": "placeholders",
+        "placeholders": [
+          "project",
+          "serial",
+          "device",
+          "vendor",
+          "serialupper",
+          "libraryincludes",
+          "initialization",
+          "halheader",
+          "haldefines",
+          "halincludes",
+          "hsi",
+          "hse",
+          "hsi48",
+          "lsi",
+          "lse",
+          "peripheralheaders",
+          "peripheralinit"
+        ]
+      }
+    },
+    {
+      "target": "Core/INC/gpio.h",
+      "role": "header",
+      "kind": "file",
+      "source": {
+        "base": "template",
+        "path": "core/common/gpio.h"
+      },
+      "includeInProject": true,
+      "render": {
+        "mode": "placeholders",
+        "placeholders": [
+          "project",
+          "serial",
+          "device",
+          "vendor",
+          "serialupper",
+          "libraryincludes",
+          "initialization",
+          "halheader",
+          "haldefines",
+          "halincludes",
+          "hsi",
+          "hse",
+          "hsi48",
+          "lsi",
+          "lse",
+          "peripheralheaders",
+          "peripheralinit"
+        ]
+      }
+    },
+    {
+      "target": "Core/INC/py32f072e_it.h",
+      "role": "header",
+      "kind": "file",
+      "source": {
+        "base": "template",
+        "path": "core/variants/f072e/it.h"
+      },
+      "includeInProject": true,
+      "render": {
+        "mode": "placeholders",
+        "placeholders": [
+          "project",
+          "serial",
+          "device",
+          "vendor",
+          "serialupper",
+          "libraryincludes",
+          "initialization",
+          "halheader",
+          "haldefines",
+          "halincludes",
+          "hsi",
+          "hse",
+          "hsi48",
+          "lsi",
+          "lse",
+          "peripheralheaders",
+          "peripheralinit"
+        ]
+      }
+    },
+    {
+      "target": "Core/SRC/main.c",
+      "role": "entry",
+      "kind": "file",
+      "source": {
+        "base": "template",
+        "path": "core/common/main.c"
+      },
+      "includeInProject": true,
+      "render": {
+        "mode": "placeholders",
+        "placeholders": [
+          "project",
+          "serial",
+          "device",
+          "vendor",
+          "serialupper",
+          "libraryincludes",
+          "initialization",
+          "halheader",
+          "haldefines",
+          "halincludes",
+          "hsi",
+          "hse",
+          "hsi48",
+          "lsi",
+          "lse",
+          "peripheralheaders",
+          "peripheralinit"
+        ]
+      }
+    },
+    {
+      "target": "Core/SRC/rcc.c",
+      "role": "peripheral-init",
+      "kind": "file",
+      "source": {
+        "base": "template",
+        "path": "core/variants/f072e/rcc-hal.c"
+      },
+      "includeInProject": true,
+      "render": {
+        "mode": "placeholders",
+        "placeholders": [
+          "project",
+          "serial",
+          "device",
+          "vendor",
+          "serialupper",
+          "libraryincludes",
+          "initialization",
+          "halheader",
+          "haldefines",
+          "halincludes",
+          "hsi",
+          "hse",
+          "hsi48",
+          "lsi",
+          "lse",
+          "peripheralheaders",
+          "peripheralinit"
+        ]
+      }
+    },
+    {
+      "target": "Core/SRC/gpio.c",
+      "role": "peripheral-init",
+      "kind": "file",
+      "source": {
+        "base": "template",
+        "path": "core/common/gpio.c"
+      },
+      "includeInProject": true,
+      "render": {
+        "mode": "placeholders",
+        "placeholders": [
+          "project",
+          "serial",
+          "device",
+          "vendor",
+          "serialupper",
+          "libraryincludes",
+          "initialization",
+          "halheader",
+          "haldefines",
+          "halincludes",
+          "hsi",
+          "hse",
+          "hsi48",
+          "lsi",
+          "lse",
+          "peripheralheaders",
+          "peripheralinit"
+        ]
+      }
+    },
+    {
+      "target": "Core/SRC/py32f072e_it.c",
+      "role": "interrupt",
+      "kind": "file",
+      "source": {
+        "base": "template",
+        "path": "core/variants/f072e/it-hal.c"
+      },
+      "includeInProject": true,
+      "render": {
+        "mode": "placeholders",
+        "placeholders": [
+          "project",
+          "serial",
+          "device",
+          "vendor",
+          "serialupper",
+          "libraryincludes",
+          "initialization",
+          "halheader",
+          "haldefines",
+          "halincludes",
+          "hsi",
+          "hse",
+          "hsi48",
+          "lsi",
+          "lse",
+          "peripheralheaders",
+          "peripheralinit"
+        ]
+      }
+    },
+    {
+      "target": "Core/INC/py32f072e_hal_conf.h",
+      "role": "header",
+      "kind": "file",
+      "source": {
+        "base": "template",
+        "path": "core/variants/f072e/hal-conf.h"
+      },
+      "includeInProject": true,
+      "render": {
+        "mode": "placeholders",
+        "placeholders": [
+          "project",
+          "serial",
+          "device",
+          "vendor",
+          "serialupper",
+          "libraryincludes",
+          "initialization",
+          "halheader",
+          "haldefines",
+          "halincludes",
+          "hsi",
+          "hse",
+          "hsi48",
+          "lsi",
+          "lse",
+          "peripheralheaders",
+          "peripheralinit"
+        ]
+      }
+    },
+    {
+      "target": "Core/SRC/py32f072e_hal_msp.c",
+      "role": "hal-msp",
+      "kind": "file",
+      "source": {
+        "base": "template",
+        "path": "core/variants/f072e/hal-msp.c"
+      },
+      "includeInProject": true,
+      "render": {
+        "mode": "placeholders",
+        "placeholders": [
+          "project",
+          "serial",
+          "device",
+          "vendor",
+          "serialupper",
+          "libraryincludes",
+          "initialization",
+          "halheader",
+          "haldefines",
+          "halincludes",
+          "hsi",
+          "hse",
+          "hsi48",
+          "lsi",
+          "lse",
+          "peripheralheaders",
+          "peripheralinit"
+        ]
+      }
+    },
+    {
+      "target": "Core/SRC/system_py32f072e.c",
+      "role": "system",
+      "kind": "file",
+      "source": {
+        "base": "sdk",
+        "path": "Templates/PY32F072Exx_Templates/Src/system_py32f072e.c"
+      },
+      "includeInProject": true
+    },
+    {
+      "target": "Drivers/CMSIS/Include",
+      "role": "header-tree",
+      "kind": "tree",
+      "source": {
+        "base": "sdk",
+        "path": "Drivers/CMSIS/Include"
+      },
+      "includeInProject": false
+    },
+    {
+      "target": "Drivers/CMSIS/Device/PY32F072E/Include",
+      "role": "header-tree",
+      "kind": "tree",
+      "source": {
+        "base": "sdk",
+        "path": "Drivers/CMSIS/Device/PY32F072E/Include"
+      },
+      "includeInProject": false
+    },
+    {
+      "target": "Drivers/PY32F072E_HAL_Driver/Inc",
+      "role": "header-tree",
+      "kind": "tree",
+      "source": {
+        "base": "sdk",
+        "path": "Drivers/PY32F072E_HAL_Driver/Inc"
+      },
+      "includeInProject": false
+    },
+    {
+      "target": "Drivers/PY32F072E_HAL_Driver/Src/py32f072e_hal.c",
+      "role": "driver-source",
+      "kind": "file",
+      "source": {
+        "base": "sdk",
+        "path": "Drivers/PY32F072E_HAL_Driver/Src/py32f072e_hal.c"
+      },
+      "includeInProject": true
+    },
+    {
+      "target": "Drivers/PY32F072E_HAL_Driver/Src/py32f072e_hal_rcc.c",
+      "role": "driver-source",
+      "kind": "file",
+      "source": {
+        "base": "sdk",
+        "path": "Drivers/PY32F072E_HAL_Driver/Src/py32f072e_hal_rcc.c"
+      },
+      "includeInProject": true
+    },
+    {
+      "target": "Drivers/PY32F072E_HAL_Driver/Src/py32f072e_hal_rcc_ex.c",
+      "role": "driver-source",
+      "kind": "file",
+      "source": {
+        "base": "sdk",
+        "path": "Drivers/PY32F072E_HAL_Driver/Src/py32f072e_hal_rcc_ex.c"
+      },
+      "includeInProject": true
+    },
+    {
+      "target": "Drivers/PY32F072E_HAL_Driver/Src/py32f072e_hal_cortex.c",
+      "role": "driver-source",
+      "kind": "file",
+      "source": {
+        "base": "sdk",
+        "path": "Drivers/PY32F072E_HAL_Driver/Src/py32f072e_hal_cortex.c"
+      },
+      "includeInProject": true
+    },
+    {
+      "target": "Drivers/PY32F072E_HAL_Driver/Src/py32f072e_hal_dma.c",
+      "role": "driver-source",
+      "kind": "file",
+      "source": {
+        "base": "sdk",
+        "path": "Drivers/PY32F072E_HAL_Driver/Src/py32f072e_hal_dma.c"
+      },
+      "includeInProject": true
+    },
+    {
+      "target": "Drivers/PY32F072E_HAL_Driver/Src/py32f072e_hal_flash.c",
+      "role": "driver-source",
+      "kind": "file",
+      "source": {
+        "base": "sdk",
+        "path": "Drivers/PY32F072E_HAL_Driver/Src/py32f072e_hal_flash.c"
+      },
+      "includeInProject": true
+    },
+    {
+      "target": "Drivers/PY32F072E_HAL_Driver/Src/py32f072e_hal_gpio.c",
+      "role": "driver-source",
+      "kind": "file",
+      "source": {
+        "base": "sdk",
+        "path": "Drivers/PY32F072E_HAL_Driver/Src/py32f072e_hal_gpio.c"
+      },
+      "includeInProject": true
+    },
+    {
+      "target": "Drivers/PY32F072E_HAL_Driver/Src/py32f072e_hal_pwr.c",
+      "role": "driver-source",
+      "kind": "file",
+      "source": {
+        "base": "sdk",
+        "path": "Drivers/PY32F072E_HAL_Driver/Src/py32f072e_hal_pwr.c"
+      },
+      "includeInProject": true
+    },
+    {
+      "target": "Drivers/PY32F072E_HAL_Driver/Src/py32f072e_hal_exti.c",
+      "role": "driver-source",
+      "kind": "file",
+      "source": {
+        "base": "sdk",
+        "path": "Drivers/PY32F072E_HAL_Driver/Src/py32f072e_hal_exti.c"
+      },
+      "includeInProject": true
+    },
+    {
+      "target": "MDK-ARM/startup_py32f072exx.s",
+      "role": "startup",
+      "kind": "file",
+      "source": {
+        "base": "sdk",
+        "path": "Templates/PY32F072Exx_Templates/MDK-ARM/startup_py32f072exx.s"
+      },
+      "includeInProject": true,
+      "patch": {
+        "stackSize": 512,
+        "heapSize": 256
+      }
+    },
+    {
+      "target": "MDK-ARM/demo.sct",
+      "role": "linker",
+      "kind": "generated",
+      "generator": "mdk-scatter",
+      "includeInProject": false,
+      "params": {
+        "loadRegion": "LR_IROM1",
+        "rom": {
+          "base": "0x08000000",
+          "size": 131072
+        },
+        "ram": {
+          "base": "0x20000000",
+          "size": 16384
+        }
+      }
+    },
+    {
+      "target": "MDK-ARM/demo.uvprojx",
+      "role": "ide-project",
+      "kind": "generated",
+      "generator": "ide:MDK-ARM",
+      "includeInProject": false,
+      "source": {
+        "base": "template",
+        "path": "ide/mdk/project.uvprojx"
+      }
+    },
+    {
+      "target": "MDK-ARM/demo.uvoptx",
+      "role": "ide-options",
+      "kind": "generated",
+      "generator": "ide:MDK-ARM",
+      "includeInProject": false,
+      "source": {
+        "base": "template",
+        "path": "ide/mdk/project.uvoptx"
+      }
+    }
+  ],
+  "projectDescriptor": {
+    "schemaVersion": 1,
+    "hardware": {
+      "part": "PY32F072C1BT7-E",
+      "packageName": "LQFP48"
+    },
+    "project": {
+      "name": "demo",
+      "vendor": "Puya",
+      "series": "PY32F072E",
+      "chip": "PY32F072C1BT7-E",
+      "memory": {
+        "flashBytes": 131072,
+        "ramBytes": 16384
+      },
+      "stack": {
+        "minBytes": 512,
+        "heapBytes": 256
+      },
+      "library": "HAL",
+      "libraryCopy": "need",
+      "toolchain": "MDK-ARM",
+      "sdk": {
+        "version": "1.1.2"
+      },
+      "origin": "skeleton",
+      "generator": {
+        "engineVersion": "0.2.0",
+        "profile": "PY32F072E"
+      }
+    }
+  },
+  "warnings": [
+    "clock uses the template default; request.clock is recorded but not applied"
+  ],
+  "gaps": []
+}

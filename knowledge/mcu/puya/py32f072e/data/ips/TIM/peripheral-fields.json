@@ -1,0 +1,23 @@
+[
+  {
+    "name": "Prescaler",
+    "sdkPath": "TIM_Base_InitTypeDef.Prescaler",
+    "range": { "min": 0, "max": 65535 },
+    "note": "实际分频为 Prescaler + 1。"
+  },
+  {
+    "name": "Period",
+    "sdkPath": "TIM_Base_InitTypeDef.Period",
+    "modes": ["pwm"],
+    "rangeFromConfig": true,
+    "note": "HAL 对 Period 的字段注释包含 0。参考手册说明 TIM14 的 ARR=0 时计数器停止，PWM 使用本回执的工作范围。"
+  },
+  {
+    "name": "OCMode",
+    "sdkPath": "TIM_OC_InitTypeDef.OCMode",
+    "modes": ["pwm"],
+    "values": ["TIM_OCMODE_PWM1", "TIM_OCMODE_PWM2"],
+    "validators": ["IS_TIM_PWM_MODE"],
+    "note": "适用于 HAL_TIM_PWM_ConfigChannel。输出比较和 LL 有各自的合法值。"
+  }
+]

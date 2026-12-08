@@ -1,0 +1,19 @@
+[
+  {
+    "name": "ExternalTrigConv",
+    "sdkPath": "ADC_InitTypeDef.ExternalTrigConv",
+    "modes": ["regular"],
+    "values": [
+      "ADC_EXTERNALTRIGCONV_T1_CC1",
+      "ADC_EXTERNALTRIGCONV_T1_CC2",
+      "ADC_EXTERNALTRIGCONV_T1_CC3",
+      "ADC_EXTERNALTRIGCONV_T2_CC2",
+      "ADC_EXTERNALTRIGCONV_T3_TRGO",
+      "ADC_EXTERNALTRIGCONV_T15_TRGO",
+      "ADC_EXTERNALTRIGCONV_EXT_IT11",
+      "ADC_SOFTWARE_START"
+    ],
+    "validators": ["IS_ADC_EXTTRIG"],
+    "note": "这是 HAL 规则组字段的完整合法值。外设配置试验仅覆盖软件触发，使用定时器或 EXTI 前需核对资源与触发路由。"
+  }
+]
