@@ -1,21 +1,23 @@
-# 普冉 PY32F072E 厂商仓
+# 普冉 MCU 知识仓
 
-本仓维护普冉 **PY32F072E** 系列的知识包、固件工程模板和发布配置。仓库从通用厂商仓快照创建，通用工具和制作 Skill 随仓固定；普冉系列源码、生成器和发布入口在本仓独立维护。
+本仓维护普冉 MCU **各系列**的知识包、固件工程模板和发布配置。仓库从通用厂商仓快照创建，通用工具和制作 Skill 随仓固定；各系列源码、生成器和发布入口在本仓独立维护。当前已发布 PY32F072E，后续普冉系列按同一套结构加入。
 
 远程仓库：`https://github.com/luyang414/chip-knowledge-puya`
 
 ## 系列范围
 
+当前已发布系列：
+
 - 系列：`PY32F072E`
 - 料号/封装：`PY32F072C1BT7-E`（LQFP48）、`PY32F072C1BU7-E`（QFN48）、`PY32F072K3BU7-E`（QFN32）、`PY32F072R1BT7-E`（LQFP64）
 - 知识包：`kb-mcu-puya-py32f072e`，身份 `puya.py32f072e`
-- 工程模板：`vendors/puya/project-generate/template.json`，支持组合以 `supports[]` 为准
+- 工程模板：`vendors/puya/project-generate/template.json`，模板默认覆盖普冉所有系列；当前支持组合以 `supports[]` 为准
 
-本仓不维护 F040E 或其他普冉系列的生产源码。F040E 的历史资料只用于追溯，不进入本仓构建和回归。`references/peripherals/` 是通用外设参考库；其中 `sourceContext: PY32F420` 等标注只表示参考参数的来源模板，不代表本仓支持该系列。
+后续普冉系列从 `templates/series/` 登记，放在 `knowledge/mcu/puya/<series>/`；已有系列不因新增系列改变。F040E 等历史资料只用于追溯，不进入当前生产构建。
 
 ## 版本与指纹
 
-工程模板 `0.2.10` 是本仓首个对外发布归档。迁移基线的 `0.2.9` 只在本地做过试包，未对外发布；本仓从生成器移除 F420 示例夹具后，模板归档为 26 个文件，SHA-256 `84ddfe3a5263aafe05e4e2f6ef2a926a69d95c3a7a01bd07f3a0be1e10f64867`，内容指纹 `sha256:84a02c78118d6f65a0406d56e34770bc6614d007c2bd52866f56016d1e674c84`。后续复用 `0.2.10` 时必须保持该指纹；内容变化按新版本处理。知识包 `0.1.42` 归档 SHA-256 `a7d33b888f771761c291d62e4293eb17a2fbc8c18fc033d1294c255bdcef0e3d`，内容指纹 `sha256:badf2df9a455947544af1869a44f0f2959a59c9bde18d55981f5e2703db65e46`。
+工程模板 `0.2.11` 是当前模板版本；`0.2.10` 是首个对外发布归档，归档 SHA-256 `84ddfe3a5263aafe05e4e2f6ef2a926a69d95c3a7a01bd07f3a0be1e10f64867`，内容指纹 `sha256:84a02c78118d6f65a0406d56e34770bc6614d007c2bd52866f56016d1e674c84`。`0.2.11` 调整了模板标题和系列范围说明，归档 SHA-256 `30c668d36a8ec098920da3f9ed79dcdb4d3fe73fd468cf2fb7582a1a833c92cd`，内容指纹 `sha256:f2c8e9910d43c9df49aa08a6117418c5c195e3d9119d7f692f65ab9e99e9d9e6`；发布前按 `assets:rev:template` 流程复核。知识包 `0.1.42` 归档 SHA-256 `a7d33b888f771761c291d62e4293eb17a2fbc8c18fc033d1294c255bdcef0e3d`，内容指纹 `sha256:badf2df9a455947544af1869a44f0f2959a59c9bde18d55981f5e2703db65e46`。
 
 ## 快速开始
 
@@ -54,7 +56,7 @@ pnpm assets:publish --platform github --repository <owner/repo>
 
 | 路径 | 内容 |
 | --- | --- |
-| `knowledge/mcu/puya/py32f072e/` | F072E 系列源码、数据、脚本、测试和 Skill |
+| `knowledge/mcu/puya/<series>/` | 各系列源码、数据、脚本、测试和 Skill；当前为 `py32f072e/` |
 | `vendors/puya/project-generate/` | 普冉工程生成器、Core/IDE 布局、模板清单和测试 |
 | `.agents/skills/` | 标准制作 Skill、普冉指南和发布 Skill |
 | `tools/`、`viewer/` | 通用构建、复核、打包、上传和 Viewer |

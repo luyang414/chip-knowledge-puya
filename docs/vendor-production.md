@@ -1,10 +1,10 @@
 # 厂商制作指南
 
-本仓是普冉厂商仓，只维护 **PY32F072E** 一个系列。可以在 MCU Studio、Codex 或 Claude Code 中打开；Studio 需要按工作区外的项目资源授权登记 `AGENTS.md`、制作 Skill 和普冉指南。根目录 [AGENTS.md](../AGENTS.md) 登记协作规则，[普冉制作指南](../.agents/skills/produce-mcu-knowledge/references/puya.md) 给出本仓的实际入口。
+本仓是普冉 MCU 厂商知识仓，按系列组织，当前生产系列为 **PY32F072E**；其他普冉系列按同一结构加入。可以在 MCU Studio、Codex 或 Claude Code 中打开；Studio 需要按工作区外的项目资源授权登记 `AGENTS.md`、制作 Skill 和普冉指南。根目录 [AGENTS.md](../AGENTS.md) 登记协作规则，[普冉制作指南](../.agents/skills/produce-mcu-knowledge/references/puya.md) 给出当前系列的实际入口。
 
 ## 系列知识包
 
-系列源码在 `knowledge/mcu/puya/py32f072e/`。`module.json` 登记四个料号、封装和构建输入；`sources.json` 位于同目录（如存在）或在模块登记中声明。构建前准备包含 `manifest.json` 的整理资料根，以及带有 `v3/chip/PY32F072E/ide.cjs` 的 V3 模板源码根。
+系列源码按 `knowledge/mcu/puya/<series>/` 组织；当前 F072E 源码在 `knowledge/mcu/puya/py32f072e/`。`module.json` 登记料号、封装和构建输入；`sources.json` 位于同目录（如存在）或在模块登记中声明。新增其他系列时复制系列骨架并登记，不复制或改写通用工具。构建前准备包含 `manifest.json` 的整理资料根，以及带有对应系列 `v3/chip/<series>/ide.cjs` 的 V3 模板源码根。
 
 ```powershell
 $sources = '<PY32F072E 已整理资料目录>'
@@ -18,7 +18,7 @@ pnpm knowledge:test --series mcu/puya/py32f072e
 
 ## 固件工程模板
 
-生成器和 Core/IDE 布局在 `vendors/puya/project-generate/`。模板的 `template.json` 是支持组合的唯一清单，必须与知识包 profile、SDK 和生成器测试保持一致。
+生成器和 Core/IDE 布局在 `vendors/puya/project-generate/`。模板的 `template.json` 默认面向普冉所有系列；当前 `supports[]` 列出已发布系列的支持组合，新增系列时补充组合并保持与知识包 profile、SDK 和生成器测试一致，不要复制模板。
 
 ```powershell
 pnpm generator:test

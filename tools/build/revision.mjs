@@ -9,7 +9,7 @@
  * 首次发布保持基础版本不变；只有仓库根 vendor-catalog.json 已登记同一基础
  * 版本时，才自动提升到下一个 +N。正文版本与 data/manifest.json 同步更新。
  */
-import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
@@ -34,7 +34,15 @@ if (values.help) {
 if (values.template === true && values.series !== undefined) {
   throw new Error('--series 与 --template 互斥，请分开执行')
 }
-if (values.template !== true && !values.series) throw new Error('需要 --series <domain/vendor/series> 或 --template')
+if (values.template !== true && !values.series) {
+  const vendorRoot = join(repoRoot, 'knowledge', 'mcu', JSON.parse(readFileSync(join(repoRoot, 'vendor.json'), 'utf8')).vendor ?? '')
+  const candidates = existsSync(vendorRoot)
+    ? readdirSync(vendorRoot, { withFileTypes: true }).filter(entry => entry.isDirectory()
+      && existsSync(join(vendorRoot, entry.name, 'module.json'))).map(entry => entry.name)
+    : []
+  if (candidates.length !== 1) throw new Error('需要 --series <domain/vendor/series>（仅在厂商仓只有一个系列时可省略）或 --template')
+  values.series = `mcu/${JSON.parse(readFileSync(join(repoRoot, 'vendor.json'), 'utf8')).vendor}/${candidates[0]}`
+}
 
 const readJson = path => JSON.parse(readFileSync(path, 'utf8'))
 const writeJson = (path, value) => writeFileSync(path, `${JSON.stringify(value, null, 2)}\n`, 'utf8')

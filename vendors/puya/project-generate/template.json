@@ -1,9 +1,9 @@
 {
   "templateId": "puya",
-  "version": "0.2.10",
+  "version": "0.2.11",
   "vendor": "puya",
   "templateKind": "starter",
-  "title": "普冉 PY32F072E 工程模板",
+  "title": "普冉 MCU 工程模板",
   "distribution": "distributable",
   "supports": [
     {

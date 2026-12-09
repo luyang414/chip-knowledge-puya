@@ -5,7 +5,7 @@ description: 当用户要在厂商仓制作 MCU 系列基础知识包、补充�
 
 # 制作 MCU 系列知识包与固件工程模板
 
-从厂商仓根目录开始。读 `vendor.json`、`docs/vendor-production.md` 和目标系列的 `module.json`。用登记的相对路径与用户给出的原件目录定位资料。本仓先读[普冉制作指南](references/puya.md)，确认 PY32F072E 的构建输入、生成器和归档命令。
+从厂商仓根目录开始。读 `vendor.json`、`docs/vendor-production.md` 和目标系列的 `module.json`。用登记的相对路径与用户给出的原件目录定位资料。本仓当前先读[普冉制作指南](references/puya.md)，确认 PY32F072E 的构建输入、生成器和归档命令；新增普冉系列按[系列基础包](references/series-foundation.md)建立登记。
 
 | 用户要做什么 | 读取 |
 | --- | --- |

@@ -1,6 +1,6 @@
-# 普冉 PY32F072E 制作指南
+# 普冉 MCU 制作指南
 
-本仓只维护 **PY32F072E**。系列源码入口是 [`knowledge/mcu/puya/py32f072e/module.json`](../../../../knowledge/mcu/puya/py32f072e/module.json)，四个料号和封装在该文件登记；工程模板入口是 [`vendors/puya/project-generate/template.json`](../../../../vendors/puya/project-generate/template.json)，`supports[]` 是实际交付组合清单。
+本仓按系列组织普冉 MCU 知识库，当前生产系列是 **PY32F072E**；其他普冉系列按同一结构扩展。当前系列源码入口是 [`knowledge/mcu/puya/py32f072e/module.json`](../../../../knowledge/mcu/puya/py32f072e/module.json)，四个料号和封装在该文件登记；工程模板入口是 [`vendors/puya/project-generate/template.json`](../../../../vendors/puya/project-generate/template.json)，模板默认覆盖普冉所有系列，当前 `supports[]` 是已发布组合清单。
 
 ## 资料与构建输入
 
@@ -37,7 +37,7 @@ pnpm knowledge:test --series mcu/puya/py32f072e
 pnpm generator:test
 ```
 
-工程模板只交付 `template.json` 的 `supports[]` 所列组合；新增或删除支持组合时同步 profile、生成器和回归测试。不要在本仓保留 F040E 或 F420 的生产支持。
+工程模板只交付 `template.json` 的 `supports[]` 所列组合；模板默认面向普冉所有系列，新增或删除支持组合时同步 profile、生成器和回归测试。当前不把 F040E 或 F420 设为生产支持，后续其他普冉系列按同一模板登记。
 
 ## 打包、复核与发布
 
