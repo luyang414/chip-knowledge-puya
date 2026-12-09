@@ -26,6 +26,8 @@ pnpm generator:test
 
 ## 复核与发布
 
+打包细节见[打包与产物](packaging.md)，平台发布和目录提交见[发布到远程](publishing.md)。
+
 候选知识包通过 `pnpm review:serve` 打开 Viewer 批次，由维护者确认。两类归档用以下命令生成，发布前先做 dry-run：
 
 ```powershell

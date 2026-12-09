@@ -73,7 +73,7 @@ pnpm assets:publish --platform github --repository <owner/repo>
 | `templates/series/` | 新系列登记骨架 |
 | `docs/template-source.md` | 创建本仓的通用快照版本、来源提交和清单摘要 |
 
-[文档目录](docs/README.md) · [知识库目录](knowledge/README.md)
+[文档目录](docs/README.md) · [知识库目录](knowledge/README.md) · [打包与产物](docs/packaging.md) · [发布到远程](docs/publishing.md)
 
 ## 验证边界
 
