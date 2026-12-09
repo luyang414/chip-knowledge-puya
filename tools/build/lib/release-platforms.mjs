@@ -43,11 +43,14 @@ async function fetchWithRetry(fetcher, url, init, label) {
 
 async function requestJson(fetcher, url, init, label) {
   const response = await fetchWithRetry(fetcher, url, init, label)
-  if (!response.ok) throw new Error(`${label}失败（HTTP ${response.status}）`)
+  if (!response.ok) {
+    const detail = await response.text().catch(() => '')
+    throw new Error(`${label}失败（HTTP ${response.status}）${detail === '' ? '' : `：${detail.slice(0, 500)}`}`)
+  }
   return response.json()
 }
 
-function githubClient({ repository, token, fetcher, apiBase = 'https://api.github.com' }) {
+function githubClient({ repository, token, fetcher = fetch, apiBase = 'https://api.github.com' }) {
   const repo = repositoryPath(repository)
   const headers = {
     Accept: 'application/vnd.github+json',
@@ -89,7 +92,7 @@ function githubClient({ repository, token, fetcher, apiBase = 'https://api.githu
   }
 }
 
-function giteeClient({ repository, token, fetcher, apiBase = 'https://gitee.com/api/v5' }) {
+function giteeClient({ repository, token, fetcher = fetch, apiBase = 'https://gitee.com/api/v5' }) {
   if (!token) throw new Error('发布到 Gitee 需要 GITEE_TOKEN')
   const repo = repositoryPath(repository)
   const base = `${apiBase}/repos/${repo}`
