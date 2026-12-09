@@ -55,6 +55,21 @@ pnpm assets:pack
 - [发布到远程](docs/publishing.md)：GitHub、GitCode、Gitee Release 发布和目录提交
 - [建仓快照来源](docs/template-source.md)：通用厂商仓快照版本、来源提交和清单摘要
 
+## 发布
+
+已发布的知识包和工程模板见 [GitHub Releases](https://github.com/luyang414/chip-knowledge-puya/releases)。客户端使用的目录是仓库根目录的 [`vendor-catalog.json`](vendor-catalog.json)。
+
+## 贡献
+
+提交前请运行：
+
+```powershell
+pnpm generator:test
+pnpm assets:test
+```
+
+制作、打包和发布流程分别见[厂商制作指南](docs/vendor-production.md)、[打包与产物](docs/packaging.md)和[发布到远程](docs/publishing.md)。
+
 ## 验证边界
 
 知识包和工程模板是两份独立归档。构建回执、Viewer 批次、Studio 安装与工程绑定、原生编译和实板行为分别保留；`pnpm generator:test` 只证明生成器静态契约和布局，不替代真实工具链编译或板测。
