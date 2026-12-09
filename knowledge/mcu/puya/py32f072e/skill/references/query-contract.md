@@ -135,7 +135,7 @@ ADC 当前交付规则组单通道切片，通道用 `IN0`–`IN15` 的布尔字
 ```json
 {
   "packageId": "puya.py32f072e",
-  "packageVersion": "0.1.40",
+  "packageVersion": "0.1.41",
   "device": "PY32F072R1BT7-E",
   "package": "LQFP64",
   "action": "calculate",

@@ -11,7 +11,7 @@
   ],
   "skill": {
     "skill_id": "kb-mcu-puya-py32f072e",
-    "version": "0.1.40",
+    "version": "0.1.41",
     "title": "普冉 PY32F072E 知识包",
     "capabilities": ["usart", "adc", "spi", "i2c", "tim", "pvd", "ctc", "iwdg", "wwdg", "can", "usb", "lptim", "rtc", "comp", "opa", "dac", "lcd", "i2s", "crc", "div"],
     "query_binding": {

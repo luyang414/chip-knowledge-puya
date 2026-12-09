@@ -1,7 +1,7 @@
 {
   "format": "mcu-template-pack-sample/1",
   "id": "puya.py32f072e",
-  "version": "0.1.40",
+  "version": "0.1.41",
   "vendor": "Puya",
   "series": "PY32F072E",
   "devices": [
