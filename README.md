@@ -48,6 +48,15 @@ pnpm assets:publish --platform github --repository <owner/repo>
 
 `assets:rev --template` 只提升工程模板版本，`assets:rev` 只提升知识包版本，两者互不影响。首次发布使用 `--allow-new` 创建仓库根 `vendor-catalog.json`；之后目录由 `publish-release` 累积维护。发布前按 [普冉制作指南](.agents/skills/produce-mcu-knowledge/references/puya.md) 和 [publish-mcu-knowledge](.agents/skills/publish-mcu-knowledge/SKILL.md) 完成候选复核、归档校验和目录条目检查。凭据只从本机环境变量读取，不提交到 Git。
 
+## build 目录约定
+
+`build/` 是 Git 忽略的本机构建区，只保留两类标准输出：
+
+- `build/knowledge-skills/<skill_id>/`：知识包构建结果
+- `build/release/<vendor>-studio-assets/`：当前发布包（默认 `puya-studio-assets/`），包含 `knowledge/`、`template/`、`preflight/`、`vendor-catalog.json` 和发布回执
+
+默认命令只写上述目录；临时对比请显式使用 `--out` 指到仓库外或临时目录，不在 `build/` 下累积多个日期/测试目录。
+
 ## Studio 打开与授权
 
 在 Studio 中用「打开项目」打开本仓后，需要在工作区外的 `MCU_PREFERENCE_DIR/project-resource-grants.json` 登记 `AGENTS.md`、`.agents/skills/produce-mcu-knowledge/SKILL.md` 和 `.agents/skills/produce-mcu-knowledge/references/puya.md` 的规范路径与小写 SHA-256。授权摘要变化后重新登记；没有授权时 Studio 只能使用内置通用 Skill，不会读取本仓的普冉制作指南。

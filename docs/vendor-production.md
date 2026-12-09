@@ -42,6 +42,8 @@ pnpm assets:publish --platform github --repository <owner/repo>
 
 发布细节见 [publish-mcu-knowledge](../.agents/skills/publish-mcu-knowledge/SKILL.md)。凭据只放在本机环境变量或外部环境文件，不进入 Git；原始 PDF、SDK 和受限模板源码留在外部输入目录。
 
+`build/` 只保留 `build/knowledge-skills/<skill_id>/` 和 `build/release/<vendor>-studio-assets/` 两类标准输出；临时打包用 `--out` 指向仓库外。
+
 ## 验收边界
 
 每个交付归档都要检查根目录 `manifest.json`、`SKILL.md`、引用、内容指纹和 SHA-256。Studio 安装、工程绑定、会话 Skill 加载、原生编译和实板结果分别记录，不以静态生成回执替代真实编译或板测。
