@@ -1,0 +1,305 @@
+{
+  "format": "mcustudio-vendor-catalog/1",
+  "vendor": {
+    "id": "puya",
+    "name": "普冉"
+  },
+  "generatedAt": "2026-12-09T10:13:32.324Z",
+  "entries": [
+    {
+      "assetId": "puya.py32f072e",
+      "kind": "knowledge",
+      "version": "0.1.42",
+      "title": "普冉 PY32F072E 知识包",
+      "vendor": "puya",
+      "skillId": "kb-mcu-puya-py32f072e",
+      "packageId": "puya.py32f072e",
+      "category": "MCU",
+      "target": {
+        "kind": "mcu-series",
+        "vendor": "puya",
+        "series": "PY32F072E",
+        "parts": [
+          "PY32F072C1BT7-E",
+          "PY32F072C1BU7-E",
+          "PY32F072K3BU7-E",
+          "PY32F072R1BT7-E"
+        ]
+      },
+      "contents": {
+        "documents": [
+          {
+            "kind": "datasheet",
+            "title": "PY32F072E 数据手册",
+            "version": "1.2"
+          },
+          {
+            "kind": "reference-manual",
+            "title": "PY32F072E 参考手册",
+            "version": "0.2"
+          }
+        ],
+        "sdk": {
+          "version": "1.1.2",
+          "root": "references/sources/sdk/PY32F072E_Firmware_V1.1.2",
+          "libraries": [
+            "HAL",
+            "LL"
+          ],
+          "toolchains": [
+            "MDK-ARM",
+            "IAR",
+            "EIDE",
+            "Makefile",
+            "CMake"
+          ]
+        },
+        "devicePacks": [
+          {
+            "id": "Puya.PY32F0xx_DFP",
+            "version": "1.2.7"
+          },
+          {
+            "id": "PY32F0xx_IAR_DFP",
+            "version": "1.0.1"
+          }
+        ]
+      },
+      "distribution": "distributable",
+      "license": "Vendor terms apply to the original files.",
+      "tags": [
+        "MCU",
+        "普冉",
+        "PY32F072E"
+      ],
+      "contentFingerprint": "sha256:badf2df9a455947544af1869a44f0f2959a59c9bde18d55981f5e2703db65e46",
+      "archive": {
+        "url": "https://github.com/luyang414/chip-knowledge-puya/releases/download/assets-v0.1.42-r0/kb-mcu-puya-py32f072e-0.1.42.7z",
+        "archiveFormat": "7z",
+        "sha256": "sha256:a7d33b888f771761c291d62e4293eb17a2fbc8c18fc033d1294c255bdcef0e3d",
+        "bytes": 36750727
+      }
+    },
+    {
+      "assetId": "puya",
+      "kind": "project-template",
+      "version": "0.2.11",
+      "title": "普冉 MCU 工程模板",
+      "vendor": "puya",
+      "templateKind": "starter",
+      "category": "MCU",
+      "tags": [
+        "基础工程"
+      ],
+      "distribution": "distributable",
+      "license": "BSD-3-Clause (see LICENSE-BSD-3-Clause.txt in the template archive)",
+      "contentFingerprint": "sha256:f2c8e9910d43c9df49aa08a6117418c5c195e3d9119d7f692f65ab9e99e9d9e6",
+      "supports": [
+        {
+          "series": "PY32F072E",
+          "part": "PY32F072R1BT7-E",
+          "packageName": "LQFP64",
+          "library": "HAL",
+          "toolchain": "MDK-ARM",
+          "sdkVersion": "1.1.2",
+          "devicePack": "Puya.PY32F0xx_DFP.1.2.7"
+        },
+        {
+          "series": "PY32F072E",
+          "part": "PY32F072C1BT7-E",
+          "packageName": "LQFP48",
+          "library": "HAL",
+          "toolchain": "MDK-ARM",
+          "sdkVersion": "1.1.2",
+          "devicePack": "Puya.PY32F0xx_DFP.1.2.7"
+        },
+        {
+          "series": "PY32F072E",
+          "part": "PY32F072C1BU7-E",
+          "packageName": "QFN48",
+          "library": "HAL",
+          "toolchain": "MDK-ARM",
+          "sdkVersion": "1.1.2",
+          "devicePack": "Puya.PY32F0xx_DFP.1.2.7"
+        },
+        {
+          "series": "PY32F072E",
+          "part": "PY32F072K3BU7-E",
+          "packageName": "QFN32",
+          "library": "HAL",
+          "toolchain": "MDK-ARM",
+          "sdkVersion": "1.1.2",
+          "devicePack": "Puya.PY32F0xx_DFP.1.2.7"
+        },
+        {
+          "series": "PY32F072E",
+          "part": "PY32F072R1BT7-E",
+          "packageName": "LQFP64",
+          "library": "LL",
+          "toolchain": "MDK-ARM",
+          "sdkVersion": "1.1.2",
+          "devicePack": "Puya.PY32F0xx_DFP.1.2.7"
+        },
+        {
+          "series": "PY32F072E",
+          "part": "PY32F072C1BT7-E",
+          "packageName": "LQFP48",
+          "library": "LL",
+          "toolchain": "MDK-ARM",
+          "sdkVersion": "1.1.2",
+          "devicePack": "Puya.PY32F0xx_DFP.1.2.7"
+        },
+        {
+          "series": "PY32F072E",
+          "part": "PY32F072R1BT7-E",
+          "packageName": "LQFP64",
+          "library": "HAL",
+          "toolchain": "Makefile",
+          "sdkVersion": "1.1.2"
+        },
+        {
+          "series": "PY32F072E",
+          "part": "PY32F072C1BT7-E",
+          "packageName": "LQFP48",
+          "library": "HAL",
+          "toolchain": "Makefile",
+          "sdkVersion": "1.1.2"
+        },
+        {
+          "series": "PY32F072E",
+          "part": "PY32F072C1BU7-E",
+          "packageName": "QFN48",
+          "library": "HAL",
+          "toolchain": "Makefile",
+          "sdkVersion": "1.1.2"
+        },
+        {
+          "series": "PY32F072E",
+          "part": "PY32F072K3BU7-E",
+          "packageName": "QFN32",
+          "library": "HAL",
+          "toolchain": "Makefile",
+          "sdkVersion": "1.1.2"
+        },
+        {
+          "series": "PY32F072E",
+          "part": "PY32F072R1BT7-E",
+          "packageName": "LQFP64",
+          "library": "LL",
+          "toolchain": "Makefile",
+          "sdkVersion": "1.1.2"
+        },
+        {
+          "series": "PY32F072E",
+          "part": "PY32F072C1BT7-E",
+          "packageName": "LQFP48",
+          "library": "LL",
+          "toolchain": "Makefile",
+          "sdkVersion": "1.1.2"
+        },
+        {
+          "series": "PY32F072E",
+          "part": "PY32F072R1BT7-E",
+          "packageName": "LQFP64",
+          "library": "HAL",
+          "toolchain": "CMake",
+          "sdkVersion": "1.1.2"
+        },
+        {
+          "series": "PY32F072E",
+          "part": "PY32F072C1BT7-E",
+          "packageName": "LQFP48",
+          "library": "HAL",
+          "toolchain": "CMake",
+          "sdkVersion": "1.1.2"
+        },
+        {
+          "series": "PY32F072E",
+          "part": "PY32F072C1BU7-E",
+          "packageName": "QFN48",
+          "library": "HAL",
+          "toolchain": "CMake",
+          "sdkVersion": "1.1.2"
+        },
+        {
+          "series": "PY32F072E",
+          "part": "PY32F072K3BU7-E",
+          "packageName": "QFN32",
+          "library": "HAL",
+          "toolchain": "CMake",
+          "sdkVersion": "1.1.2"
+        },
+        {
+          "series": "PY32F072E",
+          "part": "PY32F072R1BT7-E",
+          "packageName": "LQFP64",
+          "library": "LL",
+          "toolchain": "CMake",
+          "sdkVersion": "1.1.2"
+        },
+        {
+          "series": "PY32F072E",
+          "part": "PY32F072C1BT7-E",
+          "packageName": "LQFP48",
+          "library": "LL",
+          "toolchain": "CMake",
+          "sdkVersion": "1.1.2"
+        },
+        {
+          "series": "PY32F072E",
+          "part": "PY32F072R1BT7-E",
+          "packageName": "LQFP64",
+          "library": "HAL",
+          "toolchain": "IAR",
+          "sdkVersion": "1.1.2"
+        },
+        {
+          "series": "PY32F072E",
+          "part": "PY32F072C1BT7-E",
+          "packageName": "LQFP48",
+          "library": "HAL",
+          "toolchain": "IAR",
+          "sdkVersion": "1.1.2"
+        },
+        {
+          "series": "PY32F072E",
+          "part": "PY32F072C1BU7-E",
+          "packageName": "QFN48",
+          "library": "HAL",
+          "toolchain": "IAR",
+          "sdkVersion": "1.1.2"
+        },
+        {
+          "series": "PY32F072E",
+          "part": "PY32F072K3BU7-E",
+          "packageName": "QFN32",
+          "library": "HAL",
+          "toolchain": "IAR",
+          "sdkVersion": "1.1.2"
+        },
+        {
+          "series": "PY32F072E",
+          "part": "PY32F072R1BT7-E",
+          "packageName": "LQFP64",
+          "library": "LL",
+          "toolchain": "IAR",
+          "sdkVersion": "1.1.2"
+        },
+        {
+          "series": "PY32F072E",
+          "part": "PY32F072C1BT7-E",
+          "packageName": "LQFP48",
+          "library": "LL",
+          "toolchain": "IAR",
+          "sdkVersion": "1.1.2"
+        }
+      ],
+      "archive": {
+        "url": "https://github.com/luyang414/chip-knowledge-puya/releases/download/assets-v0.2.11-r0/puya-0.2.11.7z",
+        "archiveFormat": "7z",
+        "sha256": "sha256:30c668d36a8ec098920da3f9ed79dcdb4d3fe73fd468cf2fb7582a1a833c92cd",
+        "bytes": 38267
+      }
+    }
+  ]
+}
