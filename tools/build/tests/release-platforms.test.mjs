@@ -57,6 +57,46 @@ test('Gitee client creates a release and uploads a missing attachment', async ()
   }
 })
 
+test('GitHub rejects an existing asset whose SHA-256 differs', async () => {
+  const { root, file } = fileWith('abc')
+  let calls = 0
+  const fetcher = async (url) => {
+    calls += 1
+    if (calls === 1) {
+      return Response.json({ assets: [{ name: 'asset.7z', size: 3, browser_download_url: 'https://github.com/owner/repo/releases/download/assets-v0.1.42-r0/asset.7z' }] })
+    }
+    return new Response('bad', { status: 200 })
+  }
+  try {
+    const client = createReleaseClient('github', { repository: 'owner/repo', token: 't', fetcher, apiBase: 'https://api.github.test' })
+    await assert.rejects(() => client.ensureArchive({ tag: 'assets-v0.1.42-r0', filename: 'asset.7z', file, entry: entry(3) }), /SHA-256/u)
+  } finally {
+    rmSync(root, { recursive: true, force: true })
+  }
+})
+
+test('GitHub retries 5xx responses', async () => {
+  const { root, file } = fileWith('abc')
+  let calls = 0
+  const fetcher = async (url) => {
+    calls += 1
+    if (String(url).includes('/releases/tags/')) {
+      return calls === 1 ? new Response(null, { status: 500 }) : new Response(null, { status: 404 })
+    }
+    if (String(url).endsWith('/releases')) {
+      return Response.json({ upload_url: 'https://uploads.github.test/repos/owner/repo/releases/1/assets{?name,label}', assets: [] })
+    }
+    return Response.json({ browser_download_url: 'https://github.com/owner/repo/releases/download/assets-v0.1.42-r0/asset.7z', size: 3 })
+  }
+  try {
+    const client = createReleaseClient('github', { repository: 'owner/repo', token: 't', fetcher, apiBase: 'https://api.github.test' })
+    await assert.doesNotReject(() => client.ensureArchive({ tag: 'assets-v0.1.42-r0', filename: 'asset.7z', file, entry: entry(3) }))
+    assert.ok(calls >= 4)
+  } finally {
+    rmSync(root, { recursive: true, force: true })
+  }
+})
+
 test('unknown platform is rejected', () => {
   assert.throws(() => createReleaseClient('svn', { repository: 'owner/repo' }), /--platform/u)
 })
