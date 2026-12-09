@@ -19,7 +19,7 @@ $request = @{packageId='puya.py32f072e'; packageVersion=$Version; device='PY32F0
 node (Join-Path $SkillRoot 'query.cjs') --request $request
 ```
 
-构建时由 `tools/pack/pack-knowledge-skill.cjs` 生成带 `skill_id`、`target`、`files[]` 和 `content_fingerprint` 的包清单。制作和安装规则见[知识库设计](../../../../docs/mcu-studio/knowledge/知识库设计.md)。
+构建时由 `tools/pack/pack-knowledge-skill.cjs` 生成带 `skill_id`、`target`、`files[]` 和 `content_fingerprint` 的包清单。制作和安装规则见[厂商制作指南](../../../../docs/vendor-production.md)。
 
 主入口编排确认目标、查询和按需阅读。参数、代码接入和查询参考在 `references/`，原有 JSON、资源指南和外设专项文档在 `references/knowledge/`。脚本可使用本机 Node.js 直接运行。
 
@@ -36,4 +36,4 @@ pnpm knowledge:test --series mcu/puya/py32f072e
 
 测试核对四个料号的实例、引脚、中断、DMA 请求及参数判例。专项指南中的 SDK 例程是实施参考，固件编译与板上行为需按实际工程验证。
 
-[知识库设计](../../../../docs/mcu-studio/knowledge/知识库设计.md) · [外设配置摘要标准](../../../../standards/mcu-peripheral-config/1/README.md)
+[厂商制作指南](../../../../docs/vendor-production.md) · [外设参考库](../../../../references/peripherals/README.md)

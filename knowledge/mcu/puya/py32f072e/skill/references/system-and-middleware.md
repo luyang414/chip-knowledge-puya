@@ -4,9 +4,9 @@
 
 | 事项 | 入口 |
 | --- | --- |
-| USB 设备栈 | `parameters(instance=USB_DEVICE)` 查看设备类，`guide(instance=USB_DEVICE)` 打开 [USB_DEVICE 专项指南](knowledge/middleware/USB_DEVICE/README.md) |
-| FreeRTOS | `parameters(instance=FreeRTOS)` 查看内核和任务参数，`guide(instance=FreeRTOS)` 打开 [FreeRTOS 专项指南](knowledge/middleware/FreeRTOS/README.md) |
-| USB 控制器 | 用 `USB` 实例查 DP/DM、时钟与中断，见 [USB 硬件指南](knowledge/ips/USB/README.md) |
+| USB 设备栈 | `parameters(instance=USB_DEVICE)` 查看设备类，`guide(instance=USB_DEVICE)` 打开 [USB_DEVICE 专项指南](../../data/middleware/USB_DEVICE/README.md) |
+| FreeRTOS | `parameters(instance=FreeRTOS)` 查看内核和任务参数，`guide(instance=FreeRTOS)` 打开 [FreeRTOS 专项指南](../../data/middleware/FreeRTOS/README.md) |
+| USB 控制器 | 用 `USB` 实例查 DP/DM、时钟与中断，见 [USB 硬件指南](../../data/ips/USB/README.md) |
 
 `coverage` 的 `data.middleware` 列出每个组件的 SDK 来源、例程和指南。SDK 文件的读取方式见[手册与 SDK](vendor-sources.md)。
 

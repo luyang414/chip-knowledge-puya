@@ -14,4 +14,4 @@ pnpm knowledge:test --series mcu/puya/py32f072e
 - `bundle-skill.cjs` 组装系列 Skill、查询脚本、结构化数据及原始厂商资料。发布清单记录文件摘要及资源版本。
 - 通用查询运行时位于 `tools/query/query.cjs`。新增系列沿用查询协议，并为对应料号、封装和资源差异补测试。
 
-[系列包与查询示例](../README.md) · [知识库设计](../../../../../docs/mcu-studio/knowledge/知识库设计.md)
+[系列包与查询示例](../README.md) · [厂商制作指南](../../../../../docs/vendor-production.md)
