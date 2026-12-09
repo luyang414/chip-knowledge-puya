@@ -135,7 +135,7 @@ ADC 当前交付规则组单通道切片，通道用 `IN0`–`IN15` 的布尔字
 ```json
 {
   "packageId": "puya.py32f072e",
-  "packageVersion": "0.1.41",
+  "packageVersion": "0.1.42",
   "device": "PY32F072R1BT7-E",
   "package": "LQFP64",
   "action": "calculate",
@@ -203,3 +203,4 @@ ADC 当前交付规则组单通道切片，通道用 `IN0`–`IN15` 的布尔字
 - 条件字段未满足时返回 `not_applicable`；缺少会改变结果的条件时返回 `missing_input`，按顺序补齐。
 - 实例覆盖在 `ips.json` 中先应用，再按当前封装裁剪没有 AF 的信号；两者都以查询结果为准，不要读原始 JSON 自行合并。
 - `resolve` 返回的 `resources.pins` 使用 `USART1_RX` 这样的完整名字；`evaluation.pins.candidates` 使用 `RX` 这样的请求信号名。
+
