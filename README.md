@@ -55,6 +55,8 @@ pnpm assets:upload --dry-run --artifacts $release
 | `templates/series/` | 新系列登记骨架 |
 | `docs/template-source.md` | 创建本仓的通用快照版本、来源提交和清单摘要 |
 
+[文档目录](docs/README.md) · [知识库目录](knowledge/README.md)
+
 ## 验证边界
 
 知识包和工程模板是两份独立归档。构建回执、Viewer 批次、Studio 安装与工程绑定、原生编译和实板行为分别保留；`pnpm generator:test` 只证明生成器静态契约和布局，不替代真实工具链编译或板测。

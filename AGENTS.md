@@ -1,4 +1,4 @@
-# 厂商知识设计仓
+# 普冉厂商知识仓
 
 - `vendor.json` 登记当前厂商和仓内工具接口。使用 `inputs/raw/` 或用户指定的原厂资料目录，通过 `--sources-root` 读取并按版本登记。解析与构建入口由本仓维护。
 - 制作系列知识包、补充外设专项或制作固件工程模板前，先读[厂商制作 Skill](.agents/skills/produce-mcu-knowledge/SKILL.md)，本仓的 PY32F072E 具体入口见[普冉制作指南](.agents/skills/produce-mcu-knowledge/references/puya.md)。从[厂商制作指南](docs/vendor-production.md)进入仓内工具。
