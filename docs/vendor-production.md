@@ -46,6 +46,10 @@ pnpm assets:publish --platform github --repository <owner/repo>
 
 `build/` 只保留 `build/knowledge-skills/<skill_id>/` 和 `build/release/<vendor>-studio-assets/` 两类标准输出；临时打包用 `--out` 指向仓库外。
 
+## Studio 打开与授权
+
+在 Studio 中用「打开项目」打开本仓后，需要在工作区外的 `MCU_PREFERENCE_DIR/project-resource-grants.json` 登记 `AGENTS.md`、`.agents/skills/produce-mcu-knowledge/SKILL.md` 和 `.agents/skills/produce-mcu-knowledge/references/puya.md` 的规范路径与小写 SHA-256。授权摘要变化后重新登记；没有授权时 Studio 只能使用内置通用 Skill，不会读取本仓的普冉制作指南。
+
 ## 验收边界
 
 每个交付归档都要检查根目录 `manifest.json`、`SKILL.md`、引用、内容指纹和 SHA-256。Studio 安装、工程绑定、会话 Skill 加载、原生编译和实板结果分别记录，不以静态生成回执替代真实编译或板测。
