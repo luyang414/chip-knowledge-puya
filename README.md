@@ -46,7 +46,7 @@ pnpm assets:pack
 pnpm assets:publish --platform github --repository <owner/repo>
 ```
 
-`assets:rev --template` 只提升工程模板版本，`assets:rev` 只提升知识包版本，两者互不影响。首次发布使用 `--allow-new` 创建仓库根 `vendor-catalog.json`；之后目录由 `publish-release` 累积维护。发布前按 [普冉制作指南](.agents/skills/produce-mcu-knowledge/references/puya.md) 和 [publish-mcu-knowledge](.agents/skills/publish-mcu-knowledge/SKILL.md) 完成候选复核、归档校验和目录条目检查。凭据只读本机 `env/`，不提交到 Git。
+`assets:rev --template` 只提升工程模板版本，`assets:rev` 只提升知识包版本，两者互不影响。首次发布使用 `--allow-new` 创建仓库根 `vendor-catalog.json`；之后目录由 `publish-release` 累积维护。发布前按 [普冉制作指南](.agents/skills/produce-mcu-knowledge/references/puya.md) 和 [publish-mcu-knowledge](.agents/skills/publish-mcu-knowledge/SKILL.md) 完成候选复核、归档校验和目录条目检查。凭据只从本机环境变量读取，不提交到 Git。
 
 ## Studio 打开与授权
 
