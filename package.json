@@ -1,7 +1,7 @@
 {
   "name": "chip-knowledge-puya",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "普冉 PY32F072E 知识包、固件工程模板与厂商制作工具",
   "type": "module",
   "scripts": {
