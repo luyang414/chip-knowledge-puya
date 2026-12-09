@@ -7,11 +7,13 @@
   "scripts": {
     "knowledge:build": "node tools/build/build.mjs",
     "knowledge:verify": "node tools/build/verify.mjs",
-    "knowledge:pack": "node tools/build/build.mjs --series mcu/puya/py32f072e && node tools/build/pack-release.mjs",
     "knowledge:test": "node tools/build/test.mjs",
     "generator:test": "node --test vendors/puya/project-generate/contract/tests/contract.test.mjs vendors/puya/project-generate/tests/plan.test.mjs vendors/puya/project-generate/tests/create.test.mjs vendors/puya/project-generate/tests/bundle.test.mjs vendors/puya/project-generate/tests/import.test.mjs",
-    "assets:pack": "node tools/build/build.mjs --series mcu/puya/py32f072e && node tools/build/pack-studio-assets.mjs",
-    "assets:upload": "node tools/build/upload-studio-assets.mjs",
+    "assets:pack": "node tools/build/build.mjs --series mcu/puya/py32f072e && node tools/build/pack-studio-assets.mjs --series mcu/puya/py32f072e",
+    "assets:rev": "node tools/build/revision.mjs --series mcu/puya/py32f072e",
+    "assets:rev:template": "node tools/build/revision.mjs --template",
+    "assets:publish": "node tools/build/publish-release.mjs",
+    "assets:test": "node --test tools/build/tests/*.test.mjs",
     "review:serve": "node tools/vendor-knowledge/serve-review.mjs"
   },
   "devDependencies": {

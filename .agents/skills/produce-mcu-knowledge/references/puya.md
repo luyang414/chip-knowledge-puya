@@ -42,12 +42,17 @@ pnpm generator:test
 ## 打包、复核与发布
 
 ```powershell
-$release = '<新的临时输出目录>'
-node tools/build/pack-studio-assets.mjs --series mcu/puya/py32f072e --out $release --format 7z
-pnpm assets:upload --dry-run --artifacts $release
+# 首次发布：基础版本
+pnpm assets:pack
+pnpm assets:publish --dry-run --release-base-url <HTTPS 发布根地址>
+
+# 同一基础版本内容更新
+pnpm assets:rev
+pnpm assets:pack
+pnpm assets:publish --platform github --repository <owner/repo>
 ```
 
-打包前用 `pnpm review:serve` 复核候选批次；维护者确认后，按 [`publish-mcu-knowledge`](../../publish-mcu-knowledge/SKILL.md) 完成归档校验、目录条目和发布。检查 `release/catalog.json`、`release/preflight/preflight-summary.json` 以及两类 7z 的 SHA-256。
+打包前用 `pnpm review:serve` 复核候选批次；维护者确认后，按 [`publish-mcu-knowledge`](../../publish-mcu-knowledge/SKILL.md) 完成归档校验、目录条目和发布。检查 `vendor-catalog.json`、`release/preflight/preflight-summary.json` 以及两类 7z 的 SHA-256。
 
 ## 交付边界
 

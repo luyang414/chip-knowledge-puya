@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
- * 把 build/knowledge-skills/<skill_id>/ 打成可交付 ZIP，并写 SHA-256 与本地 catalog。
+ * 旧版系列/专项复核打包入口，仅保留给带 --scope 的历史复核流程使用。
+ * 新发布流程使用 pack-studio-assets.mjs 和 publish-release.mjs；不再从 package.json 暴露此命令。
  *
  * 用法：node tools/build/pack-release.mjs [--series mcu/puya/py32f072e] [--skill-dir <dir>] [--out <dir>] [--reviews <file>]
  * 产物：build/release/<skill_id>-<version>.zip、.sha256、catalog.json

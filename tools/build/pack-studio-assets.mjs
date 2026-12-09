@@ -7,7 +7,7 @@
  */
 import { execFileSync, spawnSync } from 'node:child_process'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync, cpSync, copyFileSync } from 'node:fs'
-import { dirname, join, resolve } from 'node:path'
+import { basename, dirname, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { parseArgs } from 'node:util'
 import { DEFAULT_ARCHIVE_FORMAT, ARCHIVE_FORMATS, writeStudioArchive } from './lib/studio-archive.mjs'
@@ -21,15 +21,19 @@ const { values } = parseArgs({ options: {
   'skill-dir': { type: 'string' },
   'review-run': { type: 'string' },
   'review-confirmation': { type: 'string' },
-  out: { type: 'string', default: join(repoRoot, 'build', 'release', 'puya-studio-assets') },
+  out: { type: 'string' },
   format: { type: 'string', default: DEFAULT_ARCHIVE_FORMAT },
 } })
 const archiveFormat = values.format
 if (!ARCHIVE_FORMATS.has(archiveFormat)) throw new Error('--format 仅支持 7z 和 zip')
-const outputDir = resolve(values.out)
-
 const moduleRoot = resolve(repoRoot, 'knowledge', values.series)
 const moduleJson = JSON.parse(readFileSync(join(moduleRoot, 'module.json'), 'utf8'))
+const vendorJson = JSON.parse(readFileSync(join(repoRoot, 'vendor.json'), 'utf8'))
+if (vendorJson.format !== 'mcu-vendor-workspace/1' || typeof vendorJson.vendor !== 'string'
+  || typeof vendorJson.name !== 'string' || vendorJson.vendor !== moduleJson.vendor) {
+  throw new Error('vendor.json 与 module.json 的厂商身份不一致')
+}
+const outputDir = resolve(values.out ?? join(repoRoot, 'build', 'release', `${vendorJson.vendor}-studio-assets`))
 const skillId = moduleJson.skill.skill_id
 const version = moduleJson.skill.version
 const skillDir = resolve(values['skill-dir'] ?? join(repoRoot, 'build', 'knowledge-skills', skillId))
@@ -132,7 +136,6 @@ const knowledgeCatalogEntry = {
     bytes: knowledgeArchive.bytes,
   },
 }
-writeJson(join(knowledgeOut, 'catalog-entry.json'), knowledgeCatalogEntry)
 
 // ---- 2. 独立工程模板归档 ----
 const stage = mkdtempSync(join(outputDir, '.template-'))
@@ -211,12 +214,6 @@ try {
       bytes: templateArchive.bytes,
     },
   }
-  writeJson(join(templateOut, 'catalog-entry.json'), templateCatalogEntry)
-  writeJson(join(outputDir, 'catalog.json'), {
-    format: 'studio-asset-catalog/1',
-    entries: [knowledgeCatalogEntry, templateCatalogEntry],
-  })
-
   // ---- 3. 发布前 plan/create/verify ----
   const { profile, sdkRoot } = builtSeries.get(support.series)
   const requiredSdkPaths = [
@@ -289,6 +286,26 @@ try {
   })
 
   const generatedAt = new Date().toISOString()
+  const vendorCatalog = {
+    format: 'mcustudio-vendor-catalog/1',
+    vendor: {
+      id: vendorJson.vendor,
+      name: vendorJson.name,
+      ...(typeof vendorJson.homepage === 'string' && vendorJson.homepage !== '' ? { homepage: vendorJson.homepage } : {}),
+    },
+    generatedAt,
+    entries: [
+      {
+        ...knowledgeCatalogEntry,
+        archive: { ...knowledgeCatalogEntry.archive, url: `knowledge/${basename(knowledgeArchivePath)}` },
+      },
+      {
+        ...templateCatalogEntry,
+        archive: { ...templateCatalogEntry.archive, url: `template/${basename(templateArchivePath)}` },
+      },
+    ],
+  }
+  writeJson(join(outputDir, 'vendor-catalog.json'), vendorCatalog)
   const preflight = {
     format: 'studio-asset-preflight/1',
     generatedAt,
@@ -381,10 +398,6 @@ try {
     fixedCombination: preflight.fixedCombination,
     template: {
       zipPath: templateArchivePath,
-      manifestPath: join(templateOut, 'manifest.json'),
-      manifestAliasPath: join(templateOut, 'template-manifest.json'),
-      catalogEntryPath: join(templateOut, 'catalog-entry.json'),
-      catalogEntry: templateCatalogEntry,
       archive: templateArchive,
       contentFingerprint: templateManifest.contentFingerprint,
       generatorSha256,
@@ -399,10 +412,6 @@ try {
       zipPath: knowledgeArchivePath,
       manifestPath: join(knowledgeOut, 'manifest.json'),
       sourcesManifestPath: join(knowledgeOut, 'sources-manifest.json'),
-      contentsPath: join(knowledgeOut, 'contents.json'),
-      sdkAuditPath: join(preflightOut, 'sdk-audit.json'),
-      catalogEntryPath: join(knowledgeOut, 'catalog-entry.json'),
-      catalogEntry: knowledgeCatalogEntry,
       archive: knowledgeArchive,
       contentFingerprint: skillManifest.content_fingerprint,
       querySha256,
@@ -416,11 +425,8 @@ try {
       },
     },
     knowledgeReviewsPath: join(outputDir, 'knowledge-reviews.fragment.json'),
-    catalogPath: join(outputDir, 'catalog.json'),
-    catalog: {
-      format: 'studio-asset-catalog/1',
-      entries: [knowledgeCatalogEntry, templateCatalogEntry],
-    },
+    vendorCatalogPath: join(outputDir, 'vendor-catalog.json'),
+    vendorCatalog,
   }
   writeJson(join(outputDir, 'release-receipt.json'), releaseReceipt)
 

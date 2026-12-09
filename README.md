@@ -2,6 +2,8 @@
 
 本仓维护普冉 **PY32F072E** 系列的知识包、固件工程模板和发布配置。仓库从通用厂商仓快照创建，通用工具和制作 Skill 随仓固定；普冉系列源码、生成器和发布入口在本仓独立维护。
 
+远程仓库：`https://github.com/luyang414/chip-knowledge-puya`
+
 ## 系列范围
 
 - 系列：`PY32F072E`
@@ -32,12 +34,17 @@ pnpm generator:test
 ## 打包与发布
 
 ```powershell
-$release = '<新的临时输出目录>'
-node tools/build/pack-studio-assets.mjs --series mcu/puya/py32f072e --out $release --format 7z
-pnpm assets:upload --dry-run --artifacts $release
+# 首次发布：基础版本，不加修订
+pnpm assets:pack
+pnpm assets:publish --dry-run --release-base-url <HTTPS 发布根地址>
+
+# 同一基础版本内容更新：先提升内部修订
+pnpm assets:rev
+pnpm assets:pack
+pnpm assets:publish --platform github --repository <owner/repo>
 ```
 
-发布前按 [普冉制作指南](.agents/skills/produce-mcu-knowledge/references/puya.md) 和 [publish-mcu-knowledge](.agents/skills/publish-mcu-knowledge/SKILL.md) 完成候选复核、归档校验和目录条目检查。凭据只读本机 `env/`，不提交到 Git。
+`assets:rev --template` 只提升工程模板版本，`assets:rev` 只提升知识包版本，两者互不影响。首次发布使用 `--allow-new` 创建仓库根 `vendor-catalog.json`；之后目录由 `publish-release` 累积维护。发布前按 [普冉制作指南](.agents/skills/produce-mcu-knowledge/references/puya.md) 和 [publish-mcu-knowledge](.agents/skills/publish-mcu-knowledge/SKILL.md) 完成候选复核、归档校验和目录条目检查。凭据只读本机 `env/`，不提交到 Git。
 
 ## Studio 打开与授权
 

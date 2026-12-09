@@ -29,9 +29,15 @@ pnpm generator:test
 候选知识包通过 `pnpm review:serve` 打开 Viewer 批次，由维护者确认。两类归档用以下命令生成，发布前先做 dry-run：
 
 ```powershell
-$release = '<本次新的输出目录>'
-node tools/build/pack-studio-assets.mjs --series mcu/puya/py32f072e --out $release --format 7z
-pnpm assets:upload --dry-run --artifacts $release
+# 首次发布：基础版本，不加修订
+pnpm assets:pack
+pnpm assets:publish --dry-run --release-base-url <HTTPS 发布根地址>
+
+# 同一基础版本内容更新：先提升内部修订
+pnpm assets:rev        # 只提升知识包版本
+pnpm assets:rev:template  # 只提升工程模板版本
+pnpm assets:pack
+pnpm assets:publish --platform github --repository <owner/repo>
 ```
 
 发布细节见 [publish-mcu-knowledge](../.agents/skills/publish-mcu-knowledge/SKILL.md)。凭据只放在本机 `env/` 或外部环境文件，不进入 Git；原始 PDF、SDK 和受限模板源码留在外部输入目录。

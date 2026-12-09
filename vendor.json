@@ -3,5 +3,9 @@
   "vendor": "puya",
   "name": "普冉",
   "template": { "id": "vendor-knowledge", "version": 1 },
-  "tools": { "interfaceVersion": 1 }
+  "tools": { "interfaceVersion": 1 },
+  "publish": {
+    "catalog": "vendor-catalog.json",
+    "repository": "https://github.com/luyang414/chip-knowledge-puya"
+  }
 }
