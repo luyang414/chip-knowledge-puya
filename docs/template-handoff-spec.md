@@ -19,13 +19,13 @@ pnpm template:verify --series mcu/puya/py32f072e --sources-root <原厂资料根
 
 - `--series`、`--sources-root`（或 `RAW_ROOT`）必需；不带额外 `--`。
 - `--sources-root` 用于复核 `sources.json` 登记的所有文件 SHA-256 与 SDK `sha256-tree`；复算失败即失败退出。
-- 导出先写临时目录，全部校验通过后原子替换目标目录。
+- 导出先写临时目录，全部校验通过后原子替换 `<out>/<SERIES>/`；`--root` 指向同一根目录（含 `<SERIES>/` 子目录）。
 - `template:verify` 校验 schema、清单逐文件摘要/字节数、结构不变量与来源摘要复算；`--allow-incomplete` 语义见 §6。
 
 ## 3. 目录结构
 
 ```text
-build/template-handoff/<series>/
+build/template-handoff/<SERIES>/
   handoff-manifest.json
   series.json
   clock.json
@@ -108,13 +108,13 @@ Schema 源文件位于本仓 `tools/template/schemas/*.schema.json`，导出时�
 
 引脚：
 
-- `number`、`pad`、`port`、`gpioPin`（来自 `pin`）必填。
+- `number`、`pad` 必填；GPIO 脚还要求 `port`、`gpioPin`（来自 `pin`）；电源/地脚没有这两个字段时不伪造。
 - `fixedFunctions`: `functions[]` 中无 `af` 的条目。
 - `alternateFunctions`: `functions[]` 中带整数 `af` 的条目，输出 `{ signal, af, macro, description?, shareGroup? }`；`macro` 取原 `value`。
 - `additionalFunctions`: 其余条目。
 - `raw`: 保留原始完整 `functions[]`（含 `signal/value/af/shareGroup/description` 等全部字段）。
 - 别名：只允许读取 `knowledge/mcu/puya/<series>/data/v3-aliases.json`（若存在）中的静态版本化映射；格式 `{ "signals": { "原信号": "规范信号" } }`；未匹配的历史别名不静默猜测，写入 `warnings` 或失败。
-- 校验：同封装 `number` 唯一、`pad` 唯一；同一 `pad` 的 `signal`（规范化后）不重复；`af ∈ [0,15]`；`number` 从 1 到 `pinCount` 连续。
+- 校验：同封装 `number` 唯一；GPIO 脚 `pad` 唯一（`Vss`/`Vcc` 等电源地脚允许重名）；同一 GPIO `pad` 的 `(signal, af)` 不重复（同一信号可出现在不同 AF，例如 EVENTOUT）；`af ∈ [0,15]`；`number` 从 1 到 `pinCount` 连续。
 
 ### 4.5 `chips/<chip>/peripherals.json` 与 `ips/<IP>/parameters.json`
 
@@ -139,7 +139,7 @@ Schema 源文件位于本仓 `tools/template/schemas/*.schema.json`，导出时�
 `dma.json`：
 
 - `channels`: 来自原 `dma.channels[]`，按 `name` 排序。
-- `requests`: 按实例分组，条目保留 `request/direction/transfer/hal/ll/handleField/channels`；`channels` 中每个名字必须在 `channels[]` 中存在；实例与请求名唯一。
+- `requests`: 按实例分组，条目保留 `request/direction/transfer/hal/ll/handleField/channels`（原始数据没有 `ll` 时输出 `null`）；`channels` 中每个名字必须在 `channels[]` 中存在；实例与请求名唯一。
 
 ### 4.7 `clock.json` 与 `evidence.json`
 

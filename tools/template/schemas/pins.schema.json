@@ -26,7 +26,7 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["number", "pad", "port", "gpioPin", "direction", "fixedFunctions", "alternateFunctions", "additionalFunctions", "raw"],
+        "required": ["number", "pad", "direction", "fixedFunctions", "alternateFunctions", "additionalFunctions", "raw"],
         "properties": {
           "number": { "type": "integer", "minimum": 1 },
           "pad": { "type": "string", "minLength": 1 },

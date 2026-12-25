@@ -11,6 +11,7 @@ import {
   parsePackageName,
   schemaFiles,
 } from '../../template/spec.mjs'
+import { validateSchema } from '../../template/schema-validate.mjs'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const schemaDir = join(here, '..', '..', 'template', 'schemas')
@@ -51,4 +52,20 @@ test('system resource whitelist accepts DMA and core resources but not unknown n
   assert.equal(isSystemInstance('DMA1_Channel7'), true)
   assert.equal(isSystemInstance('DMA_Channel8'), true)
   assert.equal(isSystemInstance('USART1'), false)
+})
+
+test('schema validation rejects missing required and additional properties', () => {
+  const schema = {
+    type: 'object',
+    additionalProperties: false,
+    required: ['name', 'count'],
+    properties: {
+      name: { type: 'string', minLength: 1 },
+      count: { type: 'integer', minimum: 0 },
+    },
+  }
+  assert.deepEqual(validateSchema(schema, { name: 'a', count: 1 }), [])
+  assert.equal(validateSchema(schema, { name: 'a', count: -1 }).length, 1)
+  assert.equal(validateSchema(schema, { name: 'a', count: 1, extra: true }).length, 1)
+  assert.equal(validateSchema(schema, { name: 'a' }).length, 1)
 })
