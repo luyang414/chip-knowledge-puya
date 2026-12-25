@@ -4,20 +4,20 @@
 
 ## 前置条件
 
-- 使用仓库根目录的 pnpm 命令，先执行 `pnpm install --frozen-lockfile`
+- 使用仓库根目录的 pnpm 命令，先执行 `pnpm install --frozen-lockfile` 和 `pnpm knowledge:doctor`
 - 系列源码位于 `knowledge/mcu/puya/<series>/`；当前已发布系列是 `PY32F072E`
-- `--sources-root` 指向包含 `manifest.json` 的已整理资料根
-- `--template-root` 指向包含 `v3/chip/<series>/ide.cjs` 的 V3 模板源码根
-- 原始 PDF、SDK 和受限模板源码留在 Git 忽略目录或外部目录
+- `knowledge:prepare` 的 `--sources-root` 指向原厂资料根。`knowledge:build` 的同名参数指向准备命令生成的整理资料根
+- 原厂手册和 SDK 留在 Git 忽略目录或外部目录。PDF 片段提取使用 Python 3 和 PyMuPDF `1.28.0`；Office 表格提取使用 Python 3 和 `openpyxl`
+- F415 的完整系列解析流程使用 `pnpm knowledge:parse`（见 [F415 制作说明](../knowledge/mcu/puya/py32f415/README.md)）
 - `module.json.skill.version` 必须等于 `data/manifest.json.version`；模板版本由 `template.json.version` 独立维护
 
 ## 1. 构建知识包
 
 ```powershell
-$sources = '<PY32F072E 已整理资料目录>'
-$template = '<V3 模板源码根目录>'
-
-pnpm knowledge:build --series mcu/puya/py32f072e --sources-root $sources --template-root $template
+$raw = '<PY32F072E 原厂资料目录>'
+$sources = 'build/sources/py32f072e'
+pnpm knowledge:prepare --series mcu/puya/py32f072e --sources-root $raw --out $sources
+pnpm knowledge:build --series mcu/puya/py32f072e --sources-root $sources
 pnpm knowledge:verify --series mcu/puya/py32f072e
 pnpm knowledge:test --series mcu/puya/py32f072e
 ```
@@ -32,7 +32,7 @@ build/knowledge-skills/kb-mcu-puya-py32f072e/
 
 ## 2. 生成 Studio 发布目录
 
-确认 `build/knowledge-skills/` 中已有当前系列的构建结果后执行：
+确认 `build/knowledge-skills/` 中已有 `template.json` 的 `supports[]` 所列系列的常规包后执行：
 
 ```powershell
 pnpm assets:pack
@@ -83,8 +83,9 @@ pnpm assets:rev:template  # 只提升工程模板版本
 
 ## 4. 目录约定
 
-`build/` 是 Git 忽略的本机构建区，只保留：
+`build/` 是 Git 忽略的本机构建区，标准目录包括：
 
+- `build/sources/<series>/`
 - `build/knowledge-skills/<skill_id>/`
 - `build/release/<vendor>-studio-assets/`
 

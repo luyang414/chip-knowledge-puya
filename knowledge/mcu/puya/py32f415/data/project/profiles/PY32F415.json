@@ -1,0 +1,259 @@
+{
+  "profileFormat": "mcu-project-profile/1",
+  "minEngineVersion": "0.2.0",
+  "series": "PY32F415",
+  "vendor": "Puya",
+  "legacyProfile": "project/profile.json",
+  "sdk": {
+    "version": "0.5.1",
+    "drivers": "Drivers",
+    "system": "Templates/PY32F415xx_Templates/Src/system_py32f415.c",
+    "cmsisInclude": "Drivers/CMSIS/Include",
+    "deviceInclude": "Drivers/CMSIS/Device/PY32F415/Include",
+    "driverInclude": "Drivers/PY32F415_HAL_Driver/Inc"
+  },
+  "parts": {
+    "PY32F415C1BTH": {
+      "package": "LQFP48",
+      "pinCount": 48,
+      "device": "PY32F415xB",
+      "define": "PY32F415xB",
+      "memory": {
+        "flashBytes": 131072,
+        "ramBytes": 24576
+      },
+      "startup": {
+        "MDK-ARM": {
+          "source": "Templates/PY32F415xx_Templates/MDK-ARM/startup_py32f415xx.s",
+          "target": "MDK-ARM/startup_py32f415xx.s"
+        }
+      },
+      "linker": {
+        "MDK-ARM": {
+          "kind": "generated-scatter",
+          "target": "MDK-ARM/{{project}}.sct"
+        }
+      }
+    }
+  },
+  "libraries": {
+    "HAL": {
+      "defines": [
+        "USE_HAL_DRIVER"
+      ],
+      "includeDirs": [
+        "Core/INC",
+        "Drivers/CMSIS/Include",
+        "Drivers/CMSIS/Device/PY32F415/Include",
+        "Drivers/PY32F415_HAL_Driver/Inc"
+      ],
+      "copyTrees": [
+        {
+          "source": "Drivers/CMSIS/Include",
+          "target": "Drivers/CMSIS/Include"
+        },
+        {
+          "source": "Drivers/CMSIS/Device/PY32F415/Include",
+          "target": "Drivers/CMSIS/Device/PY32F415/Include"
+        },
+        {
+          "source": "Drivers/PY32F415_HAL_Driver/Inc",
+          "target": "Drivers/PY32F415_HAL_Driver/Inc"
+        }
+      ],
+      "sources": [
+        "Drivers/PY32F415_HAL_Driver/Src/py32f415_hal.c"
+      ]
+    }
+  },
+  "codegen": {
+    "variant": "f415",
+    "core": "cortex-m4",
+    "hal": {
+      "header": "py32f4xx_hal.h",
+      "oscillators": {
+        "HSI": 8000000,
+        "HSE": 24000000,
+        "LSI": 32768
+      },
+      "modules": [
+        {
+          "define": "HAL_RCC_MODULE_ENABLED",
+          "header": "py32f415_hal_rcc.h",
+          "sources": [
+            "Drivers/PY32F415_HAL_Driver/Src/py32f415_hal_rcc.c",
+            "Drivers/PY32F415_HAL_Driver/Src/py32f415_hal_rcc_ex.c"
+          ],
+          "enabled": true
+        },
+        {
+          "define": "HAL_CORTEX_MODULE_ENABLED",
+          "header": "py32f415_hal_cortex.h",
+          "sources": [
+            "Drivers/PY32F415_HAL_Driver/Src/py32f415_hal_cortex.c"
+          ],
+          "enabled": true
+        },
+        {
+          "define": "HAL_DMA_MODULE_ENABLED",
+          "header": "py32f415_hal_dma.h",
+          "sources": [
+            "Drivers/PY32F415_HAL_Driver/Src/py32f415_hal_dma.c"
+          ],
+          "enabled": true
+        },
+        {
+          "define": "HAL_FLASH_MODULE_ENABLED",
+          "header": "py32f415_hal_flash.h",
+          "sources": [
+            "Drivers/PY32F415_HAL_Driver/Src/py32f415_hal_flash.c",
+            "Drivers/PY32F415_HAL_Driver/Src/py32f415_hal_flash_ex.c"
+          ],
+          "enabled": true
+        },
+        {
+          "define": "HAL_GPIO_MODULE_ENABLED",
+          "header": "py32f415_hal_gpio.h",
+          "sources": [
+            "Drivers/PY32F415_HAL_Driver/Src/py32f415_hal_gpio.c"
+          ],
+          "enabled": true
+        },
+        {
+          "define": "HAL_PWR_MODULE_ENABLED",
+          "header": "py32f415_hal_pwr.h",
+          "sources": [
+            "Drivers/PY32F415_HAL_Driver/Src/py32f415_hal_pwr.c",
+            "Drivers/PY32F415_HAL_Driver/Src/py32f415_hal_pwr_ex.c"
+          ],
+          "enabled": true
+        },
+        {
+          "define": "HAL_EXTI_MODULE_ENABLED",
+          "header": "py32f415_hal_exti.h",
+          "sources": [
+            "Drivers/PY32F415_HAL_Driver/Src/py32f415_hal_exti.c"
+          ],
+          "enabled": true
+        },
+        {
+          "define": "HAL_BKP_MODULE_ENABLED",
+          "header": "py32f415_hal_bkp.h",
+          "sources": [
+            "Drivers/PY32F415_HAL_Driver/Src/py32f415_hal_bkp.c"
+          ],
+          "enabled": false
+        },
+        {
+          "define": "HAL_ADC_MODULE_ENABLED",
+          "header": "py32f415_hal_adc.h",
+          "sources": [
+            "Drivers/PY32F415_HAL_Driver/Src/py32f415_hal_adc.c",
+            "Drivers/PY32F415_HAL_Driver/Src/py32f415_hal_adc_ex.c"
+          ],
+          "enabled": false
+        },
+        {
+          "define": "HAL_I2C_MODULE_ENABLED",
+          "header": "py32f415_hal_i2c.h",
+          "sources": [
+            "Drivers/PY32F415_HAL_Driver/Src/py32f415_hal_i2c.c",
+            "Drivers/PY32F415_HAL_Driver/Src/py32f415_hal_i2c_ex.c"
+          ],
+          "enabled": false
+        },
+        {
+          "define": "HAL_SPI_MODULE_ENABLED",
+          "header": "py32f415_hal_spi.h",
+          "sources": [
+            "Drivers/PY32F415_HAL_Driver/Src/py32f415_hal_spi.c"
+          ],
+          "enabled": false
+        },
+        {
+          "define": "HAL_UART_MODULE_ENABLED",
+          "header": "py32f415_hal_uart.h",
+          "sources": [
+            "Drivers/PY32F415_HAL_Driver/Src/py32f415_hal_uart.c"
+          ],
+          "enabled": false
+        },
+        {
+          "define": "HAL_TIM_MODULE_ENABLED",
+          "header": "py32f415_hal_tim.h",
+          "sources": [
+            "Drivers/PY32F415_HAL_Driver/Src/py32f415_hal_tim.c",
+            "Drivers/PY32F415_HAL_Driver/Src/py32f415_hal_tim_ex.c"
+          ],
+          "enabled": false
+        },
+        {
+          "define": "HAL_LPTIM_MODULE_ENABLED",
+          "header": "py32f415_hal_lptim.h",
+          "sources": [
+            "Drivers/PY32F415_HAL_Driver/Src/py32f415_hal_lptim.c"
+          ],
+          "enabled": false
+        },
+        {
+          "define": "HAL_COMP_MODULE_ENABLED",
+          "header": "py32f415_hal_comp.h",
+          "sources": [
+            "Drivers/PY32F415_HAL_Driver/Src/py32f415_hal_comp.c"
+          ],
+          "enabled": false
+        },
+        {
+          "define": "HAL_OPA_MODULE_ENABLED",
+          "header": "py32f415_hal_opa.h",
+          "sources": [
+            "Drivers/PY32F415_HAL_Driver/Src/py32f415_hal_opa.c"
+          ],
+          "enabled": false
+        },
+        {
+          "define": "HAL_IWDG_MODULE_ENABLED",
+          "header": "py32f415_hal_iwdg.h",
+          "sources": [
+            "Drivers/PY32F415_HAL_Driver/Src/py32f415_hal_iwdg.c"
+          ],
+          "enabled": false
+        },
+        {
+          "define": "HAL_WWDG_MODULE_ENABLED",
+          "header": "py32f415_hal_wwdg.h",
+          "sources": [
+            "Drivers/PY32F415_HAL_Driver/Src/py32f415_hal_wwdg.c"
+          ],
+          "enabled": false
+        },
+        {
+          "define": "HAL_CRC_MODULE_ENABLED",
+          "header": "py32f415_hal_crc.h",
+          "sources": [
+            "Drivers/PY32F415_HAL_Driver/Src/py32f415_hal_crc.c"
+          ],
+          "enabled": false
+        },
+        {
+          "define": "HAL_DAC_MODULE_ENABLED",
+          "header": "py32f415_hal_dac.h",
+          "sources": [
+            "Drivers/PY32F415_HAL_Driver/Src/py32f415_hal_dac.c",
+            "Drivers/PY32F415_HAL_Driver/Src/py32f415_hal_dac_ex.c"
+          ],
+          "enabled": false
+        }
+      ]
+    },
+    "mdk": {
+      "packId": "Puya.PY32F4xx_DFP.1.0.13",
+      "packUrl": "https://www.puyasemi.com/uploadfiles/",
+      "flashAlgorithm": "CMSIS/Flash/PYCD101xx_128.FLM",
+      "registerFile": "Drivers/CMSIS/Device/PY32F415/Include/py32f415xB.h",
+      "svd": "CMSIS/SVD/PY32F415xx.svd",
+      "flashBytes": 131072,
+      "fpu": true
+    }
+  }
+}

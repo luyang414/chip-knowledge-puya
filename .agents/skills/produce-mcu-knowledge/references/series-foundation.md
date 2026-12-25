@@ -17,7 +17,7 @@
 
 从已验证归档读取 `devices/<料号>/` 下 `info.json`、`pins.json`、`ips.json`、`nvic.json`、`dma.json` 的结构，作为发布转换的默认格式。按本系列原件保留引脚的 SDK 符号、以 IRQ 名索引的向量和关联实例、DMA 请求与通道引用、实例及其 RCC。格式变化用实际归档复验硬件视图与 `info`、`pin`、`instances`、`rcc`、`nvic`、`dma` 查询。
 
-Viewer 的芯片信息与引脚使用整表来源。在 `evidence-map.json` 登记 `table:products` 和所交付的 `table:pins`。公布数值 AF 时登记 `table:af`。原厂将 AF 和脚位合在同一张表时，这两个键可指向同一出处。用登记来源、表号和页码或页范围定位，遇到冲突、勘误和派生规则时记录具体位置。
+Viewer 的芯片信息与引脚使用整表来源。在 `evidence-map.json` 登记 `table:products` 和所交付的 `table:pins`。公布数值 AF 时登记 `table:af`。原厂将 AF 和脚位合在同一张表时，这两个键可指向同一出处。用登记来源、表号和页码或页范围定位。对于没有固定页码的 DOCX 或 XLSX，在 `locator` 登记原厂章节、表号或工作表坐标。遇到冲突、勘误和派生规则时记录具体位置。
 
 ## 厂商适配
 
@@ -27,12 +27,18 @@ Viewer 的芯片信息与引脚使用整表来源。在 `evidence-map.json` 登�
 
 ## 准备系列运行
 
+从登记的原件生成整理资料根。`knowledge:prepare` 校验原件摘要并生成手册片段。若有版本或提取器变更，先复核原件和证据定位，再更新 `sources.json` 的摘要。
+
+```text
+pnpm knowledge:prepare --series <series> --sources-root <原件目录> --out <新整理资料根>
+```
+
 1. 确认本仓 `prepare.mjs` 实现 `--scope series`，`module.production.seriesParseEntry` 指向已存在的解析脚本，系列目录有基准与计划。覆盖条目的 `step` 使用 `products`、`pins`、`resources`、`profile`。计划绑定基准摘要。
 2. 维护者根据原件复核后提交 `mcu-vendor-coverage-confirmation/1` JSON。记录 `target`、`coverageBaselineDigest`（基准文件 SHA-256）、`sourceDigests`（以来源 ID 为键，值为登记的 `sha256:<摘要>` 或 `sha256-tree:<摘要>`）、`reviewer`、`reviewedAt` 和 `verdict: "confirmed"`。维护者在独立环境签名。发布环境将 `MCU_VENDOR_REVIEW_PUBLIC_KEY` 指向预先配置的仓外可信 PEM 公钥。Agent 工作区接收确认记录和分离签名。准备命令复制原件和签名到运行目录，下游重新校验。合成样例和本地演练可在准备阶段带 `--preview`，正式归档需要签名。
 3. 执行系列准备命令。输出 `parse-request.json`、`parse-run.json`、`parse-result.json`，`status: parsed` 表示准备和解析对账成功。
 
 ```text
-node tools/vendor-knowledge/prepare.mjs --series <series> --scope series --coverage-confirmation <维护者确认文件> --coverage-signature <分离签名> --sources-root <原件目录> --run-dir <新运行目录>
+pnpm knowledge:parse --series <series> --scope series --coverage-confirmation <维护者确认文件> --coverage-signature <分离签名> --sources-root <原件目录> --run-dir <新运行目录>
 ```
 
 ## 生成和交接
@@ -40,16 +46,18 @@ node tools/vendor-knowledge/prepare.mjs --series <series> --scope series --cover
 确认系列构建入口能消费系列请求与解析结果，然后在同一运行目录执行构建与验证。构建器应按独立基准再次核对实际写入候选的数据。
 
 ```text
-pnpm knowledge:build --series <series> --scope series --sources-root <原件目录> --run-dir <运行目录>
+pnpm knowledge:build --series <series> --scope series --sources-root <整理资料根> --run-dir <运行目录>
 pnpm knowledge:verify --series <series> --scope series --skill-dir <候选目录>
 node tools/vendor-knowledge/review.mjs --series <series> --run-dir <运行目录> --skill-dir <候选目录>
 ```
 
 检查本仓系列复核入口支持整表、完整时钟模型和候选指纹。生成批次后运行 `pnpm review:serve` 并打开批次链接。
 
-维护者核对 Viewer 导出的本次确认并签名，将记录和签名交给系列发布入口，保留归档 SHA-256。基准与候选确认都签原始 JSON 字节，可由维护者在独立环境执行 `openssl pkeyutl -sign -rawin -inkey <Ed25519私钥> -in <确认JSON> -out <签名文件>`。使用验过的发布工具和预先配置的公钥。`local_only` 演练候选可在打包时显式使用 `--preview`，回执标记 `reviewStatus: preview`。
+维护者核对 Viewer 导出的本次确认并签名，将记录和签名交给系列发布入口，保留归档 SHA-256。基准与候选确认都签原始 JSON 字节，可由维护者在独立环境执行 `openssl pkeyutl -sign -rawin -inkey <Ed25519私钥> -in <确认JSON> -out <签名文件>`。使用验过的发布工具和预先配置的公钥。
 
     node tools/build/pack-release.mjs --series <series> --scope series --skill-dir <候选目录> --review-run <运行目录> --review-confirmation <确认文件> --review-signature <分离签名> --out <发布目录>
+
+`local_only` 演练在准备和打包两步显式使用 `--preview`，这两步省略确认及签名参数。准备阶段生成 `verdict: preview` 的覆盖记录。Viewer 显示预览状态，零待处理项的批次可归档，回执标记 `reviewStatus: preview`。正式归档从签名覆盖基准的新运行目录开始。
 
 旧版按单料号和任务生成的 Viewer 批次与发布命令用于专项诊断，系列构建、复核或发布入口缺失时先补对应仓内工具并运行合成夹具。
 

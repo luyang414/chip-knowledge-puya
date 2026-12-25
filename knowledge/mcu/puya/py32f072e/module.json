@@ -24,11 +24,7 @@
   },
   "build": { "entry": "scripts/build-candidate.mjs" },
   "inputs": {
-    "rawRoot": "env:RAW_ROOT",
-    "v3Root": "env:V3_ROOT",
-    "coreJson": "raw:system/core.json",
-    "coverageJson": "raw:v3/coverage.json",
-    "ideCjs": "v3:v3/chip/PY32F072E/ide.cjs"
+    "rawRoot": "env:RAW_ROOT"
   }
 }
 

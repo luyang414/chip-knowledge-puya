@@ -1,19 +1,18 @@
 const fs = require('node:fs')
 const path = require('node:path')
 
-const [sourceArg, outputArg] = process.argv.slice(2)
-if (!sourceArg) {
-  console.error('Usage: node scripts/export-project-profile.cjs <chip-ide.cjs> [output.json]')
+const [sourceArg, outputArg, moduleRootArg] = process.argv.slice(2)
+if (!sourceArg || !outputArg || !moduleRootArg) {
+  console.error('Usage: node tools/build/lib/export-project-profile.cjs <chip-ide.cjs> <comparison-output.json> <series-module-root>')
   process.exitCode = 1
   return
 }
 
+const moduleRoot = path.resolve(moduleRootArg)
 const source = path.resolve(sourceArg)
-const output = outputArg
-  ? path.resolve(outputArg)
-  : path.join(__dirname, '..', 'data', 'project', 'profile.json')
+const output = path.resolve(outputArg)
 const profile = require(source)
-const moduleJson = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'module.json'), 'utf8'))
+const moduleJson = JSON.parse(fs.readFileSync(path.join(moduleRoot, 'module.json'), 'utf8'))
 
 const data = {
   format: 'mcu-project-profile-sample/1',

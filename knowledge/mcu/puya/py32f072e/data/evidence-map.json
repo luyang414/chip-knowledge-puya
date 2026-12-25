@@ -2,17 +2,17 @@
   "format": "mcu-knowledge-evidence/0.1",
   "facts": {
     "calculation.tim.pwm": [
-      { "source_id": "PY32F072E-reference-v0.2", "chunk_id": "64393e968a35aa24", "match": "PWM模式1" },
-      { "source_id": "PY32F072E-reference-v0.2", "chunk_id": "62c32d6ac026c6c8", "match": "预分频器" }
+      { "source_id": "PY32F072E-reference-v0.2", "chunk_id": "6db7c20c98a1afa8", "section_slug": "page-378", "locator": "PDF 第 378 页", "match": "PWM 模式1" },
+      { "source_id": "PY32F072E-reference-v0.2", "chunk_id": "c6b7845a97dd8c86", "section_slug": "page-384", "locator": "PDF 第 384 页", "match": "预分频器" }
     ],
     "calculation.tim.dead_time": [
-      { "source_id": "PY32F072E-reference-v0.2", "chunk_id": "43aea331e871ddca", "match": "死区发生器设置" },
-      { "source_id": "PY32F072E-reference-v0.2", "chunk_id": "6c32188774316062", "match": "时钟分频因子" }
+      { "source_id": "PY32F072E-reference-v0.2", "chunk_id": "f007dade9e85bf67", "section_slug": "page-336", "locator": "PDF 第 336 页", "match": "死区发生器设置" },
+      { "source_id": "PY32F072E-reference-v0.2", "chunk_id": "5d3c442e2a67363f", "section_slug": "page-308", "locator": "PDF 第 308 页", "match": "时钟分频因子" }
     ],
     "calculation.adc.conversion_time": [
-      { "source_id": "PY32F072E-reference-v0.2", "chunk_id": "19f3f77399018691", "match": "总转换时间" },
-      { "source_id": "PY32F072E-reference-v0.2", "chunk_id": "aaaac93bf1b46480", "match": "每种分辨率的最小转换时间" },
-      { "source_id": "PY32F072E-reference-v0.2", "chunk_id": "9720a6cd1cd18b45", "match": "选择通道x的采样时间" }
+      { "source_id": "PY32F072E-reference-v0.2", "chunk_id": "f74ff4b2ea96e949", "section_slug": "page-220", "locator": "PDF 第 220 页", "match": "总转换时间" },
+      { "source_id": "PY32F072E-reference-v0.2", "chunk_id": "f74ff4b2ea96e949", "section_slug": "page-220", "locator": "PDF 第 220 页", "match": "每种分辨率的最小转换时间" },
+      { "source_id": "PY32F072E-reference-v0.2", "chunk_id": "bffc012fa6056bc4", "section_slug": "page-234", "locator": "PDF 第 234 页", "match": "选择通道x 的采样时间" }
     ],
     "peripheral-field.ADC_InitTypeDef.ExternalTrigConv": [
       {
@@ -43,14 +43,18 @@
       },
       {
         "source_id": "PY32F072E-reference-v0.2",
-        "chunk_id": "1808667ed9b07ef0",
+        "chunk_id": "2acb1be24820b9f1",
+        "section_slug": "page-422",
+        "locator": "PDF 第 422 页",
         "match": "预分频器"
       }
     ],
     "peripheral-field.TIM_Base_InitTypeDef.Period": [
       {
         "source_id": "PY32F072E-reference-v0.2",
-        "chunk_id": "d66da100eba3ad51",
+        "chunk_id": "2acb1be24820b9f1",
+        "section_slug": "page-422",
+        "locator": "PDF 第 422 页",
         "match": "计数器不工作"
       },
       {
@@ -115,31 +119,41 @@
     "peripheral-config.tim.pwm-period-nonzero": [
       {
         "source_id": "PY32F072E-reference-v0.2",
-        "chunk_id": "d66da100eba3ad51",
+        "chunk_id": "2acb1be24820b9f1",
+        "section_slug": "page-422",
+        "locator": "PDF 第 422 页",
         "match": "计数器不工作"
       }
     ],
     "peripheral-config.tim.pwm-frequency": [
       {
         "source_id": "PY32F072E-reference-v0.2",
-        "chunk_id": "749a25a7010ae054",
+        "chunk_id": "7b73e6a381af3a52",
+        "section_slug": "page-403",
+        "locator": "PDF 第 403 页",
         "match": "向上计数器"
       },
       {
         "source_id": "PY32F072E-reference-v0.2",
-        "chunk_id": "1808667ed9b07ef0",
+        "chunk_id": "2acb1be24820b9f1",
+        "section_slug": "page-422",
+        "locator": "PDF 第 422 页",
         "match": "预分频器"
       },
       {
         "source_id": "PY32F072E-reference-v0.2",
-        "chunk_id": "d66da100eba3ad51",
+        "chunk_id": "2acb1be24820b9f1",
+        "section_slug": "page-422",
+        "locator": "PDF 第 422 页",
         "match": "计数器不工作"
       }
     ],
     "peripheral-config.tim.pwm-duty": [
       {
         "source_id": "PY32F072E-reference-v0.2",
-        "chunk_id": "93f1eee839c6518a",
+        "chunk_id": "1b1f2d9b44ab746e",
+        "section_slug": "page-411",
+        "locator": "PDF 第 411 页",
         "match": "占空比"
       }
     ],
@@ -160,9 +174,10 @@
     "pins:USART1:TX:PA9:1": [
       {
         "source_id": "PY32F072E-datasheet-v1.2",
-        "chunk_id": "99e82b8fa2b7002f",
-        "section_slug": "054-3-1-端口a复用功能映射",
-        "match": "PA9 | TIM15_BKIN | USART1_TX"
+        "chunk_id": "28d54d2f8fd6a1c4",
+        "section_slug": "page-44",
+        "locator": "PDF 第 44 页",
+        "match": "PA9     TIM15_BKIN    USART1_TX"
       },
       {
         "source_id": "PY32F072E-sdk-v1.1.2",
@@ -174,9 +189,10 @@
     "pins:USART1:RX:PA10:1": [
       {
         "source_id": "PY32F072E-datasheet-v1.2",
-        "chunk_id": "99e82b8fa2b7002f",
-        "section_slug": "054-3-1-端口a复用功能映射",
-        "match": "PA10 | TIM17 BKIN | USART1_RX"
+        "chunk_id": "28d54d2f8fd6a1c4",
+        "section_slug": "page-44",
+        "locator": "PDF 第 44 页",
+        "match": "PA10    TIM17_BKIN    USART1_RX"
       },
       {
         "source_id": "PY32F072E-sdk-v1.1.2",
@@ -188,8 +204,9 @@
     "rcc:USART1:gate": [
       {
         "source_id": "PY32F072E-reference-v0.2",
-        "chunk_id": "ad88a10d91b12c71",
-        "section_slug": "126-8-5-16-apb外设时钟使能寄存器2-rcc_apbenr2",
+        "chunk_id": "25441657bbfc8dd4",
+        "section_slug": "page-95",
+        "locator": "PDF 第 95 页",
         "match": "USART1EN"
       },
       {
@@ -210,8 +227,9 @@
     "rcc:ADC1:divider": [
       {
         "source_id": "PY32F072E-reference-v0.2",
-        "chunk_id": "c750a5b1fedef332",
-        "section_slug": "309-16-3-4-adc时钟",
+        "chunk_id": "8a066f7207155137",
+        "section_slug": "page-219",
+        "locator": "PDF 第 219 页",
         "match": "RCC_CR.ADC_DIV"
       },
       {
@@ -232,9 +250,10 @@
     "rcc:TIM2:multiplier": [
       {
         "source_id": "PY32F072E-reference-v0.2",
-        "chunk_id": "50a373d9bb8de2c6",
-        "section_slug": "113-8-5-3-时钟配置寄存器-rcc_cfgr",
-        "match": "14： 12 | PPRE[2： 0]"
+        "chunk_id": "414108d054ecb681",
+        "section_slug": "page-79",
+        "locator": "PDF 第 79 页",
+        "match": "14：12     PPRE[2：0]"
       },
       {
         "source_id": "PY32F072E-sdk-v1.1.2",

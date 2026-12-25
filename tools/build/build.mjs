@@ -7,7 +7,7 @@ import { pathToFileURL } from 'node:url'
 import { buildTools, loadSeries, readJson, repoRoot, seriesArgs, skillsRoot } from './series.mjs'
 import { seriesRequestFormat, seriesResultFormat } from '../vendor-knowledge/request.mjs'
 import { verifySeriesCoverage } from '../vendor-knowledge/series-coverage.mjs'
-import { readCoverageConfirmation, registeredRequest, registeredSeriesRequest } from '../vendor-knowledge/registration.mjs'
+import { readCoverageConfirmation, registeredRequest, registeredSeriesRequest, verifySeriesParseRun } from '../vendor-knowledge/registration.mjs'
 import { sha256 } from '../vendor-knowledge/sources.mjs'
 
 const run = (script, ...args) => execFileSync(process.execPath, [script, ...args], { stdio: 'inherit' })
@@ -22,7 +22,7 @@ function inputRoot(option, flag, variable) {
 
 async function build() {
   const args = seriesArgs({
-    'sources-root': { type: 'string' }, 'template-root': { type: 'string' }, 'run-dir': { type: 'string' }, scope: { type: 'string' }, 'base-skill-dir': { type: 'string' }, out: { type: 'string' }
+    'sources-root': { type: 'string' }, 'run-dir': { type: 'string' }, scope: { type: 'string' }, 'base-skill-dir': { type: 'string' }, out: { type: 'string' }
   })
   const { module, moduleRoot } = loadSeries(args.series, args.scope)
   const runOption = args['run-dir']
@@ -34,10 +34,6 @@ async function build() {
   assert.equal(Boolean(args['base-skill-dir']), args.scope === 'peripheral', '专项构建需要 --base-skill-dir')
   const baseSkillDir = args.scope === 'peripheral' ? inputRoot(args['base-skill-dir'], 'base-skill-dir') : undefined
   const sourcesRoot = inputRoot(args['sources-root'], 'sources-root', module.inputs?.rawRoot)
-  assert.ok(module.inputs?.v3Root || !args['template-root'], '--template-root is not used by ' + args.series)
-  const templateRoot = module.inputs?.v3Root
-    ? inputRoot(args['template-root'], 'template-root', module.inputs.v3Root)
-    : undefined
   assert.match(module.build?.entry ?? '', /^scripts\/[a-z0-9-]+\.mjs$/, 'invalid module build entry')
   const { buildCandidate } = await import(pathToFileURL(join(moduleRoot, module.build.entry)))
   const output = resolve(args.out ?? (runDir ? join(runDir, 'candidate') : skillsRoot))
@@ -66,6 +62,7 @@ async function build() {
       assert.deepEqual(request, registration.request, '请求与当前任务或资料登记不一致')
       assert.equal(Boolean(request.task?.basePackage), args.scope === 'peripheral', '专项请求与构建范围不符')
       if (seriesScope) {
+        verifySeriesParseRun(runDir, request, sha256(requestBytes), sha256(readFileSync(resultPath)))
         const result = readJson(resultPath)
         assert.equal(result.format, seriesResultFormat, '系列解析结果格式不符')
         assert.deepEqual(result.target, request.target, '系列解析目标不符')
@@ -76,7 +73,7 @@ async function build() {
       inputs = { requestPath, resultPath, request, registration }
     }
     const bundle = join(stage, 'skill-bundle')
-    await buildCandidate({ stage, bundle, sourcesRoot, templateRoot, baseSkillDir, module, parseInputs: inputs })
+    await buildCandidate({ stage, bundle, sourcesRoot, baseSkillDir, module, moduleRoot, parseInputs: inputs })
     const data = readJson(join(bundle, 'references/knowledge/manifest.json'))
     const { skill, parts, domain, vendor, series, subject } = module
     const metadata = {

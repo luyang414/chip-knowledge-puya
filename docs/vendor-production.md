@@ -4,12 +4,13 @@
 
 ## 系列知识包
 
-系列源码按 `knowledge/mcu/puya/<series>/` 组织；当前 F072E 源码在 `knowledge/mcu/puya/py32f072e/`。`module.json` 登记料号、封装和构建输入；`sources.json` 位于同目录（如存在）或在模块登记中声明。新增其他系列时复制系列骨架并登记，不复制或改写通用工具。构建前准备包含 `manifest.json` 的整理资料根，以及带有对应系列 `v3/chip/<series>/ide.cjs` 的 V3 模板源码根。
+系列源码按 `knowledge/mcu/puya/<series>/` 组织。`module.json` 登记料号、封装和构建入口，同目录的 `sources.json` 登记原件、SDK 和片段集摘要。从系列骨架登记新系列并复用公共工具。运行 `pnpm knowledge:doctor` 预检 Node.js、Python、PyMuPDF 和 openpyxl。`knowledge:prepare` 从原件生成整理资料根，`knowledge:build` 使用整理资料和本仓 `data/`；需要完整系列解析的系列（当前为 F415）使用 `knowledge:parse`。本仓独立完成解析与构建，不依赖其他仓库；其他仓库的源码与缓存仅可用于可选交叉验证。F415 的流程和原件格式见[系列说明](../knowledge/mcu/puya/py32f415/README.md)。
 
 ```powershell
-$sources = '<PY32F072E 已整理资料目录>'
-$template = '<V3 模板源码根目录>'
-pnpm knowledge:build --series mcu/puya/py32f072e --sources-root $sources --template-root $template
+$raw = '<PY32F072E 原厂资料目录>'
+$sources = 'build/sources/py32f072e'
+pnpm knowledge:prepare --series mcu/puya/py32f072e --sources-root $raw --out $sources
+pnpm knowledge:build --series mcu/puya/py32f072e --sources-root $sources
 pnpm knowledge:verify --series mcu/puya/py32f072e
 pnpm knowledge:test --series mcu/puya/py32f072e
 ```
@@ -44,7 +45,7 @@ pnpm assets:publish --platform github --repository <owner/repo>
 
 发布细节见 [publish-mcu-knowledge](../.agents/skills/publish-mcu-knowledge/SKILL.md)。凭据只放在本机环境变量或外部环境文件，不进入 Git；原始 PDF、SDK 和受限模板源码留在外部输入目录。
 
-`build/` 只保留 `build/knowledge-skills/<skill_id>/` 和 `build/release/<vendor>-studio-assets/` 两类标准输出；临时打包用 `--out` 指向仓库外。
+`build/sources/` 存放整理资料，`build/knowledge-skills/` 存放构建结果，`build/release/` 存放 Studio 归档。临时打包可用 `--out` 指定仓库外目录。
 
 ## Studio 打开与授权
 

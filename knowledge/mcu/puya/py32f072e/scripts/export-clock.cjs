@@ -2,6 +2,7 @@
 
 const fs = require('node:fs')
 const path = require('node:path')
+const { canvasNodes, clockGraph } = require('../../../../../tools/lib/v3-clock.cjs')
 const { peripheralBusSources } = require('./export-v3-peripherals.cjs')
 
 const readJson = (file) => JSON.parse(fs.readFileSync(file, 'utf8'))
@@ -13,7 +14,6 @@ function argOf(name, fallback) {
   return index >= 0 && process.argv[index + 1] ? process.argv[index + 1] : fallback
 }
 
-const rawRoot = process.env.RAW_ROOT
 const v3Root = argOf('--template-root', process.env.V3_ROOT)
 if (!v3Root) throw new Error('--template-root or V3_ROOT is required')
 
@@ -267,9 +267,9 @@ if (!config) {
   console.error(`Unsupported clock series: ${series}`)
   process.exit(1)
 }
-const corePath = argOf('--core', rawRoot ? path.join(rawRoot, 'system', 'core.json') : undefined)
-if (config.core && !corePath) throw new Error('--core or RAW_ROOT is required for ' + series)
-const outputPath = argOf('--output', series === moduleJson.series ? path.join(source, 'data', 'clock.json') : null)
+const corePath = argOf('--core')
+if (config.core && !corePath) throw new Error('--core is required for ' + series)
+const outputPath = argOf('--output')
 if (!outputPath) {
   console.error(`--output is required for series ${series}`)
   process.exit(1)
@@ -291,99 +291,12 @@ const encodeBits = (field, value) => {
     ?? entries.find(([, encoded]) => typeof encoded === 'string' && encoded === value)
   return match === undefined ? undefined : Number(match[0])
 }
-const factorOf = (label) => {
-  const text = String(label ?? '')
-  const divider = /^\/(\d+(?:\.\d+)?)$/.exec(text)
-  if (divider) return Number(divider[1])
-  const multiplier = /^[x×](\d+)$/i.exec(text)
-  if (multiplier) return Number(multiplier[1])
-  return undefined
-}
-const optionOf = (rawId, data, option) => {
-  if (data.type === 'mux') {
-    const field = config.fields[rawId]
-    const bit = option.bit ?? (field ? encodeBits(field, option.value) : undefined)
-    return {
-      value: option.value,
-      label: option.label ?? String(option.value),
-      source: mapSource(option.inid),
-      ...(bit !== undefined && { bit })
-    }
-  }
-  if (config.sources.includes(rawId)) {
-    const hz = Number(option.value)
-    const field = config.fields[rawId]
-    const bit = field ? encodeBits(field, hz) : undefined
-    return {
-      value: option.value,
-      label: option.label ?? String(hz),
-      ...(Number.isFinite(hz) && { hz }),
-      ...(bit !== undefined && { bit })
-    }
-  }
-  const factor = factorOf(option.label)
-  const field = config.fields[rawId]
-  const bit = field && factor !== undefined ? encodeBits(field, factor) : undefined
-  return {
-    value: option.value,
-    label: option.label ?? String(option.value),
-    ...(factor !== undefined && { factor }),
-    ...(bit !== undefined && { bit })
-  }
-}
-
-const uiNodes = ui.cells.map((cell) => cell._data).filter((data) => data?.id && data.type !== 'label')
-const nodeById = new Map()
-for (const data of uiNodes) {
-  const rawId = data.id
-  const kind = config.sources.includes(rawId)
-    ? 'source'
-    : data.type === 'mux'
-      ? 'mux'
-      : data.type === 'select'
-        ? (config.multipliers.includes(rawId) ? 'multiplier' : 'divider')
-        : 'output'
-  const node = {
-    id: mapId(rawId),
-    kind,
-    label: config.labels[rawId] ?? data.label ?? rawId
-  }
-  if (kind === 'source') {
-    const fixedHz = config.fixedHz?.[rawId] ?? core?.rcc?.nodes?.[config.coreNode?.[rawId]]?.nominalHz
-    if (fixedHz !== undefined) node.fixedHz = fixedHz
-    if (data.options?.length) {
-      const field = config.fields[rawId]
-      if (field) node.field = field
-      node.options = data.options.map((option) => optionOf(rawId, data, option))
-    }
-  } else if (data.type === 'mux') {
-    const field = config.fields[rawId]
-    if (field) node.field = field
-    node.options = (data.options ?? []).map((option) => optionOf(rawId, data, option))
-  } else if (data.type === 'select') {
-    if (config.fixedFactors?.[rawId] !== undefined) {
-      node.fixedFactor = config.fixedFactors[rawId]
-    } else if (config.timerDivs?.[rawId]) {
-      node.control = config.timerDivs[rawId].control
-      node.mode = 'doubleUnlessDiv1'
-      node.inid = config.timerDivs[rawId].inid
-    } else {
-      const field = config.fields[rawId]
-      if (field) node.field = field
-      node.options = (data.options ?? []).map((option) => optionOf(rawId, data, option))
-    }
-  }
-  if (data.inid !== undefined && node.inid === undefined) {
-    node.inid = config.rewire[rawId] ?? mapSource(data.inid)
-  }
-  nodeById.set(node.id, node)
-}
-
-for (const node of config.synthetic) nodeById.set(node.id, structuredClone(node))
-for (const [rawId, inid] of Object.entries(config.rewire)) {
-  const node = nodeById.get(mapId(rawId))
-  if (node) node.inid = inid
-}
+const nodeById = canvasNodes(ui, config, {
+  muxInput: mapSource,
+  nodeInput: mapSource,
+  nominalHz: rawId => rcc?.nodes?.[config.coreNode?.[rawId]]?.nominalHz,
+  encodeBits: (field, value) => field ? encodeBits(field, value) : undefined
+})
 
 if (config.coreOutputs) {
   const coreParent = { SYSCLK: 'SYSCLK_CLK', HCLK: 'HCLK_CLK', PCLK: 'PCLK_CLK', TIM_PCLK: 'TIM_PCLK_CLK', PLL: 'PLL_MUL', HSI: 'HSI_SRC', HSE: 'HSE_SRC', LSI: 'LSI_SRC', LSE: 'LSE_SRC', HSI10M: 'HSI10M_SRC', LSC: 'LSC_CLK' }
@@ -442,32 +355,7 @@ if (config.core) {
   }
 }
 
-const orderIndex = new Map(config.order.map((id, index) => [id, index]))
-const nodes = [...nodeById.values()].sort((left, right) => {
-  const leftIndex = orderIndex.get(left.id) ?? 10000
-  const rightIndex = orderIndex.get(right.id) ?? 10000
-  return leftIndex - rightIndex || left.id.localeCompare(right.id)
-})
-
-const byId = new Map(nodes.map((node) => [node.id, node]))
-function consumerPath(id) {
-  const chain = []
-  const seen = new Set()
-  let current = id
-  while (current && byId.has(current) && !seen.has(current)) {
-    seen.add(current)
-    const node = byId.get(current)
-    chain.unshift(current)
-    if (node.kind === 'mux' || node.kind === 'source') break
-    current = node.inid
-  }
-  return chain
-}
-const consumerPaths = {}
-for (const node of nodes) {
-  if (node.kind !== 'output') continue
-  consumerPaths[node.id.replace(/_CLK$/, '')] = consumerPath(node.id)
-}
+const { nodes, consumerPaths } = clockGraph(nodeById, config.order)
 if (config.series === 'PY32F072E') {
   for (const [instance, bus] of Object.entries(peripheralBusSources)) {
     if (!consumerPaths[instance]) consumerPaths[instance] = consumerPaths[bus]

@@ -1,0 +1,402 @@
+{
+  "format": "mcu-knowledge-evidence/0.1",
+  "facts": {
+    "table:products": [
+      {
+        "source_id": "PY32F415-datasheet-v0.2pre",
+        "chunk_id": "7baa3db55eb2293f",
+        "section_slug": "body-152",
+        "locator": "数据手册表 1-1",
+        "match": "PY32F415C1BTH"
+      }
+    ],
+    "table:ordering": [
+      {
+        "source_id": "PY32F415-datasheet-v0.2pre",
+        "chunk_id": "32f88d57b98d8928",
+        "section_slug": "body-818",
+        "locator": "数据手册 §7",
+        "match": "订购信息"
+      }
+    ],
+    "table:pins": [
+      {
+        "source_id": "PY32F415-datasheet-v0.2pre",
+        "chunk_id": "0411aca31dd84711",
+        "section_slug": "body-532",
+        "locator": "数据手册表 3-2",
+        "match": "PB13"
+      }
+    ],
+    "table:af": [
+      {
+        "source_id": "PY32F415-datasheet-v0.2pre",
+        "chunk_id": "c086ba7f3bd5b808",
+        "section_slug": "body-543",
+        "locator": "数据手册表 3-3",
+        "match": "AF0"
+      },
+      {
+        "source_id": "PY32F415-datasheet-v0.2pre",
+        "chunk_id": "0e6343d97f84a279",
+        "section_slug": "body-547",
+        "locator": "数据手册表 3-4",
+        "match": "AF0"
+      },
+      {
+        "source_id": "PY32F415-datasheet-v0.2pre",
+        "chunk_id": "4c4226bd8ba5ee69",
+        "section_slug": "body-554",
+        "locator": "数据手册表 3-5",
+        "match": "AF0"
+      },
+      {
+        "source_id": "PY32F415-datasheet-v0.2pre",
+        "chunk_id": "7c7d6891ecf83c2e",
+        "section_slug": "body-557",
+        "locator": "数据手册表 3-6",
+        "match": "AF0"
+      },
+      {
+        "source_id": "PY32F415-datasheet-v0.2pre",
+        "chunk_id": "6fe1d987d1d2d596",
+        "section_slug": "body-560",
+        "locator": "数据手册表 3-7",
+        "match": "AF0"
+      }
+    ],
+    "clock.tree": [
+      {
+        "source_id": "PY32F415-reference-v0.5",
+        "chunk_id": "0f50b8522b606805",
+        "section_slug": "body-1816",
+        "locator": "参考手册 §6.3.2，图 6-1",
+        "match": "系统时钟结构图"
+      }
+    ],
+    "clock.source.hsi": [
+      {
+        "source_id": "PY32F415-reference-v0.5",
+        "chunk_id": "c4a7aada61e6e420",
+        "section_slug": "body-1804",
+        "locator": "参考手册 §6.3.1 HSI 时钟",
+        "match": "RCC_ICSCR.HSI_FS"
+      }
+    ],
+    "clock.source.hse": [
+      {
+        "source_id": "PY32F415-reference-v0.5",
+        "chunk_id": "29c5a05401c919d5",
+        "section_slug": "body-1797",
+        "locator": "参考手册 §6.3.1 HSE 时钟",
+        "match": "频率范围4 ~ 32 MHz"
+      }
+    ],
+    "clock.source.pll": [
+      {
+        "source_id": "PY32F415-reference-v0.5",
+        "chunk_id": "ee86e3f456a96488",
+        "section_slug": "body-1809",
+        "locator": "参考手册 §6.3.1 PLL 时钟",
+        "match": "PLL输入时钟频率范围为4 ~ 48 MHz"
+      }
+    ],
+    "clock.source.lsi": [
+      {
+        "source_id": "PY32F415-reference-v0.5",
+        "chunk_id": "cc9f848a97abbdb5",
+        "section_slug": "body-1812",
+        "locator": "参考手册 §6.3.1 LSI 时钟",
+        "match": "32.768KHz"
+      }
+    ],
+    "rcc:ADC1:divider": [
+      {
+        "source_id": "PY32F415-reference-v0.5",
+        "chunk_id": "30d330ebd61104d0",
+        "section_slug": "body-2933",
+        "locator": "参考手册 §13.3.9 ADC 时钟",
+        "match": "CKMODE[1:0]"
+      }
+    ],
+    "rcc:ADC2:divider": [
+      {
+        "source_id": "PY32F415-reference-v0.5",
+        "chunk_id": "30d330ebd61104d0",
+        "section_slug": "body-2933",
+        "locator": "参考手册 §13.3.9 ADC 时钟",
+        "match": "CKMODE[1:0]"
+      }
+    ],
+    "rcc:TIM1:multiplier": [
+      {
+        "source_id": "PY32F415-reference-v0.5",
+        "chunk_id": "0f50b8522b606805",
+        "section_slug": "body-1816",
+        "locator": "参考手册 §6.3.2，图 6-1",
+        "match": "系统时钟结构图"
+      }
+    ],
+    "rcc:TIM2:multiplier": [
+      {
+        "source_id": "PY32F415-reference-v0.5",
+        "chunk_id": "0f50b8522b606805",
+        "section_slug": "body-1816",
+        "locator": "参考手册 §6.3.2，图 6-1",
+        "match": "系统时钟结构图"
+      }
+    ],
+    "rcc:TIM3:multiplier": [
+      {
+        "source_id": "PY32F415-reference-v0.5",
+        "chunk_id": "0f50b8522b606805",
+        "section_slug": "body-1816",
+        "locator": "参考手册 §6.3.2，图 6-1",
+        "match": "系统时钟结构图"
+      }
+    ],
+    "rcc:TIM6:multiplier": [
+      {
+        "source_id": "PY32F415-reference-v0.5",
+        "chunk_id": "0f50b8522b606805",
+        "section_slug": "body-1816",
+        "locator": "参考手册 §6.3.2，图 6-1",
+        "match": "系统时钟结构图"
+      }
+    ],
+    "rcc:TIM7:multiplier": [
+      {
+        "source_id": "PY32F415-reference-v0.5",
+        "chunk_id": "0f50b8522b606805",
+        "section_slug": "body-1816",
+        "locator": "参考手册 §6.3.2，图 6-1",
+        "match": "系统时钟结构图"
+      }
+    ],
+    "rcc:TIM8:multiplier": [
+      {
+        "source_id": "PY32F415-reference-v0.5",
+        "chunk_id": "0f50b8522b606805",
+        "section_slug": "body-1816",
+        "locator": "参考手册 §6.3.2，图 6-1",
+        "match": "系统时钟结构图"
+      }
+    ],
+    "rcc:PWR:gate": [
+      {
+        "source_id": "PY32F415-sdk-v0.5.1",
+        "sdk_path": "PY32F415_Firmware_V0.5.1/Drivers/CMSIS/Device/PY32F415/Include/py32f415xB.h",
+        "line": 1567,
+        "match": "RCC_APBENR4_PWREN"
+      }
+    ],
+    "rcc:WWDG:gate": [
+      {
+        "source_id": "PY32F415-sdk-v0.5.1",
+        "sdk_path": "PY32F415_Firmware_V0.5.1/Drivers/CMSIS/Device/PY32F415/Include/py32f415xB.h",
+        "line": 1536,
+        "match": "RCC_APBENR2_WWDGEN"
+      }
+    ],
+    "rcc:I2C1:gate": [
+      {
+        "source_id": "PY32F415-sdk-v0.5.1",
+        "sdk_path": "PY32F415_Firmware_V0.5.1/Drivers/CMSIS/Device/PY32F415/Include/py32f415xB.h",
+        "line": 1550,
+        "match": "RCC_APBENR3_I2C1EN"
+      }
+    ],
+    "rcc:SPI1:gate": [
+      {
+        "source_id": "PY32F415-sdk-v0.5.1",
+        "sdk_path": "PY32F415_Firmware_V0.5.1/Drivers/CMSIS/Device/PY32F415/Include/py32f415xB.h",
+        "line": 1553,
+        "match": "RCC_APBENR3_SPI1EN"
+      }
+    ],
+    "rcc:SPI2:gate": [
+      {
+        "source_id": "PY32F415-sdk-v0.5.1",
+        "sdk_path": "PY32F415_Firmware_V0.5.1/Drivers/CMSIS/Device/PY32F415/Include/py32f415xB.h",
+        "line": 1556,
+        "match": "RCC_APBENR3_SPI2EN"
+      }
+    ],
+    "rcc:UART1:gate": [
+      {
+        "source_id": "PY32F415-sdk-v0.5.1",
+        "sdk_path": "PY32F415_Firmware_V0.5.1/Drivers/CMSIS/Device/PY32F415/Include/py32f415xB.h",
+        "line": 1541,
+        "match": "RCC_APBENR3_UART1EN"
+      }
+    ],
+    "rcc:UART2:gate": [
+      {
+        "source_id": "PY32F415-sdk-v0.5.1",
+        "sdk_path": "PY32F415_Firmware_V0.5.1/Drivers/CMSIS/Device/PY32F415/Include/py32f415xB.h",
+        "line": 1544,
+        "match": "RCC_APBENR3_UART2EN"
+      }
+    ],
+    "rcc:UART3:gate": [
+      {
+        "source_id": "PY32F415-sdk-v0.5.1",
+        "sdk_path": "PY32F415_Firmware_V0.5.1/Drivers/CMSIS/Device/PY32F415/Include/py32f415xB.h",
+        "line": 1547,
+        "match": "RCC_APBENR3_UART3EN"
+      }
+    ],
+    "rcc:TIM1:gate": [
+      {
+        "source_id": "PY32F415-sdk-v0.5.1",
+        "sdk_path": "PY32F415_Firmware_V0.5.1/Drivers/CMSIS/Device/PY32F415/Include/py32f415xB.h",
+        "line": 1513,
+        "match": "RCC_APBENR1_TIM1EN"
+      }
+    ],
+    "rcc:TIM2:gate": [
+      {
+        "source_id": "PY32F415-sdk-v0.5.1",
+        "sdk_path": "PY32F415_Firmware_V0.5.1/Drivers/CMSIS/Device/PY32F415/Include/py32f415xB.h",
+        "line": 1516,
+        "match": "RCC_APBENR1_TIM2EN"
+      }
+    ],
+    "rcc:TIM3:gate": [
+      {
+        "source_id": "PY32F415-sdk-v0.5.1",
+        "sdk_path": "PY32F415_Firmware_V0.5.1/Drivers/CMSIS/Device/PY32F415/Include/py32f415xB.h",
+        "line": 1519,
+        "match": "RCC_APBENR1_TIM3EN"
+      }
+    ],
+    "rcc:TIM6:gate": [
+      {
+        "source_id": "PY32F415-sdk-v0.5.1",
+        "sdk_path": "PY32F415_Firmware_V0.5.1/Drivers/CMSIS/Device/PY32F415/Include/py32f415xB.h",
+        "line": 1522,
+        "match": "RCC_APBENR1_TIM6EN"
+      }
+    ],
+    "rcc:TIM7:gate": [
+      {
+        "source_id": "PY32F415-sdk-v0.5.1",
+        "sdk_path": "PY32F415_Firmware_V0.5.1/Drivers/CMSIS/Device/PY32F415/Include/py32f415xB.h",
+        "line": 1525,
+        "match": "RCC_APBENR1_TIM7EN"
+      }
+    ],
+    "rcc:TIM8:gate": [
+      {
+        "source_id": "PY32F415-sdk-v0.5.1",
+        "sdk_path": "PY32F415_Firmware_V0.5.1/Drivers/CMSIS/Device/PY32F415/Include/py32f415xB.h",
+        "line": 1528,
+        "match": "RCC_APBENR1_TIM8EN"
+      }
+    ],
+    "rcc:LPTIM:gate": [
+      {
+        "source_id": "PY32F415-sdk-v0.5.1",
+        "sdk_path": "PY32F415_Firmware_V0.5.1/Drivers/CMSIS/Device/PY32F415/Include/py32f415xB.h",
+        "line": 1533,
+        "match": "RCC_APBENR2_LPTIMEN"
+      }
+    ],
+    "rcc:VREFBUF:gate": [
+      {
+        "source_id": "PY32F415-sdk-v0.5.1",
+        "sdk_path": "PY32F415_Firmware_V0.5.1/Drivers/CMSIS/Device/PY32F415/Include/py32f415xB.h",
+        "line": 1564,
+        "match": "RCC_APBENR4_VREFBUFEN"
+      }
+    ],
+    "rcc:ADC1:gate": [
+      {
+        "source_id": "PY32F415-sdk-v0.5.1",
+        "sdk_path": "PY32F415_Firmware_V0.5.1/Drivers/CMSIS/Device/PY32F415/Include/py32f415xB.h",
+        "line": 1570,
+        "match": "RCC_APBENR4_ADC1EN"
+      }
+    ],
+    "rcc:ADC2:gate": [
+      {
+        "source_id": "PY32F415-sdk-v0.5.1",
+        "sdk_path": "PY32F415_Firmware_V0.5.1/Drivers/CMSIS/Device/PY32F415/Include/py32f415xB.h",
+        "line": 1573,
+        "match": "RCC_APBENR4_ADC2EN"
+      }
+    ],
+    "rcc:COMP1:gate": [
+      {
+        "source_id": "PY32F415-sdk-v0.5.1",
+        "sdk_path": "PY32F415_Firmware_V0.5.1/Drivers/CMSIS/Device/PY32F415/Include/py32f415xB.h",
+        "line": 1582,
+        "match": "RCC_APBENR4_COMPEN"
+      }
+    ],
+    "rcc:COMP2:gate": [
+      {
+        "source_id": "PY32F415-sdk-v0.5.1",
+        "sdk_path": "PY32F415_Firmware_V0.5.1/Drivers/CMSIS/Device/PY32F415/Include/py32f415xB.h",
+        "line": 1582,
+        "match": "RCC_APBENR4_COMPEN"
+      }
+    ],
+    "rcc:COMP3:gate": [
+      {
+        "source_id": "PY32F415-sdk-v0.5.1",
+        "sdk_path": "PY32F415_Firmware_V0.5.1/Drivers/CMSIS/Device/PY32F415/Include/py32f415xB.h",
+        "line": 1582,
+        "match": "RCC_APBENR4_COMPEN"
+      }
+    ],
+    "rcc:DAC:gate": [
+      {
+        "source_id": "PY32F415-sdk-v0.5.1",
+        "sdk_path": "PY32F415_Firmware_V0.5.1/Drivers/CMSIS/Device/PY32F415/Include/py32f415xB.h",
+        "line": 1576,
+        "match": "RCC_APBENR4_DACEN"
+      }
+    ],
+    "rcc:OPA1:gate": [
+      {
+        "source_id": "PY32F415-sdk-v0.5.1",
+        "sdk_path": "PY32F415_Firmware_V0.5.1/Drivers/CMSIS/Device/PY32F415/Include/py32f415xB.h",
+        "line": 1579,
+        "match": "RCC_APBENR4_OPAEN"
+      }
+    ],
+    "rcc:OPA2:gate": [
+      {
+        "source_id": "PY32F415-sdk-v0.5.1",
+        "sdk_path": "PY32F415_Firmware_V0.5.1/Drivers/CMSIS/Device/PY32F415/Include/py32f415xB.h",
+        "line": 1579,
+        "match": "RCC_APBENR4_OPAEN"
+      }
+    ],
+    "rcc:OPA3:gate": [
+      {
+        "source_id": "PY32F415-sdk-v0.5.1",
+        "sdk_path": "PY32F415_Firmware_V0.5.1/Drivers/CMSIS/Device/PY32F415/Include/py32f415xB.h",
+        "line": 1579,
+        "match": "RCC_APBENR4_OPAEN"
+      }
+    ],
+    "rcc:OPA4:gate": [
+      {
+        "source_id": "PY32F415-sdk-v0.5.1",
+        "sdk_path": "PY32F415_Firmware_V0.5.1/Drivers/CMSIS/Device/PY32F415/Include/py32f415xB.h",
+        "line": 1579,
+        "match": "RCC_APBENR4_OPAEN"
+      }
+    ],
+    "rcc:CRC:gate": [
+      {
+        "source_id": "PY32F415-sdk-v0.5.1",
+        "sdk_path": "PY32F415_Firmware_V0.5.1/Drivers/CMSIS/Device/PY32F415/Include/py32f415xB.h",
+        "line": 1491,
+        "match": "RCC_AHBENR1_CRCEN"
+      }
+    ]
+  }
+}

@@ -1,0 +1,791 @@
+{
+  "ipType": "COMP",
+  "profiles": {
+    "6.0/COMP1": {
+      "moduleOrder": [
+        "MODE",
+        "Parameter",
+        "GPIO",
+        "NVIC",
+        "DMA"
+      ],
+      "modules": {
+        "MODE": {
+          "label": "Mode",
+          "parameters": {
+            "InputPlus": {
+              "label": "Input [+]",
+              "type": "enum",
+              "options": [
+                {
+                  "value": "disable",
+                  "label": "Disable"
+                },
+                {
+                  "value": "window_mode_comp2",
+                  "label": "Window Mode"
+                },
+                {
+                  "value": "INP0",
+                  "label": "COMP1_INP0 from PA3",
+                  "signals": [
+                    "INP0"
+                  ]
+                },
+                {
+                  "value": "INP1",
+                  "label": "COMP1_INP1 from PA2",
+                  "signals": [
+                    "INP1"
+                  ]
+                },
+                {
+                  "value": "INP2",
+                  "label": "COMP1_INP2 from PA1",
+                  "signals": [
+                    "INP2"
+                  ]
+                },
+                {
+                  "value": "INP3",
+                  "label": "COMP1_INP3 from PA15",
+                  "signals": [
+                    "INP3"
+                  ]
+                },
+                {
+                  "value": "INP4",
+                  "label": "COMP1_INP4 from OPA1"
+                }
+              ],
+              "role": "mode",
+              "templateInitial": "disable"
+            },
+            "InputMinus": {
+              "label": "Input [-]",
+              "appliesWhen": {
+                "InputPlus": {
+                  "notIn": [
+                    "disable"
+                  ]
+                }
+              },
+              "type": "enum",
+              "options": [
+                {
+                  "value": "disable",
+                  "label": "Disable"
+                },
+                {
+                  "value": "INN0",
+                  "label": "COMP1_INN0 from PA0",
+                  "signals": [
+                    "INN0"
+                  ]
+                },
+                {
+                  "value": "DAC1_OUT1",
+                  "label": "COMP1_INN1 from DAC_CH1"
+                },
+                {
+                  "value": "DAC1_OUT2",
+                  "label": "COMP1_INN2 from DAC_CH2"
+                }
+              ],
+              "role": "signal-add",
+              "templateInitial": "disable"
+            },
+            "ExternalOutput": {
+              "label": "External Output",
+              "type": "boolean",
+              "templateInitial": false,
+              "role": "signal-source",
+              "signals": [
+                "OUT"
+              ]
+            }
+          }
+        },
+        "Parameter": {
+          "label": "Parameter",
+          "parameters": {
+            "PowerMode": {
+              "label": "Power Mode",
+              "type": "enum",
+              "options": [
+                {
+                  "value": "high",
+                  "label": "High Speed"
+                },
+                {
+                  "value": "medium",
+                  "label": "Medium Speed"
+                }
+              ],
+              "templateInitial": "high"
+            },
+            "TriggerMode": {
+              "label": "Trigger Mode",
+              "type": "enum",
+              "options": [
+                {
+                  "value": "none",
+                  "label": "None"
+                },
+                {
+                  "value": "it_rising",
+                  "label": "Rising Edge Interrupt"
+                },
+                {
+                  "value": "it_falling",
+                  "label": "Falling Edge Interrupt"
+                },
+                {
+                  "value": "it_rising_falling",
+                  "label": "Rising/Falling Edge Interrupt"
+                },
+                {
+                  "value": "event_rising",
+                  "label": "Rising Edge Event"
+                },
+                {
+                  "value": "event_falling",
+                  "label": "Falling Edge Event"
+                },
+                {
+                  "value": "event_rising_falling",
+                  "label": "Rising/Falling Edge Event"
+                }
+              ],
+              "templateInitial": "none"
+            },
+            "HysteresisLevel": {
+              "label": "Hysteresis Level",
+              "type": "enum",
+              "options": [
+                {
+                  "value": "disable",
+                  "label": "Disable"
+                },
+                {
+                  "value": "enable",
+                  "label": "Enable"
+                }
+              ],
+              "templateInitial": "disable"
+            },
+            "OutputPolarity": {
+              "label": "Output Polarity",
+              "type": "enum",
+              "options": [
+                {
+                  "value": "noninverted",
+                  "label": "Not Inverted"
+                },
+                {
+                  "value": "inverted",
+                  "label": "Inverted"
+                }
+              ],
+              "templateInitial": "noninverted"
+            },
+            "DigitalFilter": {
+              "label": "Digital Filter",
+              "type": "integer",
+              "min": 0,
+              "max": 65535,
+              "templateInitial": 0
+            },
+            "TimAndExtiOutSel": {
+              "label": "Timer and EXTI Output Selection",
+              "type": "enum",
+              "options": [
+                {
+                  "value": "disable",
+                  "label": "Disable"
+                },
+                {
+                  "value": "enable",
+                  "label": "Enable"
+                }
+              ],
+              "templateInitial": "disable"
+            },
+            "BlankingSource": {
+              "label": "Blanking Source",
+              "type": "enum",
+              "options": [
+                {
+                  "value": "none",
+                  "label": "None"
+                },
+                {
+                  "value": "tim1_oc5",
+                  "label": "TIM1 Output Compare 5"
+                },
+                {
+                  "value": "tim2_oc3",
+                  "label": "TIM2 Output Compare 3"
+                },
+                {
+                  "value": "tim3_oc3",
+                  "label": "TIM3 Output Compare 3"
+                },
+                {
+                  "value": "tim8_oc5",
+                  "label": "TIM8 Output Compare 5"
+                }
+              ],
+              "templateInitial": "none"
+            }
+          }
+        },
+        "GPIO": {
+          "label": "GPIO",
+          "kind": "resource"
+        },
+        "NVIC": {
+          "label": "NVIC",
+          "kind": "resource"
+        },
+        "DMA": {
+          "label": "DMA",
+          "kind": "resource"
+        }
+      },
+      "hints": [
+        {
+          "scope": "COMP",
+          "text": "当前查询未覆盖这些字段的条件或范围。请按实际使用模式，核对包内参考手册、SDK 头文件和对应例程：MODE.InputPlus option disabled condition is not static、MODE.ExternalOutput disabled condition is not static",
+          "basis": [
+            "参考手册 COMP 章节",
+            "SDK COMP 头文件和例程"
+          ]
+        }
+      ]
+    },
+    "6.0/COMP2": {
+      "moduleOrder": [
+        "MODE",
+        "Parameter",
+        "GPIO",
+        "NVIC",
+        "DMA"
+      ],
+      "modules": {
+        "MODE": {
+          "label": "Mode",
+          "parameters": {
+            "InputPlus": {
+              "label": "Input [+]",
+              "type": "enum",
+              "options": [
+                {
+                  "value": "disable",
+                  "label": "Disable"
+                },
+                {
+                  "value": "INP0",
+                  "label": "COMP2_INP0 from PA7",
+                  "signals": [
+                    "INP0"
+                  ]
+                },
+                {
+                  "value": "INP1",
+                  "label": "COMP2_INP1 from PA6",
+                  "signals": [
+                    "INP1"
+                  ]
+                },
+                {
+                  "value": "INP2",
+                  "label": "COMP2_INP2 from PA1",
+                  "signals": [
+                    "INP2"
+                  ]
+                },
+                {
+                  "value": "INP3",
+                  "label": "COMP2_INP3 from OPA1"
+                },
+                {
+                  "value": "INP4",
+                  "label": "COMP2_INP4 from OPA2"
+                },
+                {
+                  "value": "INP5",
+                  "label": "COMP2_INP5 from OPA4"
+                }
+              ],
+              "role": "mode",
+              "templateInitial": "disable"
+            },
+            "InputMinus": {
+              "label": "Input [-]",
+              "appliesWhen": {
+                "InputPlus": {
+                  "notIn": [
+                    "disable"
+                  ]
+                }
+              },
+              "type": "enum",
+              "options": [
+                {
+                  "value": "disable",
+                  "label": "Disable"
+                },
+                {
+                  "value": "INN0",
+                  "label": "COMP2_INN0 from PB0",
+                  "signals": [
+                    "INN0"
+                  ]
+                },
+                {
+                  "value": "DAC1_OUT1",
+                  "label": "COMP2_INN1 from DAC_CH1"
+                },
+                {
+                  "value": "DAC1_OUT2",
+                  "label": "COMP2_INN2 from DAC_CH2"
+                }
+              ],
+              "role": "signal-add",
+              "templateInitial": "disable"
+            },
+            "ExternalOutput": {
+              "label": "External Output",
+              "type": "boolean",
+              "templateInitial": false,
+              "role": "signal-source",
+              "signals": [
+                "OUT"
+              ]
+            }
+          }
+        },
+        "Parameter": {
+          "label": "Parameter",
+          "parameters": {
+            "PowerMode": {
+              "label": "Power Mode",
+              "type": "enum",
+              "options": [
+                {
+                  "value": "high",
+                  "label": "High Speed"
+                },
+                {
+                  "value": "medium",
+                  "label": "Medium Speed"
+                }
+              ],
+              "templateInitial": "high"
+            },
+            "TriggerMode": {
+              "label": "Trigger Mode",
+              "type": "enum",
+              "options": [
+                {
+                  "value": "none",
+                  "label": "None"
+                },
+                {
+                  "value": "it_rising",
+                  "label": "Rising Edge Interrupt"
+                },
+                {
+                  "value": "it_falling",
+                  "label": "Falling Edge Interrupt"
+                },
+                {
+                  "value": "it_rising_falling",
+                  "label": "Rising/Falling Edge Interrupt"
+                },
+                {
+                  "value": "event_rising",
+                  "label": "Rising Edge Event"
+                },
+                {
+                  "value": "event_falling",
+                  "label": "Falling Edge Event"
+                },
+                {
+                  "value": "event_rising_falling",
+                  "label": "Rising/Falling Edge Event"
+                }
+              ],
+              "templateInitial": "none"
+            },
+            "HysteresisLevel": {
+              "label": "Hysteresis Level",
+              "type": "enum",
+              "options": [
+                {
+                  "value": "disable",
+                  "label": "Disable"
+                },
+                {
+                  "value": "enable",
+                  "label": "Enable"
+                }
+              ],
+              "templateInitial": "disable"
+            },
+            "OutputPolarity": {
+              "label": "Output Polarity",
+              "type": "enum",
+              "options": [
+                {
+                  "value": "noninverted",
+                  "label": "Not Inverted"
+                },
+                {
+                  "value": "inverted",
+                  "label": "Inverted"
+                }
+              ],
+              "templateInitial": "noninverted"
+            },
+            "DigitalFilter": {
+              "label": "Digital Filter",
+              "type": "integer",
+              "min": 0,
+              "max": 65535,
+              "templateInitial": 0
+            },
+            "TimAndExtiOutSel": {
+              "label": "Timer and EXTI Output Selection",
+              "type": "enum",
+              "options": [
+                {
+                  "value": "disable",
+                  "label": "Disable"
+                },
+                {
+                  "value": "enable",
+                  "label": "Enable"
+                }
+              ],
+              "templateInitial": "disable"
+            },
+            "BlankingSource": {
+              "label": "Blanking Source",
+              "type": "enum",
+              "options": [
+                {
+                  "value": "none",
+                  "label": "None"
+                },
+                {
+                  "value": "tim1_oc5",
+                  "label": "TIM1 Output Compare 5"
+                },
+                {
+                  "value": "tim2_oc3",
+                  "label": "TIM2 Output Compare 3"
+                },
+                {
+                  "value": "tim3_oc3",
+                  "label": "TIM3 Output Compare 3"
+                },
+                {
+                  "value": "tim8_oc5",
+                  "label": "TIM8 Output Compare 5"
+                }
+              ],
+              "templateInitial": "none"
+            }
+          }
+        },
+        "GPIO": {
+          "label": "GPIO",
+          "kind": "resource"
+        },
+        "NVIC": {
+          "label": "NVIC",
+          "kind": "resource"
+        },
+        "DMA": {
+          "label": "DMA",
+          "kind": "resource"
+        }
+      },
+      "hints": [
+        {
+          "scope": "COMP",
+          "text": "当前查询未覆盖这些字段的条件或范围。请按实际使用模式，核对包内参考手册、SDK 头文件和对应例程：MODE.ExternalOutput disabled condition is not static",
+          "basis": [
+            "参考手册 COMP 章节",
+            "SDK COMP 头文件和例程"
+          ]
+        }
+      ]
+    },
+    "6.0/COMP3": {
+      "moduleOrder": [
+        "MODE",
+        "Parameter",
+        "GPIO",
+        "NVIC",
+        "DMA"
+      ],
+      "modules": {
+        "MODE": {
+          "label": "Mode",
+          "parameters": {
+            "InputPlus": {
+              "label": "Input [+]",
+              "type": "enum",
+              "options": [
+                {
+                  "value": "disable",
+                  "label": "Disable"
+                },
+                {
+                  "value": "INP0",
+                  "label": "COMP3_INP0 from PA13",
+                  "signals": [
+                    "INP0"
+                  ]
+                },
+                {
+                  "value": "INP1",
+                  "label": "COMP3_INP1 from PA10",
+                  "signals": [
+                    "INP1"
+                  ]
+                },
+                {
+                  "value": "INP2",
+                  "label": "COMP3_INP2 from PA9",
+                  "signals": [
+                    "INP2"
+                  ]
+                },
+                {
+                  "value": "INP3",
+                  "label": "COMP3_INP3 from PA8",
+                  "signals": [
+                    "INP3"
+                  ]
+                },
+                {
+                  "value": "INP4",
+                  "label": "COMP3_INP4 from OPA3"
+                },
+                {
+                  "value": "INP5",
+                  "label": "COMP3_INP5 from OPA4"
+                }
+              ],
+              "role": "mode",
+              "templateInitial": "disable"
+            },
+            "InputMinus": {
+              "label": "Input [-]",
+              "appliesWhen": {
+                "InputPlus": {
+                  "notIn": [
+                    "disable"
+                  ]
+                }
+              },
+              "type": "enum",
+              "options": [
+                {
+                  "value": "disable",
+                  "label": "Disable"
+                },
+                {
+                  "value": "INN0",
+                  "label": "COMP3_INN0 from PA12",
+                  "signals": [
+                    "INN0"
+                  ]
+                },
+                {
+                  "value": "DAC1_OUT1",
+                  "label": "COMP3_INN1 from DAC_CH1"
+                },
+                {
+                  "value": "DAC1_OUT2",
+                  "label": "COMP3_INN2 from DAC_CH2"
+                }
+              ],
+              "role": "signal-add",
+              "templateInitial": "disable"
+            },
+            "ExternalOutput": {
+              "label": "External Output",
+              "type": "boolean",
+              "templateInitial": false,
+              "role": "signal-source",
+              "signals": [
+                "OUT"
+              ]
+            }
+          }
+        },
+        "Parameter": {
+          "label": "Parameter",
+          "parameters": {
+            "PowerMode": {
+              "label": "Power Mode",
+              "type": "enum",
+              "options": [
+                {
+                  "value": "high",
+                  "label": "High Speed"
+                },
+                {
+                  "value": "medium",
+                  "label": "Medium Speed"
+                }
+              ],
+              "templateInitial": "high"
+            },
+            "TriggerMode": {
+              "label": "Trigger Mode",
+              "type": "enum",
+              "options": [
+                {
+                  "value": "none",
+                  "label": "None"
+                },
+                {
+                  "value": "it_rising",
+                  "label": "Rising Edge Interrupt"
+                },
+                {
+                  "value": "it_falling",
+                  "label": "Falling Edge Interrupt"
+                },
+                {
+                  "value": "it_rising_falling",
+                  "label": "Rising/Falling Edge Interrupt"
+                },
+                {
+                  "value": "event_rising",
+                  "label": "Rising Edge Event"
+                },
+                {
+                  "value": "event_falling",
+                  "label": "Falling Edge Event"
+                },
+                {
+                  "value": "event_rising_falling",
+                  "label": "Rising/Falling Edge Event"
+                }
+              ],
+              "templateInitial": "none"
+            },
+            "HysteresisLevel": {
+              "label": "Hysteresis Level",
+              "type": "enum",
+              "options": [
+                {
+                  "value": "disable",
+                  "label": "Disable"
+                },
+                {
+                  "value": "enable",
+                  "label": "Enable"
+                }
+              ],
+              "templateInitial": "disable"
+            },
+            "OutputPolarity": {
+              "label": "Output Polarity",
+              "type": "enum",
+              "options": [
+                {
+                  "value": "noninverted",
+                  "label": "Not Inverted"
+                },
+                {
+                  "value": "inverted",
+                  "label": "Inverted"
+                }
+              ],
+              "templateInitial": "noninverted"
+            },
+            "DigitalFilter": {
+              "label": "Digital Filter",
+              "type": "integer",
+              "min": 0,
+              "max": 65535,
+              "templateInitial": 0
+            },
+            "TimAndExtiOutSel": {
+              "label": "Timer and EXTI Output Selection",
+              "type": "enum",
+              "options": [
+                {
+                  "value": "disable",
+                  "label": "Disable"
+                },
+                {
+                  "value": "enable",
+                  "label": "Enable"
+                }
+              ],
+              "templateInitial": "disable"
+            },
+            "BlankingSource": {
+              "label": "Blanking Source",
+              "type": "enum",
+              "options": [
+                {
+                  "value": "none",
+                  "label": "None"
+                },
+                {
+                  "value": "tim1_oc5",
+                  "label": "TIM1 Output Compare 5"
+                },
+                {
+                  "value": "tim2_oc3",
+                  "label": "TIM2 Output Compare 3"
+                },
+                {
+                  "value": "tim3_oc3",
+                  "label": "TIM3 Output Compare 3"
+                },
+                {
+                  "value": "tim8_oc5",
+                  "label": "TIM8 Output Compare 5"
+                }
+              ],
+              "templateInitial": "none"
+            }
+          }
+        },
+        "GPIO": {
+          "label": "GPIO",
+          "kind": "resource"
+        },
+        "NVIC": {
+          "label": "NVIC",
+          "kind": "resource"
+        },
+        "DMA": {
+          "label": "DMA",
+          "kind": "resource"
+        }
+      },
+      "hints": [
+        {
+          "scope": "COMP",
+          "text": "当前查询未覆盖这些字段的条件或范围。请按实际使用模式，核对包内参考手册、SDK 头文件和对应例程：MODE.ExternalOutput disabled condition is not static",
+          "basis": [
+            "参考手册 COMP 章节",
+            "SDK COMP 头文件和例程"
+          ]
+        }
+      ]
+    }
+  }
+}

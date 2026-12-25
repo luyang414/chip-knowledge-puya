@@ -1,0 +1,833 @@
+{
+  "ipType": "OPA",
+  "profiles": {
+    "9.0": {
+      "moduleOrder": [
+        "MODE",
+        "Parameter",
+        "GPIO",
+        "NVIC",
+        "DMA"
+      ],
+      "modules": {
+        "MODE": {
+          "label": "Mode",
+          "parameters": {
+            "Mode": {
+              "label": "Mode",
+              "type": "enum",
+              "options": [
+                {
+                  "value": "disable",
+                  "label": "Disable"
+                },
+                {
+                  "value": "standalone",
+                  "label": "Standalone",
+                  "signals": [
+                    "INP",
+                    "INN"
+                  ]
+                },
+                {
+                  "value": "standalone_external",
+                  "label": "Standalone-ExternalOutput",
+                  "signals": [
+                    "INP",
+                    "INN",
+                    "OUT"
+                  ]
+                },
+                {
+                  "value": "pga_no",
+                  "label": "PGA_Not_Connected",
+                  "signals": [
+                    "INP"
+                  ]
+                },
+                {
+                  "value": "pga_no_external",
+                  "label": "PGA_Not_Connected-ExternalOutput",
+                  "signals": [
+                    "INP",
+                    "OUT"
+                  ]
+                },
+                {
+                  "value": "pga_ioBias",
+                  "label": "PGA_Connected-INVERTINGINPUT_IO0_BIAS",
+                  "signals": [
+                    "INP",
+                    "INN"
+                  ]
+                },
+                {
+                  "value": "pga_ioBias_external",
+                  "label": "PGA_Connected-INVERTINGINPUT_IO0_BIAS-ExternalOutput",
+                  "signals": [
+                    "INP",
+                    "INN",
+                    "OUT"
+                  ]
+                },
+                {
+                  "value": "follower",
+                  "label": "Follower",
+                  "signals": [
+                    "INP"
+                  ]
+                },
+                {
+                  "value": "follower_external",
+                  "label": "Follower-ExternalOutput",
+                  "signals": [
+                    "INP",
+                    "OUT"
+                  ]
+                },
+                {
+                  "value": "follower_dac_ch1_external",
+                  "label": "Follower-DAC_CH1-ExternalOutput",
+                  "signals": [
+                    "OUT"
+                  ]
+                },
+                {
+                  "value": "follower_dac_ch2_external",
+                  "label": "Follower-DAC_CH2-ExternalOutput",
+                  "signals": [
+                    "OUT"
+                  ]
+                }
+              ],
+              "role": "mode",
+              "templateInitial": "disable"
+            }
+          }
+        },
+        "Parameter": {
+          "label": "Parameter",
+          "parameters": {
+            "CommonModeVoltage": {
+              "label": "Common Mode Voltage",
+              "appliesWhen": {
+                "Mode": {
+                  "notIn": [
+                    "disable"
+                  ]
+                }
+              },
+              "type": "enum",
+              "options": [
+                {
+                  "value": "EXTERNAL",
+                  "label": "External"
+                },
+                {
+                  "value": "BUILDIN",
+                  "label": "Build-in"
+                }
+              ],
+              "templateInitial": "EXTERNAL"
+            },
+            "PgaGain": {
+              "label": "PGA Gain",
+              "type": "enum",
+              "options": [
+                {
+                  "value": "2",
+                  "label": "2 or -1"
+                },
+                {
+                  "value": "4",
+                  "label": "4 or -3"
+                },
+                {
+                  "value": "8",
+                  "label": "8 or -7"
+                },
+                {
+                  "value": "12",
+                  "label": "12 or -11"
+                },
+                {
+                  "value": "16",
+                  "label": "16 or -15"
+                },
+                {
+                  "value": "24",
+                  "label": "24 or -23"
+                },
+                {
+                  "value": "32",
+                  "label": "32 or -31"
+                }
+              ],
+              "templateInitial": "2"
+            },
+            "VoltageRefer": {
+              "label": "Voltage Reference",
+              "type": "enum",
+              "options": [
+                {
+                  "value": "VCC",
+                  "label": "VCC"
+                },
+                {
+                  "value": "VREFBUF",
+                  "label": "VREFBUF"
+                }
+              ],
+              "templateInitial": "VCC"
+            },
+            "VoltageBias": {
+              "label": "Voltage Bias",
+              "type": "enum",
+              "options": [
+                {
+                  "value": "DIV1",
+                  "label": "DIV1"
+                },
+                {
+                  "value": "DIV2",
+                  "label": "DIV2"
+                },
+                {
+                  "value": "DIV3",
+                  "label": "DIV3"
+                },
+                {
+                  "value": "DIV4",
+                  "label": "DIV4"
+                },
+                {
+                  "value": "DIV5",
+                  "label": "DIV5"
+                },
+                {
+                  "value": "DIV6",
+                  "label": "DIV6"
+                },
+                {
+                  "value": "DIV7",
+                  "label": "DIV7"
+                },
+                {
+                  "value": "DIV8",
+                  "label": "DIV8"
+                },
+                {
+                  "value": "DIV9",
+                  "label": "DIV9"
+                },
+                {
+                  "value": "DIV10",
+                  "label": "DIV10"
+                },
+                {
+                  "value": "DIV11",
+                  "label": "DIV11"
+                },
+                {
+                  "value": "DIV12",
+                  "label": "DIV12"
+                },
+                {
+                  "value": "DIV13",
+                  "label": "DIV13"
+                },
+                {
+                  "value": "DIV14",
+                  "label": "DIV14"
+                },
+                {
+                  "value": "DIV15",
+                  "label": "DIV15"
+                },
+                {
+                  "value": "DIV16",
+                  "label": "DIV16"
+                }
+              ],
+              "templateInitial": "DIV1"
+            }
+          }
+        },
+        "GPIO": {
+          "label": "GPIO",
+          "kind": "resource"
+        },
+        "NVIC": {
+          "label": "NVIC",
+          "kind": "resource"
+        },
+        "DMA": {
+          "label": "DMA",
+          "kind": "resource"
+        }
+      },
+      "hints": [
+        {
+          "scope": "OPA",
+          "text": "当前查询未覆盖这些字段的条件或范围。请按实际使用模式，核对包内参考手册、SDK 头文件和对应例程：Parameter.PgaGain visible condition is not static、Parameter.VoltageRefer visible condition is not static、Parameter.VoltageRefer option disabled condition is not static、Parameter.VoltageBias visible condition is not static",
+          "basis": [
+            "参考手册 OPA 章节",
+            "SDK OPA 头文件和例程"
+          ]
+        }
+      ]
+    },
+    "9.0/OPA3": {
+      "moduleOrder": [
+        "MODE",
+        "Parameter",
+        "GPIO",
+        "NVIC",
+        "DMA"
+      ],
+      "modules": {
+        "MODE": {
+          "label": "Mode",
+          "parameters": {
+            "Mode": {
+              "label": "Mode",
+              "type": "enum",
+              "options": [
+                {
+                  "value": "disable",
+                  "label": "Disable"
+                },
+                {
+                  "value": "standalone",
+                  "label": "Standalone",
+                  "signals": [
+                    "INP",
+                    "INN"
+                  ]
+                },
+                {
+                  "value": "standalone_external",
+                  "label": "Standalone-ExternalOutput",
+                  "signals": [
+                    "INP",
+                    "INN",
+                    "OUT"
+                  ]
+                },
+                {
+                  "value": "pga_no",
+                  "label": "PGA_Not_Connected",
+                  "signals": [
+                    "INP"
+                  ]
+                },
+                {
+                  "value": "pga_no_external",
+                  "label": "PGA_Not_Connected-ExternalOutput",
+                  "signals": [
+                    "INP",
+                    "OUT"
+                  ]
+                },
+                {
+                  "value": "pga_ioBias",
+                  "label": "PGA_Connected-INVERTINGINPUT_IO0_BIAS",
+                  "signals": [
+                    "INP",
+                    "INN"
+                  ]
+                },
+                {
+                  "value": "pga_ioBias_external",
+                  "label": "PGA_Connected-INVERTINGINPUT_IO0_BIAS-ExternalOutput",
+                  "signals": [
+                    "INP",
+                    "INN",
+                    "OUT"
+                  ]
+                },
+                {
+                  "value": "follower",
+                  "label": "Follower",
+                  "signals": [
+                    "INP"
+                  ]
+                },
+                {
+                  "value": "follower_external",
+                  "label": "Follower-ExternalOutput",
+                  "signals": [
+                    "INP",
+                    "OUT"
+                  ]
+                },
+                {
+                  "value": "follower_dac_ch1_external",
+                  "label": "Follower-DAC_CH1-ExternalOutput",
+                  "signals": [
+                    "OUT"
+                  ]
+                },
+                {
+                  "value": "follower_dac_ch2_external",
+                  "label": "Follower-DAC_CH2-ExternalOutput",
+                  "signals": [
+                    "OUT"
+                  ]
+                }
+              ],
+              "role": "mode",
+              "templateInitial": "disable"
+            }
+          }
+        },
+        "Parameter": {
+          "label": "Parameter",
+          "parameters": {
+            "CommonModeVoltage": {
+              "label": "Common Mode Voltage",
+              "appliesWhen": {
+                "Mode": {
+                  "notIn": [
+                    "disable"
+                  ]
+                }
+              },
+              "type": "enum",
+              "options": [
+                {
+                  "value": "EXTERNAL",
+                  "label": "External"
+                },
+                {
+                  "value": "BUILDIN",
+                  "label": "Build-in"
+                }
+              ],
+              "templateInitial": "EXTERNAL"
+            },
+            "PgaGain": {
+              "label": "PGA Gain",
+              "type": "enum",
+              "options": [
+                {
+                  "value": "2",
+                  "label": "2 or -1"
+                },
+                {
+                  "value": "4",
+                  "label": "4 or -3"
+                },
+                {
+                  "value": "8",
+                  "label": "8 or -7"
+                },
+                {
+                  "value": "12",
+                  "label": "12 or -11"
+                },
+                {
+                  "value": "16",
+                  "label": "16 or -15"
+                },
+                {
+                  "value": "24",
+                  "label": "24 or -23"
+                },
+                {
+                  "value": "32",
+                  "label": "32 or -31"
+                }
+              ],
+              "templateInitial": "2"
+            },
+            "VoltageRefer": {
+              "label": "Voltage Reference",
+              "type": "enum",
+              "options": [
+                {
+                  "value": "VCC",
+                  "label": "VCC"
+                },
+                {
+                  "value": "VREFBUF",
+                  "label": "VREFBUF"
+                }
+              ],
+              "templateInitial": "VCC"
+            },
+            "VoltageBias": {
+              "label": "Voltage Bias",
+              "type": "enum",
+              "options": [
+                {
+                  "value": "DIV1",
+                  "label": "DIV1"
+                },
+                {
+                  "value": "DIV2",
+                  "label": "DIV2"
+                },
+                {
+                  "value": "DIV3",
+                  "label": "DIV3"
+                },
+                {
+                  "value": "DIV4",
+                  "label": "DIV4"
+                },
+                {
+                  "value": "DIV5",
+                  "label": "DIV5"
+                },
+                {
+                  "value": "DIV6",
+                  "label": "DIV6"
+                },
+                {
+                  "value": "DIV7",
+                  "label": "DIV7"
+                },
+                {
+                  "value": "DIV8",
+                  "label": "DIV8"
+                },
+                {
+                  "value": "DIV9",
+                  "label": "DIV9"
+                },
+                {
+                  "value": "DIV10",
+                  "label": "DIV10"
+                },
+                {
+                  "value": "DIV11",
+                  "label": "DIV11"
+                },
+                {
+                  "value": "DIV12",
+                  "label": "DIV12"
+                },
+                {
+                  "value": "DIV13",
+                  "label": "DIV13"
+                },
+                {
+                  "value": "DIV14",
+                  "label": "DIV14"
+                },
+                {
+                  "value": "DIV15",
+                  "label": "DIV15"
+                },
+                {
+                  "value": "DIV16",
+                  "label": "DIV16"
+                }
+              ],
+              "templateInitial": "DIV1"
+            }
+          }
+        },
+        "GPIO": {
+          "label": "GPIO",
+          "kind": "resource"
+        },
+        "NVIC": {
+          "label": "NVIC",
+          "kind": "resource"
+        },
+        "DMA": {
+          "label": "DMA",
+          "kind": "resource"
+        }
+      },
+      "hints": [
+        {
+          "scope": "OPA",
+          "text": "当前查询未覆盖这些字段的条件或范围。请按实际使用模式，核对包内参考手册、SDK 头文件和对应例程：Parameter.PgaGain visible condition is not static、Parameter.VoltageRefer visible condition is not static、Parameter.VoltageRefer option disabled condition is not static、Parameter.VoltageBias visible condition is not static",
+          "basis": [
+            "参考手册 OPA 章节",
+            "SDK OPA 头文件和例程"
+          ]
+        }
+      ]
+    },
+    "9.0/OPA4": {
+      "moduleOrder": [
+        "MODE",
+        "Parameter",
+        "GPIO",
+        "NVIC",
+        "DMA"
+      ],
+      "modules": {
+        "MODE": {
+          "label": "Mode",
+          "parameters": {
+            "Mode": {
+              "label": "Mode",
+              "type": "enum",
+              "options": [
+                {
+                  "value": "disable",
+                  "label": "Disable"
+                },
+                {
+                  "value": "standalone",
+                  "label": "Standalone",
+                  "signals": [
+                    "INP",
+                    "INN"
+                  ]
+                },
+                {
+                  "value": "standalone_external",
+                  "label": "Standalone-ExternalOutput",
+                  "signals": [
+                    "INP",
+                    "INN",
+                    "OUT"
+                  ]
+                },
+                {
+                  "value": "pga_no",
+                  "label": "PGA_Not_Connected",
+                  "signals": [
+                    "INP"
+                  ]
+                },
+                {
+                  "value": "pga_no_external",
+                  "label": "PGA_Not_Connected-ExternalOutput",
+                  "signals": [
+                    "INP",
+                    "OUT"
+                  ]
+                },
+                {
+                  "value": "pga_ioBias",
+                  "label": "PGA_Connected-INVERTINGINPUT_IO0_BIAS",
+                  "signals": [
+                    "INP",
+                    "INN"
+                  ]
+                },
+                {
+                  "value": "pga_ioBias_external",
+                  "label": "PGA_Connected-INVERTINGINPUT_IO0_BIAS-ExternalOutput",
+                  "signals": [
+                    "INP",
+                    "INN",
+                    "OUT"
+                  ]
+                },
+                {
+                  "value": "follower",
+                  "label": "Follower",
+                  "signals": [
+                    "INP"
+                  ]
+                },
+                {
+                  "value": "follower_external",
+                  "label": "Follower-ExternalOutput",
+                  "signals": [
+                    "INP",
+                    "OUT"
+                  ]
+                },
+                {
+                  "value": "follower_dac_ch1_external",
+                  "label": "Follower-DAC_CH1-ExternalOutput",
+                  "signals": [
+                    "OUT"
+                  ]
+                },
+                {
+                  "value": "follower_dac_ch2_external",
+                  "label": "Follower-DAC_CH2-ExternalOutput",
+                  "signals": [
+                    "OUT"
+                  ]
+                }
+              ],
+              "role": "mode",
+              "templateInitial": "disable"
+            }
+          }
+        },
+        "Parameter": {
+          "label": "Parameter",
+          "parameters": {
+            "CommonModeVoltage": {
+              "label": "Common Mode Voltage",
+              "appliesWhen": {
+                "Mode": {
+                  "notIn": [
+                    "disable"
+                  ]
+                }
+              },
+              "type": "enum",
+              "options": [
+                {
+                  "value": "EXTERNAL",
+                  "label": "External"
+                },
+                {
+                  "value": "BUILDIN",
+                  "label": "Build-in"
+                }
+              ],
+              "templateInitial": "EXTERNAL"
+            },
+            "PgaGain": {
+              "label": "PGA Gain",
+              "type": "enum",
+              "options": [
+                {
+                  "value": "2",
+                  "label": "2 or -1"
+                },
+                {
+                  "value": "4",
+                  "label": "4 or -3"
+                },
+                {
+                  "value": "8",
+                  "label": "8 or -7"
+                },
+                {
+                  "value": "12",
+                  "label": "12 or -11"
+                },
+                {
+                  "value": "16",
+                  "label": "16 or -15"
+                },
+                {
+                  "value": "24",
+                  "label": "24 or -23"
+                },
+                {
+                  "value": "32",
+                  "label": "32 or -31"
+                }
+              ],
+              "templateInitial": "2"
+            },
+            "VoltageRefer": {
+              "label": "Voltage Reference",
+              "type": "enum",
+              "options": [
+                {
+                  "value": "VCC",
+                  "label": "VCC"
+                },
+                {
+                  "value": "VREFBUF",
+                  "label": "VREFBUF"
+                }
+              ],
+              "templateInitial": "VCC"
+            },
+            "VoltageBias": {
+              "label": "Voltage Bias",
+              "type": "enum",
+              "options": [
+                {
+                  "value": "DIV1",
+                  "label": "DIV1"
+                },
+                {
+                  "value": "DIV2",
+                  "label": "DIV2"
+                },
+                {
+                  "value": "DIV3",
+                  "label": "DIV3"
+                },
+                {
+                  "value": "DIV4",
+                  "label": "DIV4"
+                },
+                {
+                  "value": "DIV5",
+                  "label": "DIV5"
+                },
+                {
+                  "value": "DIV6",
+                  "label": "DIV6"
+                },
+                {
+                  "value": "DIV7",
+                  "label": "DIV7"
+                },
+                {
+                  "value": "DIV8",
+                  "label": "DIV8"
+                },
+                {
+                  "value": "DIV9",
+                  "label": "DIV9"
+                },
+                {
+                  "value": "DIV10",
+                  "label": "DIV10"
+                },
+                {
+                  "value": "DIV11",
+                  "label": "DIV11"
+                },
+                {
+                  "value": "DIV12",
+                  "label": "DIV12"
+                },
+                {
+                  "value": "DIV13",
+                  "label": "DIV13"
+                },
+                {
+                  "value": "DIV14",
+                  "label": "DIV14"
+                },
+                {
+                  "value": "DIV15",
+                  "label": "DIV15"
+                },
+                {
+                  "value": "DIV16",
+                  "label": "DIV16"
+                }
+              ],
+              "templateInitial": "DIV1"
+            }
+          }
+        },
+        "GPIO": {
+          "label": "GPIO",
+          "kind": "resource"
+        },
+        "NVIC": {
+          "label": "NVIC",
+          "kind": "resource"
+        },
+        "DMA": {
+          "label": "DMA",
+          "kind": "resource"
+        }
+      },
+      "hints": [
+        {
+          "scope": "OPA",
+          "text": "当前查询未覆盖这些字段的条件或范围。请按实际使用模式，核对包内参考手册、SDK 头文件和对应例程：Parameter.PgaGain visible condition is not static、Parameter.VoltageRefer visible condition is not static、Parameter.VoltageRefer option disabled condition is not static、Parameter.VoltageBias visible condition is not static",
+          "basis": [
+            "参考手册 OPA 章节",
+            "SDK OPA 头文件和例程"
+          ]
+        }
+      ]
+    }
+  }
+}

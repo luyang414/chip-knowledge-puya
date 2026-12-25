@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url'
 import { contentFingerprint } from '../build/lib/studio-assets.mjs'
 import { loadSeries } from '../build/series.mjs'
 import { seriesRequestFormat, seriesResultFormat } from './request.mjs'
-import { readCoverageConfirmation, registeredRequest, registeredSeriesRequest } from './registration.mjs'
+import { readCoverageConfirmation, registeredRequest, registeredSeriesRequest, verifySeriesParseRun } from './registration.mjs'
 import { verifySeriesCoverage } from './series-coverage.mjs'
 import { readSourceFile, sha256 } from './sources.mjs'
 
@@ -27,7 +27,8 @@ export function createReview({ request, result, candidate, requestDigest, result
   const chunks = new Map((data?.chunks ?? []).map(chunk => [chunk.chunk_id, chunk]))
   const refs = key => (data?.evidence?.facts?.[key] ?? []).map(ref => ({
     sourceId: ref.source_id, page: chunks.get(ref.chunk_id)?.page, path: ref.sdk_path,
-    line: ref.line, locator: ref.locator ?? ref.section_slug ?? ref.chunk_id, match: ref.match ?? ref.quote, boxes: ref.boxes
+    line: ref.line, locator: ref.locator ?? ref.section_slug ?? ref.chunk_id, namedLocator: ref.locator,
+    match: ref.match ?? ref.quote, boxes: ref.boxes
   }))
   const resourceEvidence = seriesScope ? { dma: refs('table:dma'), profile: refs('profile:Device') } : undefined
   const tableEvidence = {
@@ -73,7 +74,7 @@ export function createReview({ request, result, candidate, requestDigest, result
   if (candidate) {
     if (inventory?.evidence) {
       const hasLocation = entries => entries.some(ref => sources.some(source => source.id === ref.sourceId)
-        && Number.isInteger(ref.page) && ref.page > 0 && ref.locator)
+        && ((Number.isInteger(ref.page) && ref.page > 0 && ref.locator) || ref.namedLocator?.trim()))
       if (inventory.products.length && !hasLocation(tableEvidence.products)) issues.push('缺少芯片规格表依据')
       const allPins = [...inventory.pins, ...(inventory.pinouts ?? []).flatMap(pinout => pinout.pins)]
       if (allPins.length && !hasLocation(tableEvidence.pins)) issues.push('缺少引脚定义表依据')
@@ -109,6 +110,7 @@ export function createReview({ request, result, candidate, requestDigest, result
   }
   const payload = {
     target, task: taskDisplay, sources, requestDigest, resultDigest, candidate,
+    ...(request.preview === true && { preview: true }),
     ...(task?.basePackage && { basePackage: task.basePackage, boardEvidence: refs('board:' + instance + ':vcp') }),
     ...(seriesScope && { scope: { series: target.series, parts: request.parts.map(({ id }) => id),
       coverageBaselineDigest: request.coverageBaselineDigest, coveragePlanDigest: request.coveragePlanDigest,
@@ -138,6 +140,7 @@ export function verifyConfirmation(review, record) {
   const seriesScope = review.format === 'mcu-vendor-review/2'
   assert.equal(record?.format, seriesScope ? 'mcu-vendor-review-confirmation/2' : 'mcu-vendor-review-confirmation/1', '复核记录格式不符')
   assert.equal(record.reviewDigest, review.reviewDigest, '复核批次已变化，请重新复核当前候选数据')
+  assert.ok(review.payload.preview !== true, '预览批次无法生成维护者确认')
   assert.ok(review.payload.candidate && review.payload.issues.length === 0, '复核批次有待处理项')
   const { target: { series, part, package: packageName }, task: { id, instance } } = review.payload
   const sections = review.payload.inventory ? ['products', 'package-pins', 'peripheral'] : undefined
@@ -168,8 +171,12 @@ function openCandidate(runDir, selectedDir, request, requestDigest, resultDigest
   assert.equal(manifest.target.series, request.target.series, '候选包系列不符')
   const { id: part, package: packageName } = seriesScope ? request.parts[0] : { id: request.target.part, package: request.target.package }
   assert.match(part, /^[A-Za-z0-9_-]+$/u, '料号无效')
-  if (seriesScope) assert.deepEqual(manifest.target.parts, request.parts.map(({ id }) => id), '候选包料号与审核范围不一致')
-  else assert.ok(manifest.target.parts.includes(part), '候选包料号不匹配')
+  if (seriesScope) {
+    assert.deepEqual(manifest.target.parts, request.parts.map(({ id }) => id), '候选包料号与审核范围不一致')
+    const recordedSources = Object.fromEntries(manifest.sources.map(({ source_id, kind, version, sha256 }) => [source_id, [kind, version, sha256]]))
+    const expectedSources = Object.fromEntries(request.sources.map(({ id, kind, version, digest, sha256 }) => [id, [kind, version, digest ?? 'sha256:' + sha256]]))
+    assert.deepEqual(recordedSources, expectedSources, '候选包资料与解析请求不符')
+  } else assert.ok(manifest.target.parts.includes(part), '候选包料号不匹配')
   const declared = new Map(manifest.files.map(file => [file.path, file]))
   const read = path => {
     const bytes = readSourceFile(root, path)
@@ -234,6 +241,7 @@ export function reviewRun(runDir, skillDir, registration) {
   assert.deepEqual(result.target, request.target, '解析结果目标不符')
   assert.equal(result.requestDigest, requestDigest, '解析请求摘要不符')
   assert.ok(Array.isArray(result.issues), '解析结果缺少 issues')
+  if (seriesScope) verifySeriesParseRun(runDir, request, requestDigest, resultDigest)
   if (registration) {
     const { module, moduleRoot } = registration
     const current = seriesScope

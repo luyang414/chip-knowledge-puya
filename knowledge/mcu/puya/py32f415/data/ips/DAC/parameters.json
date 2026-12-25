@@ -1,0 +1,405 @@
+{
+  "ipType": "DAC",
+  "profiles": {
+    "6.0": {
+      "moduleOrder": [
+        "MODE",
+        "Parameter",
+        "GPIO",
+        "NVIC",
+        "DMA"
+      ],
+      "modules": {
+        "MODE": {
+          "label": "Mode",
+          "parameters": {
+            "Enable1": {
+              "label": "OUT1 Configuration",
+              "type": "boolean",
+              "templateInitial": false
+            },
+            "Enable2": {
+              "label": "OUT2 Configuration",
+              "type": "boolean",
+              "templateInitial": false
+            }
+          }
+        },
+        "Parameter": {
+          "label": "Parameter",
+          "parameters": {
+            "VrefSelect": {
+              "label": "Vref Source",
+              "type": "enum",
+              "options": [
+                {
+                  "value": "vcc",
+                  "label": "VCC"
+                },
+                {
+                  "value": "vrefbuf",
+                  "label": "VREFBUF"
+                }
+              ],
+              "templateInitial": "vcc"
+            }
+          },
+          "groups": {
+            "Out1Configuration": {
+              "label": "DAC Out1 Settings",
+              "parameters": {
+                "Trigger1": {
+                  "label": "Trigger",
+                  "type": "enum",
+                  "options": [
+                    {
+                      "value": "none",
+                      "label": "None"
+                    },
+                    {
+                      "value": "software",
+                      "label": "Software trigger"
+                    },
+                    {
+                      "value": "t8_trgo",
+                      "label": "Timer 8 Trigger Out event"
+                    },
+                    {
+                      "value": "t1_trgo",
+                      "label": "Timer 1 Trigger Out event"
+                    },
+                    {
+                      "value": "t1_trgo2",
+                      "label": "Timer 1 Trigger Out 2 event"
+                    },
+                    {
+                      "value": "t2_trgo",
+                      "label": "Timer 2 Trigger Out event"
+                    },
+                    {
+                      "value": "t8_trgo2",
+                      "label": "Timer 8 Trigger Out 2 event"
+                    },
+                    {
+                      "value": "exti_line9",
+                      "label": "EXTI Line 9"
+                    },
+                    {
+                      "value": "t3_trgo",
+                      "label": "Timer 3 Trigger Out event"
+                    },
+                    {
+                      "value": "comp1_out",
+                      "label": "COMP1 OUT event"
+                    },
+                    {
+                      "value": "comp2_out",
+                      "label": "COMP2 OUT event"
+                    },
+                    {
+                      "value": "comp3_out",
+                      "label": "COMP3 OUT event"
+                    }
+                  ],
+                  "templateInitial": "none"
+                },
+                "WaveGenerationMode1": {
+                  "label": "Wave generation mode",
+                  "type": "enum",
+                  "options": [
+                    {
+                      "value": "disable",
+                      "label": "Disable"
+                    },
+                    {
+                      "value": "triangle",
+                      "label": "Triangle wave generation"
+                    },
+                    {
+                      "value": "noise",
+                      "label": "Noise wave generation"
+                    }
+                  ],
+                  "templateInitial": "disable"
+                },
+                "MaximumTriangleAmplitude1": {
+                  "label": "Maximum Triangle Amplitude",
+                  "type": "enum",
+                  "options": [
+                    {
+                      "value": "triangle1",
+                      "label": "1"
+                    },
+                    {
+                      "value": "triangle3",
+                      "label": "3"
+                    },
+                    {
+                      "value": "triangle7",
+                      "label": "7"
+                    },
+                    {
+                      "value": "triangle15",
+                      "label": "15"
+                    },
+                    {
+                      "value": "triangle31",
+                      "label": "31"
+                    },
+                    {
+                      "value": "triangle63",
+                      "label": "63"
+                    },
+                    {
+                      "value": "triangle127",
+                      "label": "127"
+                    },
+                    {
+                      "value": "triangle255",
+                      "label": "255"
+                    },
+                    {
+                      "value": "triangle511",
+                      "label": "511"
+                    },
+                    {
+                      "value": "triangle1023",
+                      "label": "1023"
+                    }
+                  ],
+                  "templateInitial": "triangle1"
+                },
+                "NoiseAmplitude1": {
+                  "label": "Noise Amplitude",
+                  "type": "enum",
+                  "options": [
+                    {
+                      "value": "lfsr_bit0",
+                      "label": "Unmask DAC channel LFSR bit0"
+                    },
+                    {
+                      "value": "lfsr_bits1_0",
+                      "label": "Unmask DAC channel LFSR bits[1:0]"
+                    },
+                    {
+                      "value": "lfsr_bits2_0",
+                      "label": "Unmask DAC channel LFSR bits[2:0]"
+                    },
+                    {
+                      "value": "lfsr_bits3_0",
+                      "label": "Unmask DAC channel LFSR bits[3:0]"
+                    },
+                    {
+                      "value": "lfsr_bits4_0",
+                      "label": "Unmask DAC channel LFSR bits[4:0]"
+                    },
+                    {
+                      "value": "lfsr_bits5_0",
+                      "label": "Unmask DAC channel LFSR bits[5:0]"
+                    },
+                    {
+                      "value": "lfsr_bits6_0",
+                      "label": "Unmask DAC channel LFSR bits[6:0]"
+                    },
+                    {
+                      "value": "lfsr_bits7_0",
+                      "label": "Unmask DAC channel LFSR bits[7:0]"
+                    },
+                    {
+                      "value": "lfsr_bits8_0",
+                      "label": "Unmask DAC channel LFSR bits[8:0]"
+                    },
+                    {
+                      "value": "lfsr_bits9_0",
+                      "label": "Unmask DAC channel LFSR bits[9:0]"
+                    }
+                  ],
+                  "templateInitial": "lfsr_bit0"
+                }
+              }
+            },
+            "Out2Configuration": {
+              "label": "DAC Out2 Settings",
+              "parameters": {
+                "Trigger2": {
+                  "label": "Trigger",
+                  "type": "enum",
+                  "options": [
+                    {
+                      "value": "none",
+                      "label": "None"
+                    },
+                    {
+                      "value": "software",
+                      "label": "Software trigger"
+                    },
+                    {
+                      "value": "t8_trgo",
+                      "label": "Timer 8 Trigger Out event"
+                    },
+                    {
+                      "value": "t1_trgo",
+                      "label": "Timer 1 Trigger Out event"
+                    },
+                    {
+                      "value": "t1_trgo2",
+                      "label": "Timer 1 Trigger Out 2 event"
+                    },
+                    {
+                      "value": "t2_trgo",
+                      "label": "Timer 2 Trigger Out event"
+                    },
+                    {
+                      "value": "t8_trgo2",
+                      "label": "Timer 8 Trigger Out 2 event"
+                    },
+                    {
+                      "value": "exti_line9",
+                      "label": "EXTI Line 9"
+                    },
+                    {
+                      "value": "t3_trgo",
+                      "label": "Timer 3 Trigger Out event"
+                    },
+                    {
+                      "value": "comp1_out",
+                      "label": "COMP1 OUT event"
+                    },
+                    {
+                      "value": "comp2_out",
+                      "label": "COMP2 OUT event"
+                    },
+                    {
+                      "value": "comp3_out",
+                      "label": "COMP3 OUT event"
+                    }
+                  ],
+                  "templateInitial": "none"
+                },
+                "WaveGenerationMode2": {
+                  "label": "Wave generation mode",
+                  "type": "enum",
+                  "options": [
+                    {
+                      "value": "disable",
+                      "label": "Disable"
+                    },
+                    {
+                      "value": "triangle",
+                      "label": "Triangle wave generation"
+                    },
+                    {
+                      "value": "noise",
+                      "label": "Noise wave generation"
+                    }
+                  ],
+                  "templateInitial": "disable"
+                },
+                "MaximumTriangleAmplitude2": {
+                  "label": "Maximum Triangle Amplitude",
+                  "type": "enum",
+                  "options": [
+                    {
+                      "value": "triangle1",
+                      "label": "1"
+                    },
+                    {
+                      "value": "triangle3",
+                      "label": "3"
+                    },
+                    {
+                      "value": "triangle7",
+                      "label": "7"
+                    },
+                    {
+                      "value": "triangle15",
+                      "label": "15"
+                    },
+                    {
+                      "value": "triangle31",
+                      "label": "31"
+                    },
+                    {
+                      "value": "triangle63",
+                      "label": "63"
+                    },
+                    {
+                      "value": "triangle127",
+                      "label": "127"
+                    },
+                    {
+                      "value": "triangle255",
+                      "label": "255"
+                    }
+                  ],
+                  "templateInitial": "triangle1"
+                },
+                "NoiseAmplitude2": {
+                  "label": "Noise Amplitude",
+                  "type": "enum",
+                  "options": [
+                    {
+                      "value": "lfsr_bit0",
+                      "label": "Unmask DAC channel LFSR bit0"
+                    },
+                    {
+                      "value": "lfsr_bits1_0",
+                      "label": "Unmask DAC channel LFSR bits[1:0]"
+                    },
+                    {
+                      "value": "lfsr_bits2_0",
+                      "label": "Unmask DAC channel LFSR bits[2:0]"
+                    },
+                    {
+                      "value": "lfsr_bits3_0",
+                      "label": "Unmask DAC channel LFSR bits[3:0]"
+                    },
+                    {
+                      "value": "lfsr_bits4_0",
+                      "label": "Unmask DAC channel LFSR bits[4:0]"
+                    },
+                    {
+                      "value": "lfsr_bits5_0",
+                      "label": "Unmask DAC channel LFSR bits[5:0]"
+                    },
+                    {
+                      "value": "lfsr_bits6_0",
+                      "label": "Unmask DAC channel LFSR bits[6:0]"
+                    },
+                    {
+                      "value": "lfsr_bits7_0",
+                      "label": "Unmask DAC channel LFSR bits[7:0]"
+                    }
+                  ],
+                  "templateInitial": "lfsr_bit0"
+                }
+              }
+            }
+          }
+        },
+        "GPIO": {
+          "label": "GPIO",
+          "kind": "resource"
+        },
+        "NVIC": {
+          "label": "NVIC",
+          "kind": "resource"
+        },
+        "DMA": {
+          "label": "DMA",
+          "kind": "resource"
+        }
+      },
+      "hints": [
+        {
+          "scope": "DAC",
+          "text": "当前查询未覆盖这些字段的条件或范围。请按实际使用模式，核对包内参考手册、SDK 头文件和对应例程：Parameter.VrefSelect visible condition is not static、Parameter.VrefSelect option disabled condition is not static、Parameter.Out1Configuration visible condition is not static、Parameter.Out1Configuration.WaveGenerationMode1 visible condition is not static、Parameter.Out1Configuration.MaximumTriangleAmplitude1 visible condition is not static、Parameter.Out1Configuration.NoiseAmplitude1 visible condition is not static、Parameter.Out2Configuration visible condition is not static、Parameter.Out2Configuration.WaveGenerationMode2 visible condition is not static、Parameter.Out2Configuration.MaximumTriangleAmplitude2 visible condition is not static、Parameter.Out2Configuration.NoiseAmplitude2 visible condition is not static",
+          "basis": [
+            "参考手册 DAC 章节",
+            "SDK DAC 头文件和例程"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -189,6 +189,7 @@ function overview(payload) {
         candidate
           ? h('div', { class: 'candidate' }, h('code', {}, candidate.skillId), h('span', { class: 'tag' }, candidate.version))
           : h('p', { class: 'muted' }, '转换未完成'),
+        payload.preview ? h('p', { class: 'muted' }, '本地预览 · 等待维护者确认覆盖基准') : undefined,
         task.purpose ? h('p', { class: 'muted' }, task.purpose) : undefined,
         payload.scope ? undefined : h('h3', {}, 'SDK 依据'),
         payload.scope ? undefined : h('div', { class: 'sdk-list' },
@@ -422,8 +423,9 @@ function decision(payload) {
   })
   const recordText = state.record?.reviewDigest === state.review.reviewDigest ? JSON.stringify(state.record, null, 2) : ''
   const recordBox = h('textarea', { readonly: true, rows: 10, value: recordText })
-  const canConfirm = Boolean(payload.candidate && payload.issues.length === 0
-    && (payload.inventory?.pins?.length || payload.pins.length) && (payload.clock.model?.nodes.length || payload.clock.path?.length))
+  const canConfirm = Boolean(!payload.preview && payload.candidate && payload.issues.length === 0
+    && (payload.inventory?.pins?.length || payload.inventory?.pinouts?.some(pinout => pinout.pins.length) || payload.pins.length)
+    && (payload.clock.model?.nodes.length || payload.clock.path?.length))
   const scope = payload.scope ?? {
     series: payload.target.series, part: payload.target.part, package: payload.target.package,
     taskId: payload.task.id, instance: payload.task.instance,

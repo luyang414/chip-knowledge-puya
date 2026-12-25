@@ -1,0 +1,320 @@
+{
+  "ipType": "LPTIM",
+  "profiles": {
+    "4.0/LPTIM": {
+      "moduleOrder": [
+        "MODE",
+        "Parameter",
+        "GPIO",
+        "NVIC",
+        "DMA"
+      ],
+      "modules": {
+        "MODE": {
+          "label": "Mode",
+          "parameters": {
+            "LPTIMMode": {
+              "label": "LPTIM Mode",
+              "type": "enum",
+              "options": [
+                {
+                  "value": "disable",
+                  "label": "Disable"
+                },
+                {
+                  "value": "Internal",
+                  "label": "Counts internal Clock events"
+                },
+                {
+                  "value": "IN1_IN2",
+                  "label": "Encoder mode from IN1 IN2",
+                  "signals": [
+                    "IN1",
+                    "IN2"
+                  ]
+                },
+                {
+                  "value": "COMP1_IN2",
+                  "label": "Encoder mode from COMP1 and IN2",
+                  "signals": [
+                    "IN2"
+                  ]
+                },
+                {
+                  "value": "IN1_COMP2",
+                  "label": "Encoder mode from IN1 and COMP2",
+                  "signals": [
+                    "IN1"
+                  ]
+                },
+                {
+                  "value": "COMP1_COMP2",
+                  "label": "Encoder mode from COMP1 and COMP2"
+                }
+              ],
+              "role": "mode",
+              "templateInitial": "disable"
+            },
+            "Waveform": {
+              "label": "Waveform Generation",
+              "appliesWhen": {
+                "LPTIMMode": {
+                  "notIn": [
+                    "disable"
+                  ]
+                }
+              },
+              "type": "boolean",
+              "templateInitial": false,
+              "role": "signal-source",
+              "signals": [
+                "OUT"
+              ]
+            }
+          }
+        },
+        "Parameter": {
+          "label": "Parameter",
+          "parameters": {},
+          "groups": {
+            "Clock": {
+              "label": "Clock",
+              "parameters": {
+                "ClockPrescaler": {
+                  "label": "Clock Prescaler",
+                  "appliesWhen": {
+                    "LPTIMMode": {
+                      "in": [
+                        "Internal",
+                        "Standalone_External",
+                        "Standalone_External_COMP1"
+                      ]
+                    }
+                  },
+                  "type": "enum",
+                  "options": [
+                    {
+                      "value": "1",
+                      "label": "1"
+                    },
+                    {
+                      "value": "2",
+                      "label": "2"
+                    },
+                    {
+                      "value": "4",
+                      "label": "4"
+                    },
+                    {
+                      "value": "8",
+                      "label": "8"
+                    },
+                    {
+                      "value": "16",
+                      "label": "16"
+                    },
+                    {
+                      "value": "32",
+                      "label": "32"
+                    },
+                    {
+                      "value": "64",
+                      "label": "64"
+                    },
+                    {
+                      "value": "128",
+                      "label": "128"
+                    }
+                  ],
+                  "templateInitial": "1"
+                },
+                "ClockPolarity": {
+                  "label": "ULP Clock Polarity",
+                  "type": "enum",
+                  "options": [
+                    {
+                      "value": "Rising",
+                      "label": "Rising"
+                    },
+                    {
+                      "value": "Falling",
+                      "label": "Falling"
+                    },
+                    {
+                      "value": "Rising_Falling",
+                      "label": "Rising_Falling"
+                    }
+                  ],
+                  "templateInitial": "Rising"
+                },
+                "ClockSampleTime": {
+                  "label": "ULP Clock Sample Time",
+                  "type": "enum",
+                  "options": [
+                    {
+                      "value": "0",
+                      "label": "Direct Transitions"
+                    },
+                    {
+                      "value": "2",
+                      "label": "2 Transitions"
+                    },
+                    {
+                      "value": "4",
+                      "label": "4 Transitions"
+                    },
+                    {
+                      "value": "8",
+                      "label": "8 Transitions"
+                    }
+                  ],
+                  "templateInitial": "0"
+                }
+              }
+            },
+            "Preload": {
+              "label": "Preload",
+              "parameters": {
+                "UpdateMode": {
+                  "label": "Update Mode",
+                  "type": "enum",
+                  "options": [
+                    {
+                      "value": "Immediate",
+                      "label": "Update Immediate"
+                    },
+                    {
+                      "value": "EndOfPeriod",
+                      "label": "Update End Of Period"
+                    }
+                  ],
+                  "templateInitial": "Immediate"
+                }
+              }
+            },
+            "Trigger": {
+              "label": "Trigger",
+              "parameters": {
+                "TriggerSource": {
+                  "label": "Trigger Source",
+                  "type": "enum",
+                  "options": [
+                    {
+                      "value": "Software",
+                      "label": "Software Trigger"
+                    },
+                    {
+                      "value": "GPIO",
+                      "label": "ETR GPIO",
+                      "signals": [
+                        "ETR"
+                      ]
+                    },
+                    {
+                      "value": "COMP1_OUT",
+                      "label": "COMP1 OUT"
+                    },
+                    {
+                      "value": "COMP2_OUT",
+                      "label": "COMP2 OUT"
+                    },
+                    {
+                      "value": "COMP3_OUT",
+                      "label": "COMP3 OUT"
+                    }
+                  ],
+                  "role": "signal-add",
+                  "templateInitial": "Software"
+                },
+                "ActiveEdge": {
+                  "label": "Active Edge",
+                  "appliesWhen": {
+                    "TriggerSource": {
+                      "notIn": [
+                        "Software"
+                      ]
+                    }
+                  },
+                  "type": "enum",
+                  "options": [
+                    {
+                      "value": "Rising",
+                      "label": "Rising"
+                    },
+                    {
+                      "value": "Falling",
+                      "label": "Falling"
+                    }
+                  ],
+                  "templateInitial": "Rising"
+                },
+                "SampleTime": {
+                  "label": "Sample Time",
+                  "appliesWhen": {
+                    "TriggerSource": {
+                      "notIn": [
+                        "Software"
+                      ]
+                    }
+                  },
+                  "type": "enum",
+                  "options": [
+                    {
+                      "value": "0",
+                      "label": "Direct Transitions"
+                    },
+                    {
+                      "value": "2",
+                      "label": "2 Transitions"
+                    },
+                    {
+                      "value": "4",
+                      "label": "4 Transitions"
+                    },
+                    {
+                      "value": "8",
+                      "label": "8 Transitions"
+                    }
+                  ],
+                  "templateInitial": "0"
+                }
+              }
+            },
+            "Output": {
+              "label": "Output",
+              "parameters": {
+                "OutputPolarity": {
+                  "label": "Output Polarity",
+                  "type": "enum",
+                  "options": [
+                    {
+                      "value": "High",
+                      "label": "High"
+                    },
+                    {
+                      "value": "Low",
+                      "label": "Low"
+                    }
+                  ],
+                  "templateInitial": "High"
+                }
+              }
+            }
+          }
+        },
+        "GPIO": {
+          "label": "GPIO",
+          "kind": "resource"
+        },
+        "NVIC": {
+          "label": "NVIC",
+          "kind": "resource"
+        },
+        "DMA": {
+          "label": "DMA",
+          "kind": "resource"
+        }
+      }
+    }
+  }
+}

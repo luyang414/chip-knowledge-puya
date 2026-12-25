@@ -1,0 +1,77 @@
+{
+  "ipType": "BKP",
+  "profiles": {
+    "1.0/BKP": {
+      "moduleOrder": [
+        "MODE",
+        "Parameter",
+        "GPIO",
+        "NVIC",
+        "DMA"
+      ],
+      "modules": {
+        "MODE": {
+          "label": "Mode",
+          "parameters": {
+            "Activated": {
+              "label": "Activated",
+              "type": "boolean",
+              "templateInitial": false
+            },
+            "TamperEnable": {
+              "label": "Tamper Detection",
+              "type": "boolean",
+              "templateInitial": false,
+              "role": "signal-source",
+              "signals": [
+                "TAMPER"
+              ]
+            }
+          }
+        },
+        "Parameter": {
+          "label": "Parameter",
+          "parameters": {
+            "TamperTrigger": {
+              "label": "Tamper Trigger",
+              "type": "enum",
+              "options": [
+                {
+                  "value": "low",
+                  "label": "Low level"
+                },
+                {
+                  "value": "high",
+                  "label": "High level"
+                }
+              ],
+              "templateInitial": "low"
+            }
+          }
+        },
+        "GPIO": {
+          "label": "GPIO",
+          "kind": "resource"
+        },
+        "NVIC": {
+          "label": "NVIC",
+          "kind": "resource"
+        },
+        "DMA": {
+          "label": "DMA",
+          "kind": "resource"
+        }
+      },
+      "hints": [
+        {
+          "scope": "BKP",
+          "text": "当前查询未覆盖这些字段的条件或范围。请按实际使用模式，核对包内参考手册、SDK 头文件和对应例程：MODE.TamperEnable visible condition is not static、Parameter.TamperTrigger visible condition is not static",
+          "basis": [
+            "参考手册 BKP 章节",
+            "SDK BKP 头文件和例程"
+          ]
+        }
+      ]
+    }
+  }
+}

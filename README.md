@@ -15,27 +15,34 @@
 
 ## 快速开始
 
-需要 Node.js、pnpm，以及对应系列的已整理资料根和 V3 模板源码根。原始 PDF、SDK 和受限模板源码放在 Git 忽略目录或外部目录。
+需要 Node.js ≥ 20、pnpm、系列原厂资料、Python 3、PyMuPDF `1.28.0` 和 `openpyxl`。原厂手册和 SDK 放在 Git 忽略目录或外部目录。本仓单仓完成解析和知识库构建，不需要其他仓库；先运行环境预检：
 
 ```powershell
 pnpm install --frozen-lockfile
+pnpm knowledge:doctor
 
-$sources = '<PY32F072E 已整理资料目录>'
-$template = '<V3 模板源码根目录>'
-
-pnpm knowledge:build --series mcu/puya/py32f072e --sources-root $sources --template-root $template
+$raw = '<PY32F072E 原厂资料目录>'
+$sources = 'build/sources/py32f072e'
+pnpm knowledge:prepare --series mcu/puya/py32f072e --sources-root $raw --out $sources
+pnpm knowledge:build --series mcu/puya/py32f072e --sources-root $sources
 pnpm knowledge:verify --series mcu/puya/py32f072e
 pnpm knowledge:test --series mcu/puya/py32f072e
 pnpm generator:test
 ```
 
-构建结果位于 `build/knowledge-skills/<skill_id>/`。生成 Studio 发布目录：
+构建结果位于 `build/knowledge-skills/<skill_id>/`。按 [F415 制作说明](knowledge/mcu/puya/py32f415/README.md) 也构建 F415 常规包，备齐模板 `supports[]` 中各系列的构建结果后生成 Studio 发布目录。
 
 ```powershell
 pnpm assets:pack
 ```
 
 默认输出到 `build/release/<vendor>-studio-assets/`。
+
+## 独立仓库边界
+
+本仓独立完成原厂资料准备、解析、知识库生成、校验、复核和打包发布，不读取其他仓库的代码或产物。运行输入只包括本仓源码、通过 `--sources-root`（或 `RAW_ROOT`）传入的原厂资料目录，以及 Node.js/pnpm/Python 3/PyMuPDF/openpyxl 工具链。
+
+V3 模板仓仅用于 `export*.cjs` 和 `compare-v3.cjs` 的可选交叉验证，不在 `knowledge:prepare`、`knowledge:build`、`knowledge:verify`、`knowledge:test`、`assets:pack` 的默认链路中。
 
 ## 仓库结构
 
@@ -54,6 +61,7 @@ pnpm assets:pack
 - [打包与产物](docs/packaging.md)：构建、打包目录约定和打包前检查
 - [发布到远程](docs/publishing.md)：GitHub、GitCode、Gitee Release 发布和目录提交
 - [建仓快照来源](docs/template-source.md)：通用厂商仓快照版本、来源提交和清单摘要
+- [单仓独立化计划](docs/plans/2026-12-25-repo-independence.md)：独立运行边界、命令入口和验收清单
 
 ## 发布
 

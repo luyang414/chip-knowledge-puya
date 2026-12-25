@@ -1,0 +1,38 @@
+{
+  "format": "mcu-vendor-sources/1",
+  "vendor": "puya",
+  "series": "PY32F415",
+  "distribution": "local_only",
+  "sources": [
+    {
+      "id": "PY32F415-datasheet-v0.2pre",
+      "kind": "datasheet",
+      "version": "V0.2pre",
+      "path": "datasheet/PY32F415_H系列数据手册_V0.2pre.docx",
+      "sha256": "2837afef54edabd1c9196018d57c3193bb73869afd040401f8995d7f26589063"
+    },
+    {
+      "id": "PY32F415-datasheet-summary-v0.2pre",
+      "kind": "datasheet-summary",
+      "version": "V0.2pre",
+      "path": "datasheet/PY32F415_H系列数据手册_V0.2pre.xlsx",
+      "sha256": "c514f898077010655ac176e7963d68125ffa31cddfc27525245efc61a5dad87c"
+    },
+    {
+      "id": "PY32F415-reference-v0.5",
+      "kind": "reference",
+      "version": "V0.5",
+      "path": "reference/PCD101V1_参考手册_v0.5.docx",
+      "sha256": "8b74913ab15b828f7633a7984e7d846318dd0c59e998ba9ac7f027073be830f0"
+    },
+    {
+      "id": "PY32F415-sdk-v0.5.1",
+      "kind": "sdk",
+      "version": "0.5.1",
+      "path": "sdk/PY32F415_Firmware_V0.5.1",
+      "tree": true,
+      "digest": "sha256-tree:6e419e24575a8c033c545034fb0090e8392eeca62574c14ce8c0398bc62c86ad"
+    }
+  ],
+  "retrievalSha256": "4fe19fac984f6d13f4a5c9c2b4a6806e9d137f2de9ff11732f8f0d68629aca38"
+}

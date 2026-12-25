@@ -37,14 +37,15 @@ function listPacks(directory, format) {
 }
 
 function devicePacks(sdkRoot) {
-  const packs = []
-  for (const entry of listPacks(path.join(sdkRoot, 'Packs', 'MDK'), '.pack')) {
-    packs.push({ id: entry.id, version: entry.version })
+  const packs = new Map()
+  for (const directory of ['Packs', 'Pack']) {
+    for (const [toolchain, extension] of [['MDK', '.pack'], ['IAR', '.zip']]) {
+      for (const { id, version } of listPacks(path.join(sdkRoot, directory, toolchain), extension)) {
+        packs.set(`${id}@${version}`, { id, version })
+      }
+    }
   }
-  for (const entry of listPacks(path.join(sdkRoot, 'Packs', 'IAR'), '.zip')) {
-    packs.push({ id: entry.id, version: entry.version })
-  }
-  return packs
+  return [...packs.values()]
 }
 
 function buildSourceContents({ manifest, sourcesRoot, series, profile }) {

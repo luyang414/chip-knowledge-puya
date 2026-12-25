@@ -1,7 +1,7 @@
 const assert = require('node:assert/strict')
 const path = require('node:path')
 const { isDeepStrictEqual } = require('node:util')
-const { flattenParameterModules, resourceModules } = require('../../../../../tools/lib/parameter-modules.cjs')
+const { flattenParameterModules, resourceModules, integer, setOverride } = require('../../../../../tools/lib/parameter-modules.cjs')
 
 // A null source means only the bus clock at the RCC gate is modeled.
 const clocks = {
@@ -33,16 +33,6 @@ const peripheralBusSources = Object.fromEntries(Object.entries(clocks)
 
 const modes = { PVD: 'Source', CTC: 'ClockSource', I2S: 'Mode', LCD: 'DutySelection' }
 
-function setOverride(object, keys, value) {
-  const [key, ...rest] = keys
-  assert.ok(Object.hasOwn(object, key), 'Unknown V3 override segment: ' + key)
-  const updated = { ...object }
-  if (rest.length) updated[key] = setOverride(object[key], rest, value)
-  else if (value === '$DEL') delete updated[key]
-  else updated[key] = value
-  return updated
-}
-
 function condition(expression, expected) {
   if (expression === undefined || expression === expected) return {}
   if (typeof expression !== 'string') return null
@@ -59,12 +49,6 @@ function condition(expression, expected) {
     return { InputPlus: { notIn: ['disable'] }, InputMinus: { notIn: ['disable'] } }
   }
   return null
-}
-
-function integer(value) {
-  if (!['number', 'string'].includes(typeof value) || !/^(?:-?\d+|0x[\da-f]+)$/i.test(String(value))) return undefined
-  const parsed = Number(value)
-  return Number.isSafeInteger(parsed) ? parsed : undefined
 }
 
 function exportField(field, source, appliesWhen, modeField) {

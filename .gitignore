@@ -1,4 +1,6 @@
 /build/
+/.openidea/
+/.idea/
 /inputs/raw/
 /.venv/
 /node_modules/

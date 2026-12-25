@@ -1,6 +1,6 @@
 {
   "templateId": "puya",
-  "version": "0.2.11",
+  "version": "0.2.12",
   "vendor": "puya",
   "templateKind": "starter",
   "title": "普冉 MCU 工程模板",
@@ -203,6 +203,15 @@
       "library": "LL",
       "toolchain": "IAR",
       "sdkVersion": "1.1.2"
+    },
+    {
+      "series": "PY32F415",
+      "part": "PY32F415C1BTH",
+      "packageName": "LQFP48",
+      "library": "HAL",
+      "toolchain": "MDK-ARM",
+      "sdkVersion": "0.5.1",
+      "devicePack": "Puya.PY32F4xx_DFP.1.0.13"
     }
   ],
   "skill": {

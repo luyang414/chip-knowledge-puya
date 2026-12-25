@@ -1,0 +1,31 @@
+{
+  "format": "mcu-vendor-sources/1",
+  "vendor": "puya",
+  "series": "PY32F072E",
+  "distribution": "distributable",
+  "sources": [
+    {
+      "id": "PY32F072E-datasheet-v1.2",
+      "kind": "datasheet",
+      "version": "1.2",
+      "path": "datasheet/PY32F072-E系列数据手册_V1.2.pdf",
+      "sha256": "650a984685ccf1394bbb90aab1b61f35ea40a38c4b729fa7ba69279d9e0f8595"
+    },
+    {
+      "id": "PY32F072E-reference-v0.2",
+      "kind": "reference",
+      "version": "0.2",
+      "path": "reference/PY32F072E系列参考手册_V0.2.pdf",
+      "sha256": "ea0a4ad00acee5ee1aff68045a190dfa55237998d497dd17882d0bc4c9d192be"
+    },
+    {
+      "id": "PY32F072E-sdk-v1.1.2",
+      "kind": "sdk",
+      "version": "1.1.2",
+      "path": "sdk/PY32F072E_Firmware_V1.1.2",
+      "tree": true,
+      "digest": "sha256-tree:ea0db4a8855d3b3466769f914be1ed39b0781021ebfe2151c875d38e0f929c97"
+    }
+  ],
+  "retrievalSha256": "08628393e9063fb870c3abf9b62a001bd6865cfc72cbd9274c0bd8d61ff415b3"
+}

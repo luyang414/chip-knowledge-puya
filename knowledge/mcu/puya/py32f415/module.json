@@ -1,0 +1,75 @@
+{
+  "series": "PY32F415",
+  "domain": "mcu",
+  "vendor": "puya",
+  "subject": "py32f415",
+  "parts": [
+    {
+      "id": "PY32F415C1BTH",
+      "package": "LQFP48",
+      "pinCount": 48
+    }
+  ],
+  "skill": {
+    "skill_id": "kb-mcu-puya-py32f415",
+    "version": "0.1.0",
+    "title": "普冉 PY32F415 知识包",
+    "capabilities": [
+      "adc",
+      "bkp",
+      "comp",
+      "crc",
+      "dac",
+      "i2c",
+      "iwdg",
+      "lptim",
+      "opa",
+      "pwr",
+      "spi",
+      "tim",
+      "uart",
+      "vrefbuf",
+      "wwdg"
+    ],
+    "query_binding": {
+      "format": "vendor-query-binding/1",
+      "request": [
+        "packageId",
+        "packageVersion",
+        "device",
+        "package"
+      ],
+      "response": [
+        "packageId",
+        "packageVersion",
+        "device",
+        "package"
+      ]
+    },
+    "license": "Vendor terms apply to the original files.",
+    "distribution": "local_only"
+  },
+  "build": {
+    "entry": "scripts/build-candidate.mjs"
+  },
+  "inputs": {
+    "rawRoot": "env:RAW_ROOT"
+  },
+  "seriesBuild": {
+    "skill": {
+      "capabilities": []
+    },
+    "inputs": {
+      "rawRoot": "env:RAW_ROOT",
+      "sourceIds": [
+        "PY32F415-datasheet-v0.2pre",
+        "PY32F415-datasheet-summary-v0.2pre",
+        "PY32F415-reference-v0.5",
+        "PY32F415-sdk-v0.5.1"
+      ]
+    },
+    "production": {
+      "seriesParseEntry": "scripts/parse-series.mjs"
+    }
+  }
+}

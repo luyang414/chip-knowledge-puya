@@ -6,7 +6,7 @@ function exportPins(source, target) {
     number: num,
     ...(port && { port, pin }),
     ...(af && {
-      functions: af.map(({ name: signal, value, share_group: shareGroup, des: description, ...rest }) => {
+      functions: af.map(({ name: signal, value, share_group: shareGroup, des: description, evidence, ...rest }) => {
         assert.deepEqual(rest, {}, 'Unsupported pin function fields for ' + signal)
         const afNumber = /^GPIO_AF(\d+)_/.exec(value)
         return {
@@ -21,6 +21,22 @@ function exportPins(source, target) {
   assert.deepEqual(pins.map(({ number }) => number).sort((a, b) => a - b),
     Array.from({ length: target.pinCount }, (_, index) => index + 1))
   return { package: target.name, pins }
+}
+
+function deviceFiles({ info, series, pins, nvic, dma, instances }) {
+  const device = info.name
+  const base = 'devices/' + device + '/'
+  return {
+    [base + 'info.json']: {
+      device, series, vendor: info.manufacturerShortName, package: info.packageName, core: info.frameWork,
+      flash: info.flashSize, ram: info.ramSize, io: info.io, maxFrequency: info.maxFreq,
+      supportedLibraries: info.firmware.split(',').map(value => value.trim())
+    },
+    [base + 'pins.json']: pins,
+    [base + 'nvic.json']: nvic,
+    [base + 'dma.json']: dma,
+    [base + 'ips.json']: { instances }
+  }
 }
 
 function exportDma(source, names, vectors) {
@@ -45,4 +61,4 @@ function exportDma(source, names, vectors) {
   return { channels, requests }
 }
 
-module.exports = { exportPins, exportDma }
+module.exports = { exportPins, exportDma, deviceFiles }

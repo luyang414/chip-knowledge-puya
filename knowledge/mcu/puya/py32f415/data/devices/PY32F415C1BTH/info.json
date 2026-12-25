@@ -1,0 +1,14 @@
+{
+  "device": "PY32F415C1BTH",
+  "series": "PY32F415",
+  "vendor": "Puya",
+  "package": "LQFP48",
+  "core": "cortex-m4",
+  "flash": "128",
+  "ram": "24",
+  "io": "46",
+  "maxFrequency": "128",
+  "supportedLibraries": [
+    "HAL"
+  ]
+}

@@ -48,6 +48,9 @@ const skillManifest = JSON.parse(readFileSync(join(skillDir, 'manifest.json'), '
 if (skillManifest.skill_id !== skillId || skillManifest.version !== version || skillManifest.package_id !== dataManifest.id) {
   throw new Error(`built knowledge pack must match ${skillId}@${version} (${dataManifest.id})`)
 }
+if (JSON.stringify([...skillManifest.capabilities].sort()) !== JSON.stringify([...moduleJson.skill.capabilities].sort())) {
+  throw new Error('候选包覆盖范围与常规构建不符。系列基础包请使用 tools/build/pack-release.mjs --scope series')
+}
 const sourcesManifestPath = join(skillDir, 'references', 'sources', 'manifest.json')
 const sourcesManifest = JSON.parse(readFileSync(sourcesManifestPath, 'utf8'))
 if (sourcesManifest.contents === undefined) throw new Error('built knowledge pack has no references/sources/manifest.json contents')

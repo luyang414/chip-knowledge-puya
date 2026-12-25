@@ -1,0 +1,57 @@
+{
+  "format": "mcu-template-pack-sample/1",
+  "id": "puya.py32f415",
+  "version": "0.1.0",
+  "vendor": "Puya",
+  "series": "PY32F415",
+  "devices": [
+    "PY32F415C1BTH"
+  ],
+  "coveredIpTypes": [
+    "PWR",
+    "IWDG",
+    "WWDG",
+    "I2C",
+    "SPI",
+    "UART",
+    "TIM",
+    "LPTIM",
+    "BKP",
+    "VREFBUF",
+    "ADC",
+    "COMP",
+    "DAC",
+    "OPA",
+    "CRC"
+  ],
+  "clock": "clock.json",
+  "projectProfile": "project/profile.json",
+  "projectProfiles": [
+    "project/profiles/PY32F415.json"
+  ],
+  "coverage": "coverage.json",
+  "ipGuides": {
+    "PWR": "ips/PWR/README.md",
+    "IWDG": "ips/IWDG/README.md",
+    "WWDG": "ips/WWDG/README.md",
+    "I2C": "ips/I2C/README.md",
+    "SPI": "ips/SPI/README.md",
+    "UART": "ips/UART/README.md",
+    "TIM": "ips/TIM/README.md",
+    "LPTIM": "ips/LPTIM/README.md",
+    "BKP": "ips/BKP/README.md",
+    "VREFBUF": "ips/VREFBUF/README.md",
+    "ADC": "ips/ADC/README.md",
+    "COMP": "ips/COMP/README.md",
+    "DAC": "ips/DAC/README.md",
+    "OPA": "ips/OPA/README.md",
+    "CRC": "ips/CRC/README.md"
+  },
+  "notice": "NOTICE.md",
+  "codeReference": {
+    "sdkVersion": "0.5.1",
+    "api": "HAL",
+    "device": "PY32F415C1BTH",
+    "example": "UART_HyperTerminal_IT"
+  }
+}

@@ -6,12 +6,6 @@ const path = require('node:path')
 const readJson = (file) => JSON.parse(fs.readFileSync(file, 'utf8'))
 const sha256 = (file) => createHash('sha256').update(fs.readFileSync(file)).digest('hex')
 
-// 模块根：knowledge/<domain>/<vendor>/<subject>
-const moduleRoot = path.join(__dirname, '..')
-const { skill } = require('../module.json')
-const { buildSourceContents } = require(path.join(moduleRoot, '../../../../tools/build/lib/source-contents.cjs'))
-const { bundleQuery } = require(path.join(moduleRoot, '../../../../tools/query/bundle.cjs'))
-
 function finalizeKnowledgeManifest(root) {
   const manifestPath = path.join(root, 'manifest.json')
   const manifest = readJson(manifestPath)
@@ -38,7 +32,7 @@ function finalizeKnowledgeManifest(root) {
   fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + '\n')
 }
 
-function copySources(prepared, target, knowledge, profile) {
+function copySources(prepared, target, knowledge, profile, skill) {
   const sourceManifest = readJson(path.join(prepared, 'manifest.json'))
   const { series, sources, retrieval } = sourceManifest
   const { distribution, license } = skill
@@ -82,8 +76,14 @@ function copySources(prepared, target, knowledge, profile) {
   fs.writeFileSync(path.join(target, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n')
 }
 
-const [parent, preparedArg, nameArg, dataArg] = process.argv.slice(2)
-assert.ok(parent, 'Usage: node scripts/bundle-skill.cjs <output-parent> [prepared-sources-root] [output-name] [staged-data-root]')
+const [parent, preparedArg, nameArg, dataArg, moduleRootArg] = process.argv.slice(2)
+assert.ok(parent && moduleRootArg,
+  'Usage: node tools/build/lib/bundle-skill.cjs <output-parent> <prepared-sources-root> [output-name] [staged-data-root] <series-module-root>')
+const moduleRoot = path.resolve(moduleRootArg)
+const repoRoot = path.resolve(moduleRoot, '..', '..', '..', '..')
+const { buildSourceContents } = require(path.join(repoRoot, 'tools/build/lib/source-contents.cjs'))
+const { bundleQuery } = require(path.join(repoRoot, 'tools/query/bundle.cjs'))
+const { skill } = require(path.join(moduleRoot, 'module.json'))
 
 const dataRoot = dataArg ? path.resolve(dataArg) : path.join(moduleRoot, 'data')
 const prepared = preparedArg
@@ -103,7 +103,7 @@ try {
   fs.cpSync(dataRoot, bundledKnowledge, { recursive: true })
   const knowledge = readJson(path.join(dataRoot, 'manifest.json'))
   const profile = readJson(path.join(dataRoot, 'project', 'profiles', knowledge.series + '.json'))
-  copySources(prepared, path.join(staging, 'references', 'sources'), knowledge, profile)
+  copySources(prepared, path.join(staging, 'references', 'sources'), knowledge, profile, skill)
   finalizeKnowledgeManifest(bundledKnowledge)
   fs.renameSync(staging, output)
   console.log(output)

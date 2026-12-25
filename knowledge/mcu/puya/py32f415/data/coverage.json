@@ -1,0 +1,159 @@
+{
+  "format": "mcu-coverage-sample/1",
+  "series": "PY32F415",
+  "items": [
+    {
+      "ipType": "UART",
+      "status": "partial",
+      "parts": ["PY32F415C1BTH"],
+      "scope": "UART1–3 modes, baud rate, framing, TX/RX modes, package pins, NVIC, DMA and RCC gate/path",
+      "gaps": [
+        "Mode-dependent field conditions are not fully modeled; check the reference manual and py32f415_hal_uart.h",
+        "No baud-rate calculation or behavioral/board validation is included"
+      ]
+    },
+    {
+      "ipType": "ADC",
+      "status": "partial",
+      "parts": ["PY32F415C1BTH"],
+      "scope": "ADC1/2 regular and injected ranks, sampling times, oversampling, three analog watchdogs, package and internal channels, NVIC, DMA and ADC clock path",
+      "gaps": [
+        "Internal channel availability depends on runtime template conditions that are not modeled",
+        "No conversion-time calculation, calibration check or board accuracy record is included"
+      ]
+    },
+    {
+      "ipType": "SPI",
+      "status": "partial",
+      "parts": ["PY32F415C1BTH"],
+      "scope": "SPI1/2 modes, NSS, framing, CPOL/CPHA, prescaler, CRC switch, package pins, NVIC, DMA and RCC gate/path",
+      "gaps": [
+        "NSSMode and CRC polynomial conditions/ranges are not fully modeled",
+        "No timing or slave-mode validation is included"
+      ]
+    },
+    {
+      "ipType": "I2C",
+      "status": "partial",
+      "parts": ["PY32F415C1BTH"],
+      "scope": "I2C1 modes, Standard/Fast/Fast Plus speed, addressing, dual/triple address, analog filter and digital noise filter fields, pins, NVIC, DMA and RCC gate/path",
+      "gaps": [
+        "TypeAcknowledge and other mode-dependent conditions are not modeled",
+        "No bus timing, interrupt/DMA flow or board pull-up validation is included"
+      ]
+    },
+    {
+      "ipType": "TIM",
+      "status": "partial",
+      "parts": ["PY32F415C1BTH"],
+      "scope": "TIM1/8 advanced, TIM2/3 general and TIM6/7 basic profiles: time base, channels, break/dead-time, trigger, encoder, PWM input, Hall sensor; NVIC, DMA and TIM clock path",
+      "gaps": [
+        "Many fields apply only in specific modes; conditions are kept as hints",
+        "No PWM/dead-time calculation or waveform validation is included",
+        "Counter width and channel capability differ per instance; check the profile"
+      ]
+    },
+    {
+      "ipType": "COMP",
+      "status": "partial",
+      "parts": ["PY32F415C1BTH"],
+      "scope": "COMP1–3 input mux, hysteresis, output polarity, digital filter, blanking source, trigger mode, shared RCC gate and IRQ vectors",
+      "gaps": [
+        "Input mux option availability depends on OPA/DAC state and is not fully modeled",
+        "No analog behavior validation is included"
+      ]
+    },
+    {
+      "ipType": "OPA",
+      "status": "partial",
+      "parts": ["PY32F415C1BTH"],
+      "scope": "OPA1–4 mode, common-mode voltage, PGA gain, voltage reference and bias; pins, shared RCC gate",
+      "gaps": [
+        "PGA/reference/bias visibility conditions are not modeled",
+        "No analog performance validation is included"
+      ]
+    },
+    {
+      "ipType": "DAC",
+      "status": "partial",
+      "parts": ["PY32F415C1BTH"],
+      "scope": "DAC channel 1/2 enable, VREF selection, triggers, triangle/noise waveform and amplitudes; DMA requests and IRQ",
+      "gaps": [
+        "VrefSelect visibility conditions are not modeled",
+        "No output accuracy or timing validation is included"
+      ]
+    },
+    {
+      "ipType": "LPTIM",
+      "status": "partial",
+      "parts": ["PY32F415C1BTH"],
+      "scope": "Internal and encoder modes, clock source/prescaler/polarity, trigger sources, waveform, update mode; pins and IRQ",
+      "gaps": [
+        "Low-power wake-up behavior is not validated"
+      ]
+    },
+    {
+      "ipType": "BKP",
+      "status": "partial",
+      "parts": ["PY32F415C1BTH"],
+      "scope": "BKP activation, tamper enable and trigger on PB8; TAMPER_IRQn",
+      "gaps": [
+        "Tamper field visibility conditions are not modeled",
+        "Backup register read/write is left to application code"
+      ]
+    },
+    {
+      "ipType": "VREFBUF",
+      "status": "partial",
+      "parts": ["PY32F415C1BTH"],
+      "scope": "VREFBUF activation and five voltage scales; PA4 output and APBENR4 gate",
+      "gaps": [
+        "Supply-voltage margin for each scale is not modeled"
+      ]
+    },
+    {
+      "ipType": "IWDG",
+      "status": "partial",
+      "parts": ["PY32F415C1BTH"],
+      "scope": "IWDG activation, prescaler and reload on the LSI clock",
+      "gaps": [
+        "LSI tolerance is not modeled"
+      ]
+    },
+    {
+      "ipType": "WWDG",
+      "status": "partial",
+      "parts": ["PY32F415C1BTH"],
+      "scope": "WWDG activation, prescaler, window, counter and early-wakeup interrupt; PCLK1 gate and IRQ",
+      "gaps": [
+        "Timing boundary validation is not included"
+      ]
+    },
+    {
+      "ipType": "CRC",
+      "status": "partial",
+      "parts": ["PY32F415C1BTH"],
+      "scope": "CRC activation and AHB gate",
+      "gaps": [
+        "The F415 CRC HAL exposes no polynomial/inversion handle fields",
+        "Checksum comparison test is not included"
+      ]
+    },
+    {
+      "ipType": "PWR",
+      "status": "partial",
+      "parts": ["PY32F415C1BTH"],
+      "scope": "PWR activation, PVD configuration, WAKEUP1–4, low-power mode, regulator and HSI settings; PVD_IRQn",
+      "gaps": [
+        "Current consumption and wake-up timing are not validated"
+      ]
+    }
+  ],
+  "gaps": [
+    "Peripheral parameter catalogs are exported, but dynamic field applicability is not fully modeled; see each guide.",
+    "The product table currently registers only PY32F415C1BTH / LQFP48.",
+    "Clock nodes are not bound to RCC register field encodings; LSI differs between the reference manual (32.768 kHz) and the clock canvas (40000 Hz).",
+    "The APB1/APB2 assignment of APBENR4 peripherals needs verification against the clock structure diagram.",
+    "No native build, board-level pin behavior or electrical validation is included."
+  ]
+}

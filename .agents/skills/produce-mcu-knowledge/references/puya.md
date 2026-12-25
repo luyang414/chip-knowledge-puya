@@ -4,15 +4,13 @@
 
 ## 资料与构建输入
 
-构建使用显式路径，不读取仓外默认目录：
-
-- `--sources-root`：包含 `manifest.json` 的 PY32F072E 整理资料根。应包含数据手册、参考手册、SDK `1.1.2`、检索片段、`system/core.json` 和 `v3/coverage.json`。原件和 SDK 留在 Git 忽略目录或外部目录。
-- `--template-root`：V3 模板源码根，必须存在 `v3/chip/PY32F072E/ide.cjs` 以及 `v3/ips/...` 的 UI 定义。不要在发布归档中复制该源码。
+资料准备读取 `sources.json` 登记的原厂 PDF 与 SDK `1.1.2`，用 Python 3 和 PyMuPDF `1.28.0` 提取 PDF 分页片段。构建使用新生成的整理资料根和本仓的 `data/`。V3 模板源码用于 `compare-v3.cjs` 交叉验证。
 
 ```powershell
-$sources = '<PY32F072E 已整理资料目录>'
-$template = '<V3 模板源码根目录>'
-pnpm knowledge:build --series mcu/puya/py32f072e --sources-root $sources --template-root $template
+$raw = '<PY32F072E 原厂资料目录>'
+$sources = 'build/sources/py32f072e'
+pnpm knowledge:prepare --series mcu/puya/py32f072e --sources-root $raw --out $sources
+pnpm knowledge:build --series mcu/puya/py32f072e --sources-root $sources
 pnpm knowledge:verify --series mcu/puya/py32f072e
 pnpm knowledge:test --series mcu/puya/py32f072e
 ```
@@ -24,7 +22,7 @@ pnpm knowledge:test --series mcu/puya/py32f072e
 首轮至少核对：产品表、四种封装的完整引脚与复用、时钟树、NVIC、DMA、共享资源、SDK 与工程 profile。重点回归位于：
 
 - `knowledge/mcu/puya/py32f072e/tests/`：时钟、查询、ADC/TIM 参数、复用和 V3 外设。
-- `knowledge/mcu/puya/py32f072e/scripts/compare-v3.cjs`：与 V3 模板源码对账。
+- `knowledge/mcu/puya/py32f072e/tests/compare-v3.cjs`：与 V3 模板源码对账。
 - `knowledge/mcu/puya/py32f072e/data/coverage.json`：覆盖范围与缺项。
 
 发现缺项或冲突时先回查数据手册、参考手册或 SDK 原文件，再更新数据或解析脚本；不要用其他系列的知识包替代 PY32F072E 的事实。

@@ -17,7 +17,6 @@ const { values } = parseArgs({
   options: {
     series: { type: 'string' },
     'sources-root': { type: 'string' },
-    'template-root': { type: 'string' },
     out: { type: 'string' },
     format: { type: 'string' },
     'skill-dir': { type: 'string' },
@@ -30,19 +29,17 @@ const series = values.series === undefined
     && existsSync(join(vendorRoot, entry.name, 'module.json'))).map(entry => `mcu/${vendorJson.vendor}/${entry.name}`)
   : [values.series]
 if (series.length === 0) throw new Error('没有可打包的系列')
-const shouldBuild = values['sources-root'] !== undefined || values['template-root'] !== undefined
+const shouldBuild = values['sources-root'] !== undefined
 for (const item of series) {
   if (!shouldBuild) continue
-  const buildArgs = [join(here, 'build.mjs'), '--series', item,
-    ...(values['sources-root'] === undefined ? [] : ['--sources-root', values['sources-root']]),
-    ...(values['template-root'] === undefined ? [] : ['--template-root', values['template-root']])]
+  const buildArgs = [join(here, 'build.mjs'), '--series', item, '--sources-root', values['sources-root']]
   const result = spawnSync(process.execPath, buildArgs, { cwd: repoRoot, stdio: 'inherit' })
   if (result.status !== 0) process.exit(result.status ?? 1)
 }
 const extra = []
 const input = process.argv.slice(2)
 for (let index = 0; index < input.length; index += 1) {
-  if (input[index] === '--series' || input[index] === '--sources-root' || input[index] === '--template-root') { index += 1; continue }
+  if (input[index] === '--series' || input[index] === '--sources-root') { index += 1; continue }
   extra.push(input[index])
 }
 const result = spawnSync(process.execPath, [join(here, 'pack-studio-assets.mjs'), '--series', series[0], ...extra], { cwd: repoRoot, stdio: 'inherit' })

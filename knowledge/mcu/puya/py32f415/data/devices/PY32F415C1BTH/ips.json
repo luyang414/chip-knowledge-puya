@@ -1,0 +1,310 @@
+{
+  "instances": {
+    "PWR": {
+      "ipType": "PWR",
+      "profile": "4.0-f415",
+      "rcc": {
+        "source": "PCLK1",
+        "sourceScope": "bus",
+        "enableRegister": "APBENR4",
+        "enableBit": "PWREN",
+        "halEnable": "__HAL_RCC_PWR_CLK_ENABLE"
+      }
+    },
+    "IWDG": {
+      "ipType": "IWDG",
+      "profile": "1.0",
+      "rcc": {
+        "source": "LSI_SRC"
+      }
+    },
+    "WWDG": {
+      "ipType": "WWDG",
+      "profile": "1.0",
+      "rcc": {
+        "source": "PCLK1",
+        "sourceScope": "bus",
+        "enableRegister": "APBENR2",
+        "enableBit": "WWDGEN",
+        "halEnable": "__HAL_RCC_WWDG_CLK_ENABLE"
+      }
+    },
+    "I2C1": {
+      "ipType": "I2C",
+      "profile": "4.0/I2C1",
+      "rcc": {
+        "source": "PCLK1",
+        "sourceScope": "bus",
+        "enableRegister": "APBENR3",
+        "enableBit": "I2C1EN",
+        "halEnable": "__HAL_RCC_I2C1_CLK_ENABLE"
+      }
+    },
+    "SPI1": {
+      "ipType": "SPI",
+      "profile": "3.0",
+      "rcc": {
+        "source": "PCLK2",
+        "sourceScope": "bus",
+        "enableRegister": "APBENR3",
+        "enableBit": "SPI1EN",
+        "halEnable": "__HAL_RCC_SPI1_CLK_ENABLE"
+      }
+    },
+    "SPI2": {
+      "ipType": "SPI",
+      "profile": "3.0",
+      "rcc": {
+        "source": "PCLK1",
+        "sourceScope": "bus",
+        "enableRegister": "APBENR3",
+        "enableBit": "SPI2EN",
+        "halEnable": "__HAL_RCC_SPI2_CLK_ENABLE"
+      }
+    },
+    "UART1": {
+      "ipType": "UART",
+      "profile": "1.0",
+      "rcc": {
+        "source": "PCLK1",
+        "sourceScope": "bus",
+        "enableRegister": "APBENR3",
+        "enableBit": "UART1EN",
+        "halEnable": "__HAL_RCC_UART1_CLK_ENABLE"
+      }
+    },
+    "UART2": {
+      "ipType": "UART",
+      "profile": "1.0",
+      "rcc": {
+        "source": "PCLK1",
+        "sourceScope": "bus",
+        "enableRegister": "APBENR3",
+        "enableBit": "UART2EN",
+        "halEnable": "__HAL_RCC_UART2_CLK_ENABLE"
+      }
+    },
+    "UART3": {
+      "ipType": "UART",
+      "profile": "1.0",
+      "rcc": {
+        "source": "PCLK2",
+        "sourceScope": "bus",
+        "enableRegister": "APBENR3",
+        "enableBit": "UART3EN",
+        "halEnable": "__HAL_RCC_UART3_CLK_ENABLE"
+      }
+    },
+    "TIM1": {
+      "ipType": "TIM",
+      "profile": "F415/advanced_tim1_8",
+      "rcc": {
+        "source": "TIM_PCLK2",
+        "sourceScope": "bus",
+        "enableRegister": "APBENR1",
+        "enableBit": "TIM1EN",
+        "halEnable": "__HAL_RCC_TIM1_CLK_ENABLE"
+      }
+    },
+    "TIM2": {
+      "ipType": "TIM",
+      "profile": "F415/general_tim2_3",
+      "rcc": {
+        "source": "PCLK1",
+        "sourceScope": "bus",
+        "enableRegister": "APBENR1",
+        "enableBit": "TIM2EN",
+        "halEnable": "__HAL_RCC_TIM2_CLK_ENABLE"
+      }
+    },
+    "TIM3": {
+      "ipType": "TIM",
+      "profile": "F415/general_tim2_3",
+      "rcc": {
+        "source": "PCLK1",
+        "sourceScope": "bus",
+        "enableRegister": "APBENR1",
+        "enableBit": "TIM3EN",
+        "halEnable": "__HAL_RCC_TIM3_CLK_ENABLE"
+      }
+    },
+    "TIM6": {
+      "ipType": "TIM",
+      "profile": "F415/basic_tim6_7",
+      "rcc": {
+        "source": "PCLK1",
+        "sourceScope": "bus",
+        "enableRegister": "APBENR1",
+        "enableBit": "TIM6EN",
+        "halEnable": "__HAL_RCC_TIM6_CLK_ENABLE"
+      }
+    },
+    "TIM7": {
+      "ipType": "TIM",
+      "profile": "F415/basic_tim6_7",
+      "rcc": {
+        "source": "PCLK1",
+        "sourceScope": "bus",
+        "enableRegister": "APBENR1",
+        "enableBit": "TIM7EN",
+        "halEnable": "__HAL_RCC_TIM7_CLK_ENABLE"
+      }
+    },
+    "TIM8": {
+      "ipType": "TIM",
+      "profile": "F415/advanced_tim1_8",
+      "rcc": {
+        "source": "TIM_PCLK2",
+        "sourceScope": "bus",
+        "enableRegister": "APBENR1",
+        "enableBit": "TIM8EN",
+        "halEnable": "__HAL_RCC_TIM8_CLK_ENABLE"
+      }
+    },
+    "LPTIM": {
+      "ipType": "LPTIM",
+      "profile": "4.0/LPTIM",
+      "rcc": {
+        "source": "LPTIM_SEL",
+        "enableRegister": "APBENR2",
+        "enableBit": "LPTIMEN",
+        "halEnable": "__HAL_RCC_LPTIM_CLK_ENABLE"
+      }
+    },
+    "BKP": {
+      "ipType": "BKP",
+      "profile": "1.0/BKP",
+      "rcc": {
+        "source": "PCLK1",
+        "sourceScope": "bus"
+      }
+    },
+    "VREFBUF": {
+      "ipType": "VREFBUF",
+      "profile": "1.0",
+      "rcc": {
+        "source": "PCLK2",
+        "sourceScope": "bus",
+        "enableRegister": "APBENR4",
+        "enableBit": "VREFBUFEN",
+        "halEnable": "__HAL_RCC_VREFBUF_CLK_ENABLE"
+      }
+    },
+    "ADC1": {
+      "ipType": "ADC",
+      "profile": "8.2/ui/ADC1",
+      "rcc": {
+        "source": "ADC",
+        "enableRegister": "APBENR4",
+        "enableBit": "ADC1EN",
+        "halEnable": "__HAL_RCC_ADC1_CLK_ENABLE"
+      }
+    },
+    "ADC2": {
+      "ipType": "ADC",
+      "profile": "8.2/ui/ADC2",
+      "rcc": {
+        "source": "ADC",
+        "enableRegister": "APBENR4",
+        "enableBit": "ADC2EN",
+        "halEnable": "__HAL_RCC_ADC2_CLK_ENABLE"
+      }
+    },
+    "COMP1": {
+      "ipType": "COMP",
+      "profile": "6.0/COMP1",
+      "rcc": {
+        "source": "COMP1_SEL",
+        "enableRegister": "APBENR4",
+        "enableBit": "COMPEN",
+        "halEnable": "__HAL_RCC_COMP_CLK_ENABLE"
+      }
+    },
+    "COMP2": {
+      "ipType": "COMP",
+      "profile": "6.0/COMP2",
+      "rcc": {
+        "source": "COMP2_SEL",
+        "enableRegister": "APBENR4",
+        "enableBit": "COMPEN",
+        "halEnable": "__HAL_RCC_COMP_CLK_ENABLE"
+      }
+    },
+    "COMP3": {
+      "ipType": "COMP",
+      "profile": "6.0/COMP3",
+      "rcc": {
+        "source": "COMP3_SEL",
+        "enableRegister": "APBENR4",
+        "enableBit": "COMPEN",
+        "halEnable": "__HAL_RCC_COMP_CLK_ENABLE"
+      }
+    },
+    "DAC": {
+      "ipType": "DAC",
+      "profile": "6.0",
+      "rcc": {
+        "source": "PCLK1",
+        "sourceScope": "bus",
+        "enableRegister": "APBENR4",
+        "enableBit": "DACEN",
+        "halEnable": "__HAL_RCC_DAC_CLK_ENABLE"
+      }
+    },
+    "OPA1": {
+      "ipType": "OPA",
+      "profile": "9.0",
+      "rcc": {
+        "source": "PCLK2",
+        "sourceScope": "bus",
+        "enableRegister": "APBENR4",
+        "enableBit": "OPAEN",
+        "halEnable": "__HAL_RCC_OPA_CLK_ENABLE"
+      }
+    },
+    "OPA2": {
+      "ipType": "OPA",
+      "profile": "9.0",
+      "rcc": {
+        "source": "PCLK2",
+        "sourceScope": "bus",
+        "enableRegister": "APBENR4",
+        "enableBit": "OPAEN",
+        "halEnable": "__HAL_RCC_OPA_CLK_ENABLE"
+      }
+    },
+    "OPA3": {
+      "ipType": "OPA",
+      "profile": "9.0/OPA3",
+      "rcc": {
+        "source": "PCLK2",
+        "sourceScope": "bus",
+        "enableRegister": "APBENR4",
+        "enableBit": "OPAEN",
+        "halEnable": "__HAL_RCC_OPA_CLK_ENABLE"
+      }
+    },
+    "OPA4": {
+      "ipType": "OPA",
+      "profile": "9.0/OPA4",
+      "rcc": {
+        "source": "PCLK2",
+        "sourceScope": "bus",
+        "enableRegister": "APBENR4",
+        "enableBit": "OPAEN",
+        "halEnable": "__HAL_RCC_OPA_CLK_ENABLE"
+      }
+    },
+    "CRC": {
+      "ipType": "CRC",
+      "profile": "1.0",
+      "rcc": {
+        "source": "HCLK",
+        "sourceScope": "bus",
+        "enableRegister": "AHBENR1",
+        "enableBit": "CRCEN",
+        "halEnable": "__HAL_RCC_CRC_CLK_ENABLE"
+      }
+    }
+  }
+}

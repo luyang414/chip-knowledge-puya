@@ -28,10 +28,11 @@ function registeredSources(vendor, module, sourceRegistry) {
     assert.equal(entries.length, 1, id + ' 来源未登记或重复登记')
     const [source] = entries
     assert.ok(source.kind && source.version && relativePath(source.path), id + ' 来源缺少类型、版本或有效相对路径')
-    if (source.kind === 'sdk' && source.files !== undefined) {
+    if (source.kind === 'sdk' && (source.files !== undefined || source.tree === true)) {
       assert.match(source.digest ?? '', /^sha256-tree:[a-f0-9]{64}$/, id + ' SDK 文件树缺少摘要')
-      assert.ok(Array.isArray(source.files) && source.files.length && source.files.every(relativePath)
-        && new Set(source.files).size === source.files.length, id + ' SDK 文件树需要唯一的相对路径')
+      assert.ok(source.tree === true ? source.files === undefined : Array.isArray(source.files) && source.files.length
+        && source.files.every(relativePath) && new Set(source.files).size === source.files.length,
+      id + ' SDK 文件树需要唯一的相对路径，或明确登记完整文件树')
     } else {
       assert.match(source.sha256 ?? '', sha256, id + ' 缺少文件 SHA-256')
     }
@@ -48,7 +49,7 @@ export function createParseRequest({ vendor, module, sourceRegistry, part, packa
   return { format: requestFormat, target: { domain, vendor: vendorId, series, part, package: packageName }, task, sources }
 }
 
-export function createSeriesParseRequest({ vendor, module, sourceRegistry, baselineBytes, planBytes, confirmationBytes }) {
+export function createSeriesParseRequest({ vendor, module, sourceRegistry, baselineBytes, planBytes, confirmationBytes, preview = false }) {
   const sources = registeredSources(vendor, module, sourceRegistry)
   const { domain, vendor: vendorId, series } = module
   const target = { domain, vendor: vendorId, series }
@@ -60,8 +61,14 @@ export function createSeriesParseRequest({ vendor, module, sourceRegistry, basel
   assert.equal(confirmation.coverageBaselineDigest, coverage.coverageBaselineDigest, '覆盖基准确认记录的基准摘要不符')
   const sourceDigests = Object.fromEntries(sources.map(({ id, digest, sha256 }) => [id, digest ?? 'sha256:' + sha256]))
   assert.deepEqual(confirmation.sourceDigests, sourceDigests, '覆盖基准确认记录的来源摘要不符')
-  assert.ok(confirmation.verdict === 'confirmed' && typeof confirmation.reviewer === 'string'
-    && confirmation.reviewer.trim() && typeof confirmation.reviewedAt === 'string'
-    && Number.isFinite(Date.parse(confirmation.reviewedAt)), '覆盖基准确认记录缺少确认、维护者或时间')
-  return { format: seriesRequestFormat, target, ...coverage, coverageConfirmationDigest: hashBytes(confirmationBytes), sources }
+  if (preview) {
+    assert.equal(module.skill.distribution, 'local_only', '预览仅用于 local_only 候选')
+    assert.equal(confirmation.verdict, 'preview', '本地预览记录未标记为 preview')
+  } else {
+    assert.ok(confirmation.verdict === 'confirmed' && typeof confirmation.reviewer === 'string'
+      && confirmation.reviewer.trim() && typeof confirmation.reviewedAt === 'string'
+      && Number.isFinite(Date.parse(confirmation.reviewedAt)), '覆盖基准确认记录缺少确认、维护者或时间')
+  }
+  return { format: seriesRequestFormat, target, ...coverage, coverageConfirmationDigest: hashBytes(confirmationBytes),
+    ...(preview && { preview: true }), sources }
 }

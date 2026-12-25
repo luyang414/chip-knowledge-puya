@@ -15,6 +15,7 @@ import { readPeripheralCatalog, verifyPeripheralInstance } from './lib/periphera
 import { loadSeries, seriesArgs, skillsRoot } from './series.mjs'
 
 const require = createRequire(import.meta.url)
+const { devicePacks } = require('./lib/source-contents.cjs')
 const fail = message => {
   console.error(`knowledge verify failed: ${message}`)
   process.exit(1)
@@ -169,18 +170,7 @@ function checkSourceContents(skillRoot, dataManifest, module) {
   for (const relative of required) {
     if (!existsSync(join(sdkRoot, relative))) fail(`contents.sdk required file is missing: ${relative}`)
   }
-  const packs = []
-  for (const [directory, extension] of [['MDK', '.pack'], ['IAR', '.zip']]) {
-    const full = join(sdkRoot, 'Packs', directory)
-    if (!existsSync(full)) continue
-    for (const entry of readdirSync(full, { withFileTypes: true })) {
-      if (!entry.isFile() || !entry.name.toLowerCase().endsWith(extension)) continue
-      const match = /^(.+)\.(\d+\.\d+\.\d+)\.pack$/u.exec(entry.name)
-        ?? /^(.+?)[_-][vV]?(\d+\.\d+\.\d+)\.zip$/u.exec(entry.name)
-      if (match === null) fail(`cannot derive device pack identity from ${entry.name}`)
-      packs.push({ id: match[1], version: match[2] })
-    }
-  }
+  const packs = devicePacks(sdkRoot)
   packs.sort((left, right) => left.id.localeCompare(right.id) || left.version.localeCompare(right.version))
   const declared = Array.isArray(contents.devicePacks) ? [...contents.devicePacks] : []
   declared.sort((left, right) => String(left.id).localeCompare(String(right.id)) || String(left.version).localeCompare(String(right.version)))

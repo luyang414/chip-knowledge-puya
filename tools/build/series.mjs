@@ -30,7 +30,7 @@ export function loadSeries(series, scope) {
   const override = scope === 'series' ? seriesBuild : scope === 'peripheral' ? peripheralBuild : undefined
   assert.ok(scope !== 'peripheral' || override, '--scope peripheral requires a registered peripheral build')
   if (override) {
-    const { build, parts = base.parts, skill, inputs, production = base.production } = override
+    const { build = base.build, parts = base.parts, skill, inputs = base.inputs, production = base.production } = override
     return { module: { ...base, build, parts, production, skill: { ...base.skill, ...skill }, inputs }, moduleRoot: dirname(modulePath) }
   }
   return { module, moduleRoot: dirname(modulePath) }

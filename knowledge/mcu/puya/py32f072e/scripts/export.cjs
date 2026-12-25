@@ -2,17 +2,11 @@ const assert = require('node:assert/strict')
 const fs = require('node:fs')
 const path = require('node:path')
 const { flattenParameterModules, resourceModules, exportCheckbox } = require('../../../../../tools/lib/parameter-modules.cjs')
-const { exportPins, exportDma } = require('../../../../../tools/lib/v3-resources.cjs')
-const { skill } = require('../module.json')
+const { exportPins, exportDma, deviceFiles } = require('../../../../../tools/lib/v3-resources.cjs')
+const { skill, series, parts, vendor, subject } = require('../module.json')
 const { additionalInstances } = require('./export-v3-peripherals.cjs')
 
-const series = 'PY32F072E'
-const packages = {
-  'PY32F072C1BT7-E': { name: 'LQFP48', pinCount: 48 },
-  'PY32F072C1BU7-E': { name: 'QFN48', pinCount: 48 },
-  'PY32F072K3BU7-E': { name: 'QFN32', pinCount: 32 },
-  'PY32F072R1BT7-E': { name: 'LQFP64', pinCount: 64 }
-}
+const packages = Object.fromEntries(parts.map(({ id, package: name, pinCount }) => [id, { name, pinCount }]))
 const smartCardModes = ['SmartCard', 'SmartCardWithCardClock']
 const flowModes = ['Asynchronous', 'SingleWire', 'MultiprocessorCommunication']
 const autoBaudModes = [...flowModes, 'LIN']
@@ -606,18 +600,7 @@ function buildDevice(templateRoot, device, target, profile, usartParameters, adc
   Object.assign(instances, additionalInstances(templateRoot, ui, extraProfiles, target.name))
   const dmaUi = ip('DMA', 'ui', '1.0.cjs')
   const dma = exportDma(dmaUi, Object.keys(instances).filter((name) => Object.hasOwn(dmaUi.dma_channel_maps, name)), vectors)
-  const base = 'devices/' + device + '/'
-  return {
-    [base + 'info.json']: {
-      device, series, vendor: info.manufacturerShortName, package: info.packageName, core: info.frameWork,
-      flash: info.flashSize, ram: info.ramSize, io: info.io, maxFrequency: info.maxFreq,
-      supportedLibraries: info.firmware.split(',').map((value) => value.trim())
-    },
-    [base + 'pins.json']: pins,
-    [base + 'nvic.json']: { vectors },
-    [base + 'dma.json']: dma,
-    [base + 'ips.json']: { instances }
-  }
+  return deviceFiles({ info, series, pins, nvic: { vectors }, dma, instances })
 }
 
 function buildPackage(templateRoot) {
@@ -672,7 +655,7 @@ function buildPackage(templateRoot) {
   return {
     'manifest.json': {
       format: 'mcu-template-pack-sample/1',
-      id: 'puya.py32f072e',
+      id: vendor + '.' + subject,
       version: skill.version,
       vendor: family.manufacturerShortName,
       series,
@@ -699,10 +682,10 @@ function buildPackage(templateRoot) {
 
 function main() {
   const [source, target] = process.argv.slice(2)
-  assert.ok(source, 'Usage: node scripts/export.cjs <template-root> [output-pack]')
+  assert.ok(source && target, 'Usage: node scripts/export.cjs <template-root> <comparison-output>')
   const templateRoot = fs.realpathSync(source)
   const pack = buildPackage(templateRoot)
-  const output = target ? path.resolve(target) : path.join(__dirname, '..', 'data')
+  const output = path.resolve(target)
   for (const [relativePath, data] of Object.entries(pack)) {
     const file = path.join(output, relativePath)
     const raw = JSON.stringify(data, null, 2) + '\n'

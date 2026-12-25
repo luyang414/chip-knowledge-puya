@@ -9,9 +9,10 @@ USART、ADC、SPI、I2C、TIM 提供参数与资源查询。其余 15 类提供�
 在仓库根目录构建标准知识包，再从成品目录运行查询。
 
 ```powershell
-$sources = '<PY32F072E 已整理资料目录>'
-$template = '<模板仓目录>'
-pnpm knowledge:build --series mcu/puya/py32f072e --sources-root $sources --template-root $template
+$raw = '<PY32F072E 原厂资料目录>'
+$sources = 'build/sources/py32f072e'
+pnpm knowledge:prepare --series mcu/puya/py32f072e --sources-root $raw --out $sources
+pnpm knowledge:build --series mcu/puya/py32f072e --sources-root $sources
 pnpm knowledge:verify --series mcu/puya/py32f072e
 $SkillRoot = 'build/knowledge-skills/kb-mcu-puya-py32f072e'
 $Version = (Get-Content (Join-Path $SkillRoot 'manifest.json') -Raw | ConvertFrom-Json).version
@@ -23,7 +24,7 @@ node (Join-Path $SkillRoot 'query.cjs') --request $request
 
 主入口编排确认目标、查询和按需阅读。参数、代码接入和查询参考在 `references/`，原有 JSON、资源指南和外设专项文档在 `references/knowledge/`。脚本可使用本机 Node.js 直接运行。
 
-随包的厂商资料包括原始 PDF、原样 `chunks.jsonl` 和 SDK 1.1.2。构建时用 `--sources-root` 或 `RAW_ROOT` 指定已整理资料目录。本机已有的 `.cache/raw/prototype/puya.py32f072e/documents/local` 可以显式传入。成品的资料入口见[手册与 SDK](skill/references/vendor-sources.md)。
+随包的厂商资料包括原始 PDF、从 PDF 分页提取的 `chunks.jsonl` 和 SDK 1.1.2。准备命令使用 Python 3 和 PyMuPDF `1.28.0`，并按 [sources.json](sources.json) 核对摘要。旧缓存由准备命令按原件重新生成，新整理资料使用新目录。成品的资料入口见[手册与 SDK](skill/references/vendor-sources.md)。
 
 - [主流程](skill/SKILL.md) · [参数配置](skill/references/parameter-config.md) · [代码接入](skill/references/code-integration.md) · [新建工程](skill/references/project/README.md) · [查询协议](skill/references/query-contract.md) · [手册与 SDK](skill/references/vendor-sources.md)
 - [外设目录及指南路径](data/manifest.json) · [时钟树](data/clock.json) · [工程 profile](data/project/profiles/PY32F072E.json) · [RCC 指南](data/ips/_shared/RCC.md)
