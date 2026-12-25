@@ -25,7 +25,7 @@
 
 约束：
 
-- 两条链路都只从 puya 源码和原厂资料生成，不读取其他仓库。
+- 两条链路都只从 puya 源码和原厂资料生成，不读取其他仓库。阶段 4A 过渡期唯一例外是 SDK 临时合同可由 research CLI 生成（见 §2.1）；阶段 4B 完成后恢复完全无 research 依赖。
 - 模板交接不读取 V3 模板源码、不依赖 `V3_ROOT`、不运行 `export*.cjs`；`export*.cjs` / `compare-v3.cjs` 保留为可选跨仓对照。
 - 知识包链路保持不变。
 
@@ -42,12 +42,13 @@
 | `tools/assemble-ui.cjs` | `<facts>/<series>/<chip>/peripherals.json` | 适配层改读 `chips/<chip>/peripherals.json`；不改 V3 自己的 UI/Code Owner 逻辑 |
 | `tools/add-chip-stages.json`、`.agents/skills/sync-v3-series-complete`（`SKILL.md`、`references/stages/00-intake.md`、`01-facts.md`、`02-base.md`、`extraction.md`、`info.md`、`nvic.md`、`pins.md`、`pipeline.md`） | 文档和 gate 中写死了 facts 文件名与 `knowledgeFactsRoot` | 更新为新契约字段、路径和 gate 命令；`01-facts.md` 的判断口径改为 `handoff-manifest.complete === true` 且 `readiness.status === 'ready'` |
 | `local-paths.json` / `local-paths.example.json` | `knowledgeFactsRoot` 指向 research facts | 增加 `templateHandoffRoot`（或直接传 `--handoff-root`），示例默认指向 puya 输出；旧 `knowledgeFactsRoot` 不再用于芯片事实 |
-| 测试与回归脚本 | `tests/v3/test_add_chip_status.cjs`、`tests/v3/validate_v3_series_ui_status.cjs`、`tests/v3/validate_py32md310_ui_contract.cjs`、`tests/v3/validate_py32md320_ui_contract.cjs`、`tests/v3/run_load_build_smoke_test_f072e_usart_rx.cjs`、`tests/rcc/rcc-clock-audit.cjs` 及报告等 | 阶段 4A 更新夹具/路径并保留用例；阶段 4B 把 SDK template-contract 依赖切到 puya 合同；不得只改文档不改测试 |
+| 测试与回归脚本 | `tests/v3/test_add_chip_status.cjs`、`tests/v3/validate_v3_series_ui_status.cjs`、`tests/v3/validate_py32md310_ui_contract.cjs`、`tests/v3/validate_py32md320_ui_contract.cjs`、`tests/v3/run_load_build_smoke_test_f072e_usart_rx.cjs`、`tests/rcc/lib/rcc-clock-audit.cjs` 及报告等 | 阶段 4A 更新夹具/路径并保留用例；阶段 4B 把 SDK template-contract 依赖切到 puya 合同；不得只改文档不改测试 |
 
 ### 2.1 方案选择
 
 - **选择方案 B**：保留 puya 新契约，不把 research facts 布局和文件名复制进 puya；V3 增加适配层。
 - **SDK 语义合同是独立能力**：v1 交接先提供硬件结构化事实；`template-contract/<IP>.json` 由阶段 4B 的 puya SDK facts 导出提供。阶段 4A 期间 V3 的编解码与 IP 匹配如需要合同，只能使用 `local_sdk_fallback`，结果记录 `source_mode=local_sdk_fallback` 且 `review_required=true`，不能宣称已完成 research 替换。
+- **4A 的 fallback 来源**：V3 现有 `knowledge-fact-loader.cjs` 不会自动生成 `template-contract`；临时合同必须由 `chip-knowledge-research facts local-sdk-contract` CLI 在 V3 侧生成本地缓存（记录所用 research 版本与 SDK 摘要）。这是**阶段 4A 唯一的显式过渡依赖**，阶段 4B 由 puya SDK facts 导出替换后删除。若 4A 不允许出现该依赖，则 IP matching/deep-audit/RCC 合同相关验收顺延到 4B，4A 只交付硬件 facts 交接与适配。
 - **V3 `pins.cjs`**：V3 当前注明 `pins.cjs` 由模板仓自行维护，不再由外部 facts 生成；本次不强行让 V3 重新从 facts 生成 `pins.cjs`，阶段 4A 验收中它保持不变，由 pins 对比/校验确认一致性。
 
 ## 3. 事实源与规范化原则
@@ -131,7 +132,7 @@ build/template-handoff/<series>/
 ```json
 {
   "chip": "PY32F072R1BT7-E",
-  "package": { "name": "LQFP64", "packtype": "LQFP", "pintype": "QFP", "pinsize": 64, "pinCount": 64, "geometry": "quad" },
+  "package": { "name": "LQFP64", "packtype": "LQFP", "pintype": "QFP", "pinsize": "64", "pinCount": 64, "geometry": "quad" },
   "pins": [
     {
       "number": 1,
@@ -151,7 +152,7 @@ build/template-handoff/<series>/
 固定规则：
 
 - 方向枚举固定为 `left`、`down`、`right`、`up`（四向，不再引入 `top/bottom`）。对 `pinCount % 4 === 0` 的四方扁平封装按 `floor((number - 1) / (pinCount / 4))` 映射为 `left/down/right/up`，1 号脚在 `left` 起始；封装规则写入 `tools/template/package-rules.json`（LQFP/QFN/TSSOP 等）；无法匹配的封装族必须显式登记或导出失败，不默认套用。
-- `packtype/pintype/pinsize` 与 V3 `pins.cjs` 头部字段一致；`pinsize` 为数字字符串或数字在 spec 固定。
+- `packtype/pintype/pinsize` 与 V3 `pins.cjs` 头部字段一致；`pinsize` 固定为十进制字符串（如 `"64"`），`pinCount` 为数值。
 - `functions[]` 中含数值 `af` 的进 `alternateFunctions`（`signal`、`value`、`af`、`description`、`shareGroup` 等完整保留在 `raw` 并映射到规范字段）；固定功能进 `fixedFunctions`；其余进 `additionalFunctions`。`raw` 保留完整原始 function 对象（含 `description`、`shareGroup` 等所有字段）。
 - 别名表（版本化静态配置，如 `data/v3-aliases.json`）仅显式登记跨版本命名差异，未匹配项进入 `warnings` 或失败，不静默改写。
 - 同一封装内 `number`、`pad` 唯一；`af` 为 `0..15` 整数；同一 `pad` 信号不重复。
@@ -163,7 +164,7 @@ build/template-handoff/<series>/
 - `instances`: 按实例输出的完整字段，包括 `ipType`、`profile`、`rcc`、`parameterOverrides`、`removedParameters` 等全部原始实例扩展，不允许只保留三字段。
 - `ipTypes`: 实例汇总、覆盖状态与缺口；`capabilities` / `gaps` 来自 `coverage.json`。
 - `parameters`: 交接目录自包含：将覆盖到的 `ips/<IP>/parameters.json` 复制到 `ips/<IP>/parameters.json` 并进入 `handoff-manifest.json`；`peripherals.json` 通过相对路径引用该文件，不使用仓库外路径。
-- 明确不纳入：`middleware/**`、`calculations.json`、`less-legacy` `project/profile.json`、`ips/**/README.md`、`ips/**/peripheral-*.json`（v1）。
+- 明确不纳入：`middleware/**`、`calculations.json`、legacy `project/profile.json`、`ips/**/README.md`、`ips/**/peripheral-*.json`（v1）。
 
 ### 4.6 `nvic.json` 与 `dma.json`
 
@@ -187,17 +188,24 @@ build/template-handoff/<series>/
 - profile 中的 include/startup/linker/文件路径及存在性检查
 - 设备包信息（如 profile 中存在）
 - 阶段 4B 扩展：`indexes/`、`template-contract/<IP>.json`、`cmsis/irqs.json` 等 SDK 语义事实，作为独立 schema 子版本加入
+- V3 `knowledge-fact-loader.cjs` 的 `validateManifest` 还要求 `sdk.series`、`schema_version`、`completeness.complete`、`delivery.publish_state`、`parser.version`，且入口依赖 `resolved-inputs.json.resolved_versions.sdk_root`。**这些旧字段不写入 puya 原生 manifest/文件**，由 V3 适配层合成兼容视图：
+  - `sdk.series` ← `series.json.series`；`sdk.version/source_id/tree_sha256` ← 本文件与 `series.json`
+  - `schema_version`/`parser.version` ← 适配层固定兼容版本
+  - `completeness.complete` ← `handoff-manifest.complete && readiness.status === 'ready'`
+  - `delivery.publish_state` ← 仅 `ready && distribution === 'distributable'` 时为 `published`，否则 `ephemeral`/对应 V3 状态
+  - `resolved-inputs.json` 由适配层按芯片从 `series.json` 与 `info.json` 合成，至少提供 `series`、`resolved_versions.sdk_root`
 
 ### 4.9 `chips/<chip>/readiness.json`
 
-- `status`: `ready` / `blocked` / `preview`
+- `status`: `ready` / `preview`（`blocked` 仅是 V3 适配层的运行态判定，不写入交接文件）
 - `structural`: `checks[]` 至少覆盖 `schema`、`sources`、`info`、`pins`、`af`、`clock`、`peripherals/ips`、`nvic`、`dma`、`sdk`、`evidence`
 - `missingFacts`、`conflicts`、`warnings`
-- `distribution`、`preview`
+- `automation`: `auto_allowed` 仅当 `status === 'ready'` 且 `distribution === 'distributable'`；否则 `review_required`
 - 语义：
-  - 结构性事实全部通过且交付范围允许 → `ready`；coverage 的 `partial`/gaps 只进 `warnings`/`coverageSummary`，不阻断结构性 ready。
-  - 默认导出遇到结构性错误：失败退出、不生成/不保留半成品。
-  - 显式 `--allow-incomplete` 用于 `local_only`/未完成系列：允许输出结构可校验的 preview 产物，`complete: false`、`status: preview`（存在缺口时）或 `blocked`（存在冲突时），不得冒充 `ready`；`template:verify` 也必须带 `--allow-incomplete` 才能接受非 complete 产物。
+  - 结构性事实全部通过且交付范围允许 → `status: ready`；coverage 的 `partial`/gaps 只进 `warnings`/`coverageSummary`，不阻断结构性 ready。
+  - 默认导出遇到结构性错误：失败退出，不生成/不保留半成品。
+  - 冲突、schema 错误、摘要不符、引用断裂**始终失败退出且不写任何文件（包括不写 `blocked`）**，即使带 `--allow-incomplete`。
+  - 显式 `--allow-incomplete` 仅允许**非冲突的未完成/缺失项**（允许项在 spec 枚举）导出 `complete: false`、`status: preview` 的产物；`template:verify` 也必须带 `--allow-incomplete` 才能接受非 complete 产物。
 
 ## 5. 命令与输入
 
@@ -250,12 +258,12 @@ pnpm template:verify --series mcu/puya/py32f072e --sources-root <原厂资料根
 - 负向用例：缺 pins / AF 冲突 / 重复脚号 / 非法方向 / nvic 重号 / 未知实例名 / DMA 引用缺失 / clock 断引用 / SDK 摘要不符 / 缺 sources.json / 缺必需文件 / schema 不符均失败且不留下半成品
 - 检查产物不含 research 路径、不读取 `V3_ROOT`、不依赖外部 `data/` 绝对路径
 - 可选离线人工对账：用 research `artifacts/facts/PY32F072E` 对照并记录差异；**不进入命令、测试或 CI**
-- 知识包回归：`pnpm knowledge:build/verify/test --series mcu/puya/py32f072e`、`pnpm assets:test`、`pnpm generator:test` 保持通过
+- 知识包回归：`pnpm knowledge:build --series mcu/puya/py32f072e`、`pnpm knowledge:verify --series mcu/puya/py32f072e`、`pnpm knowledge:test --series mcu/puya/py32f072e`、`pnpm assets:test`、`pnpm generator:test` 保持通过
 
 ### 阶段 4A：V3 适配层（硬件交接）
 
 - 按 §2 清单修改 V3 侧：`tools/knowledge-fact-loader.cjs`（新 handoff 读取）、`add-chip-status.cjs`、`creation-readiness-gate.cjs`、`sync-chip-v3.cjs`、`assemble-ui.cjs`、`add-chip-stages.json`、`local-paths` 示例与 skills/stages 文档、对应测试夹具
-- SDK 语义合同在适配层使用 `local_sdk_fallback` 并显式 `review_required=true`；不得把 fallback 当 published contract
+- SDK 语义合同由 `chip-knowledge-research facts local-sdk-contract` CLI 生成到 V3 本地缓存后以 `local_sdk_fallback` 读取（显式过渡依赖，记录 research 版本与 SDK 摘要），并显式 `review_required=true`；不得把 fallback 当 published contract；阶段 4B 必须删除该依赖
 - 更新 V3 的 facts/base gate：`node tools/add-chip-status.cjs --series PY32F072E --json` 的 `facts`、`base` 为 `done`；`node tools/sync-chip-v3.cjs --base-only --series PY32F072E` 退出 0
 - 对 F072E 现有 V3 产物做基线对比：生成的 `v3/chip/PY32F072E/<chip>/{info,nvic}.cjs` 与仓库基线一致（或在批准的预期差异清单内）；`pins.cjs` 保持仓库维护并通过 pins 校验
 - 运行 V3 相关测试（`test_add_chip_status`、`validate_v3_series_ui_status`、`test-knowledge-fact-loader`、`test-creation-readiness-gate`、`run_load_build_smoke_test_f072e_usart_rx` 等）并记录结果
@@ -268,7 +276,7 @@ pnpm template:verify --series mcu/puya/py32f072e --sources-root <原厂资料根
 
 ### 阶段 5：`local_only` 系列与知识包发布
 
-- F415 使用 `--allow-incomplete` 导出 preview（`complete:false`、`status:preview`），`template:verify --allow-incomplete` 通过；V3 不得将其作为 ready 芯片添加
+- F415 为 `local_only`：结构完整时正常导出，`readiness.status: ready` 但 `automation: review_required`；存在非冲突缺口时使用 `--allow-incomplete` 导出 preview（`complete:false`、`status:preview`）；`template:verify --allow-incomplete` 通过；V3 不得将其当作 `auto_allowed` 芯片添加
 - 知识包发布：清理旧 `build/release/puya-studio-assets`，重新 `assets:pack`；F072E 当前重建指纹与已发布 0.1.42 不同，发布前先 `assets:rev` 提升版本，不覆盖原归档
 - 保持知识包与模板交接产物彼此隔离，不互相打包
 
