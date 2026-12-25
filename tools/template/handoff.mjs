@@ -323,8 +323,9 @@ function buildPeripherals(ctx, chip, coverage, { files, allowIncomplete, missing
     const sourceFile = join(ctx.dataDir, rel)
     if (!existsSync(sourceFile)) {
       if (!allowIncomplete) throw new Error(`${chip}: 缺少参数目录 data/${rel}`)
-      missingFacts.push(`data/${rel}`)
-      warnings.push(`${chip}: 缺少参数目录 data/${rel}`)
+      const missing = `data/${rel}`
+      if (!missingFacts.includes(missing)) missingFacts.push(missing)
+      warnings.push(`${chip}: 缺少参数目录 ${missing}`)
       continue
     }
     parameters[ipType] = rel
