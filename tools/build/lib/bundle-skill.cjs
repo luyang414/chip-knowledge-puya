@@ -100,7 +100,12 @@ try {
   fs.cpSync(path.join(moduleRoot, 'skill'), staging, { recursive: true })
   fs.writeFileSync(path.join(staging, 'query.cjs'), bundleQuery())
   const bundledKnowledge = path.join(staging, 'references', 'knowledge')
-  fs.cpSync(dataRoot, bundledKnowledge, { recursive: true })
+  // v3-aliases.json 只服务模板交接导出，不进入知识包分发内容。
+  const excludedKnowledgeFiles = new Set(['v3-aliases.json'])
+  fs.cpSync(dataRoot, bundledKnowledge, {
+    recursive: true,
+    filter: (source) => !excludedKnowledgeFiles.has(path.relative(dataRoot, source).replace(/\\/g, '/')),
+  })
   const knowledge = readJson(path.join(dataRoot, 'manifest.json'))
   const profile = readJson(path.join(dataRoot, 'project', 'profiles', knowledge.series + '.json'))
   copySources(prepared, path.join(staging, 'references', 'sources'), knowledge, profile, skill)

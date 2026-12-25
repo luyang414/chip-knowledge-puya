@@ -1,7 +1,7 @@
 {
   "format": "mcu-template-pack-sample/1",
   "id": "puya.py32f072e",
-  "version": "0.1.42",
+  "version": "0.1.42+1",
   "vendor": "Puya",
   "series": "PY32F072E",
   "devices": [
@@ -68,4 +68,3 @@
     "example": "USART2 asynchronous DMA RX"
   }
 }
-
