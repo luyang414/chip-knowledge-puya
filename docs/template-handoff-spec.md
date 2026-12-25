@@ -38,7 +38,11 @@ build/template-handoff/<SERIES>/
     dma.json
     readiness.json
   ips/<IP>/parameters.json
-  sdk/<version>/manifest.json
+  sdk/<version>/
+    manifest.json
+    template-contract/<IP>.json
+    cmsis/irqs.json
+    indexes/sdk-index.json
   schemas/*.schema.json
 ```
 
@@ -159,10 +163,21 @@ Schema 源文件位于本仓 `tools/template/schemas/*.schema.json`，导出时�
 
 ### 4.8 `sdk/<version>/manifest.json`
 
-- 原生字段：`series`、`version`、`sourceId`、`treeSha256`、`verification: "recomputed"`、`profile`（`drivers/driverInclude/deviceInclude/cmsisInclude/system` 相对路径）、`devicePacks`（来自 profile 的包信息；无则 `[]`）。
-- 来源版本与 treeSha256 来自已复核的 `sources.json` SDK 条目。
+- 原生字段：`series`、`version`、`sourceId`、`treeSha256`、`verification: "recomputed"`、`profile`（`drivers/driverInclude/deviceInclude/cmsisInclude/system` 相对路径）、`devicePacks`（来自 profile 的包信息；无则 `[]`）、`semantic`。
+- 来源版本与 treeSha256 来自已复核的 `sources.json` SDK 条目；`--sources-root` 下的 `ctx.sdkSource.path` 是唯一 SDK 来源。
+- `semantic` 记录阶段 4B 的 SDK 语义事实（附加子版本独立记录，不改变 v1 硬件字段含义）：
+  - `schemaVersion: 1`、`contractSchemaVersion: "1.1"`、`parser: { name: "puya-sdk-facts", version: "1.0.0" }`
+  - `contracts`: `<IP>` → `{ path: "template-contract/<IP>.json", sha256, bytes }`，按 IP 排序
+  - `cmsis.irqs`: `{ path: "cmsis/irqs.json", sha256, bytes }`
+  - `indexes.sdkIndex`: `{ path: "indexes/sdk-index.json", sha256, bytes }`
+- `template-contract/<IP>.json`：`contract_version/schema_version "1.1"`、`identity`、`delivery`、`facts.api/macros/validators/types/examples`、`fact_resolution.initialization/capabilities`、`capabilities`、`template_projection.configuration_fields/signals/dependencies`、`evidence`、`integrity`。
+  - 解析来源：`sdkSource.path` 下 `Drivers/**/{Inc,Src}` 的驱动头/源文件、`Projects/*/Example[_LL]/` 官方例程、`Drivers/**/Device/**/Include/*.h` CMSIS 设备头；不读取其他仓库或缓存。
+  - 每条证据带 `source_id`、`source_sha256`（SDK tree digest）、`authority: "sdk"`、`status: "observed"`、相对 `path` 与源码行号。
+  - `delivery` 按系列 `distribution` 生成：`distributable` → `knowledge_contract/published/review_required=false`；`local_only` → `local_sdk_fallback/ephemeral/review_required=true`，V3 适配层不得把 `local_only` 当已发布自动放行。
+- `cmsis/irqs.json`：`{ schema_version: 1, series, irqs: [{ name, value, comment, sources: [{ file, path, start_line, end_line }] }] }`，合并设备头变体并按 `value/name` 排序。
+- `indexes/sdk-index.json`：`schemaVersion`、`series`、`sdkVersion`、`treeSha256`、`summary`、`headers`、`macros`、`enumMembers`、`inlineFunctions`、`irqs`（无时间戳、无绝对路径）。
 - V3 旧加载器需要的 `sdk.series`、`schema_version`、`completeness.complete`、`delivery.publish_state`、`parser.version` 及 `resolved-inputs.json.resolved_versions.sdk_root` **不写入 puya 原生文件**，由 V3 适配层合成（见计划 `2026-12-25-template-handoff-plan.md` §4.8）。
-- 阶段 4B 才追加 `indexes/`、`template-contract/<IP>.json`、`cmsis/irqs.json`。
+- 导出默认失败关闭：缺 SDK 源目录/驱动文件、解析异常、证据引用不完整时直接失败，不留下半成品。
 
 ### 4.9 `chips/<chip>/readiness.json`
 
@@ -205,5 +220,5 @@ Schema 源文件位于本仓 `tools/template/schemas/*.schema.json`，导出时�
 ## 7. 版本与扩展
 
 - schema 变更需提升 `schemaVersion` 并同步 `schemas/` 与测试；旧版本产物不得被新 `template:verify` 误判为通过。
-- SDK template-contract（阶段 4B）作为 `sdk/<version>/` 子结构扩展，附加 schema 版本单独记录，不改变 v1 硬件字段含义。
+- SDK template-contract（阶段 4B）作为 `sdk/<version>/` 子结构扩展，由 `semantic.contractSchemaVersion`（当前 `1.1`）记录；不改变 v1 硬件字段含义。
 - 别名/封装规则变更必须在 puya 仓内版本化并附依据；不读取 V3 源码推导。

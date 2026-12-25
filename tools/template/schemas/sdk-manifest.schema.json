@@ -4,7 +4,7 @@
   "title": "puya-mcu-template-handoff/1 sdk manifest",
   "type": "object",
   "additionalProperties": false,
-  "required": ["series", "version", "sourceId", "treeSha256", "verification", "profile", "devicePacks"],
+  "required": ["series", "version", "sourceId", "treeSha256", "verification", "profile", "devicePacks", "semantic"],
   "properties": {
     "series": { "type": "string", "minLength": 1 },
     "version": { "type": "string", "minLength": 1 },
@@ -32,6 +32,71 @@
         "properties": {
           "id": { "type": "string", "minLength": 1 },
           "version": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "semantic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schemaVersion", "contractSchemaVersion", "parser", "contracts", "cmsis", "indexes"],
+      "properties": {
+        "schemaVersion": { "type": "integer", "minimum": 1 },
+        "contractSchemaVersion": { "type": "string", "minLength": 1 },
+        "parser": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name", "version"],
+          "properties": {
+            "name": { "type": "string", "minLength": 1 },
+            "version": { "type": "string", "minLength": 1 }
+          }
+        },
+        "contracts": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["path", "sha256", "bytes"],
+            "properties": {
+              "path": { "type": "string", "minLength": 1 },
+              "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+              "bytes": { "type": "integer", "minimum": 0 }
+            }
+          }
+        },
+        "cmsis": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["irqs"],
+          "properties": {
+            "irqs": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["path", "sha256", "bytes"],
+              "properties": {
+                "path": { "type": "string", "minLength": 1 },
+                "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+                "bytes": { "type": "integer", "minimum": 0 }
+              }
+            }
+          }
+        },
+        "indexes": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["sdkIndex"],
+          "properties": {
+            "sdkIndex": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["path", "sha256", "bytes"],
+              "properties": {
+                "path": { "type": "string", "minLength": 1 },
+                "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+                "bytes": { "type": "integer", "minimum": 0 }
+              }
+            }
+          }
         }
       }
     }

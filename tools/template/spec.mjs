@@ -7,6 +7,7 @@ export const HANDOFF_FORMAT = 'puya-mcu-template-handoff/1'
 export const HANDOFF_SCHEMA_VERSION = 1
 export const PACKAGE_RULES_FORMAT = 'puya-template-package-rules/1'
 export const OUTPUT_ROOT = 'build/template-handoff'
+export const HANDOFF_PARSER = Object.freeze({ name: 'puya-sdk-facts', version: '1.0.0' })
 
 const here = dirname(fileURLToPath(import.meta.url))
 export const packageRules = JSON.parse(readFileSync(join(here, 'package-rules.json'), 'utf8'))

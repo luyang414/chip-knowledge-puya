@@ -53,7 +53,7 @@ pnpm template:export --series mcu/puya/py32f072e --sources-root <原厂资料根
 pnpm template:verify --series mcu/puya/py32f072e --sources-root <原厂资料根> --root build/template-handoff
 ```
 
-当前 `template:export` / `template:verify` 已实现 `puya-mcu-template-handoff/1` 的 F072E/F415 结构化导出与校验；V3 适配层和 SDK 合同导出按计划阶段 4A/4B 推进。知识包链路保持独立不变。
+当前 `template:export` / `template:verify` 已实现 `puya-mcu-template-handoff/1` 的 F072E/F415 结构化导出、SDK template-contract/CMSIS IRQ/索引导出与校验；V3 适配层读取 puya 合同，不再依赖 research facts。知识包链路保持独立不变。
 
 ## 仓库结构
 

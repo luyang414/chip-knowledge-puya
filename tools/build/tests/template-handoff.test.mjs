@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import test from 'node:test'
@@ -18,6 +18,56 @@ import { validateSchema } from '../../template/schema-validate.mjs'
 const here = dirname(fileURLToPath(import.meta.url))
 const schemaDir = join(here, '..', '..', 'template', 'schemas')
 const seriesDir = resolve(here, '..', '..', '..', 'knowledge', 'mcu', 'puya', 'py32f072e')
+
+function mkdirSyncRecursive(dir) {
+  mkdirSync(dir, { recursive: true })
+}
+
+function createMinimalSdk(ctx, root) {
+  const sdkPath = ctx.sdkSource.path
+  const write = (relative, text) => {
+    const file = join(root, sdkPath, relative)
+    mkdirSyncRecursive(dirname(file))
+    writeFileSync(file, text, 'utf8')
+  }
+  write('Drivers/PY32F072E_HAL_Driver/Inc/py32f072e_hal_usart.h', `#ifndef PY32F072E_HAL_USART_H
+#define PY32F072E_HAL_USART_H
+#define IS_USART_BAUDRATE(__BAUDRATE__) ((__BAUDRATE__) <= 4500000U)
+#define USART_CR1_UE (0x1U << 0U)
+#define __HAL_RCC_USART_CLK_ENABLE() do { } while(0)
+/** @brief USART configuration structure. */
+typedef struct {
+  uint32_t BaudRate;
+} USART_InitTypeDef;
+/**
+ * @brief Initialize the USART module.
+ * @param husart pointer to a USART handle structure
+ * @retval HAL status
+ */
+HAL_StatusTypeDef HAL_USART_Init(USART_TypeDef *husart);
+#endif
+`)
+  write('Drivers/PY32F072E_HAL_Driver/Src/py32f072e_hal_usart.c', `HAL_StatusTypeDef HAL_USART_Init(USART_TypeDef *husart)
+{
+  if (!IS_USART_BAUDRATE(husart->Init.BaudRate)) return HAL_ERROR;
+  return HAL_OK;
+}
+`)
+  write('Drivers/CMSIS/Device/PY32F072E/Include/py32f072exb.h', `#define EXTI_LINE_0 0x00000001U
+typedef enum {
+  WWDG_IRQn = 0,
+  USART2_IRQn = 28
+} IRQn_Type;
+`)
+  write('Projects/PY32F072E-STK/Example/USART/USART_HyperTerminal_Polling/Src/main.c', `int main(void)
+{
+  __HAL_RCC_USART_CLK_ENABLE();
+  HAL_USART_Init(0);
+  return 0;
+}
+`)
+  write('Projects/PY32F072E-STK/Example/USART/USART_HyperTerminal_Polling/README.txt', '功能描述：USART polling example\nFunction descriptions: USART polling example\n')
+}
 
 function createFixture(t) {
   const root = mkdtempSync(join(tmpdir(), 'template-handoff-'))
@@ -43,6 +93,7 @@ function createFixture(t) {
     sdkSource: sources.sources.find((source) => source.kind === 'sdk'),
     sourcesRoot: root,
   }
+  if (ctx.sdkSource) createMinimalSdk(ctx, root)
   return { root, dataDir, ctx, module }
 }
 
@@ -126,6 +177,69 @@ test('builds deterministic handoff and verify catches tampering', (t) => {
   const seriesPath = join(first.target, 'series.json')
   writeFileSync(seriesPath, readFileSync(seriesPath, 'utf8') + ' ')
   assert.throws(() => verifyHandoff(ctx, out), /SHA-256|不一致/)
+})
+
+test('exports SDK contracts, cmsis irqs and index with manifest digests', (t) => {
+  const { ctx } = createFixture(t)
+  const { files, manifest } = buildHandoff(ctx)
+  const contractRel = 'sdk/1.1.2/template-contract/USART.json'
+  const irqRel = 'sdk/1.1.2/cmsis/irqs.json'
+  const indexRel = 'sdk/1.1.2/indexes/sdk-index.json'
+  for (const rel of [contractRel, irqRel, indexRel]) {
+    assert.ok(files.has(rel), 'missing sdk file: ' + rel)
+    assert.ok(manifest.files[rel], 'manifest missing sdk file: ' + rel)
+  }
+  const contract = JSON.parse(files.get(contractRel).toString('utf8'))
+  assert.equal(contract.contract_version, '1.1')
+  assert.equal(contract.schema_version, '1.1')
+  assert.equal(contract.parser_version, manifest.files[contractRel] ? JSON.parse(files.get('sdk/1.1.2/manifest.json').toString('utf8')).semantic.parser.version : '')
+  assert.equal(contract.identity.module, 'USART')
+  assert.equal(contract.identity.sdk_version, '1.1.2')
+  assert.equal(contract.identity.source_id, ctx.sdkSource.id)
+  assert.equal(contract.integrity.source_sha256, manifest.sdk.treeSha256)
+  assert.equal(contract.delivery.source_mode, 'knowledge_contract')
+  assert.equal(contract.delivery.publish_state, 'published')
+  assert.ok(contract.facts.api.some((item) => item.name === 'HAL_USART_Init' && item.evidence_refs.length > 0))
+  assert.ok(contract.facts.macros.some((item) => item.name === 'USART_CR1_UE'))
+  assert.ok(contract.facts.validators.some((item) => item.name === 'IS_USART_BAUDRATE'))
+  assert.ok(contract.facts.examples.some((item) => item.name === 'USART_HyperTerminal_Polling'))
+  assert.ok(contract.template_projection.dependencies.categories.clock.values.length > 0)
+  assert.ok(contract.fact_resolution.initialization.value.includes('HAL_USART_Init'))
+  assert.ok(contract.fact_resolution.capabilities.evidence_refs.length > 0)
+  for (const [refs, table] of [
+    [contract.facts.api, 'facts.api'],
+    [contract.facts.macros, 'facts.macros'],
+    [contract.facts.validators, 'facts.validators'],
+    [contract.facts.types, 'facts.types'],
+    [contract.facts.examples, 'facts.examples']
+  ]) {
+    for (const row of refs) {
+      for (const ref of row.evidence_refs ?? []) {
+        assert.ok(contract.evidence[ref], `${table} 引用未知证据 ${ref}`)
+      }
+    }
+  }
+  for (const [ref, entry] of Object.entries(contract.evidence)) {
+    assert.equal(entry.source_id, ctx.sdkSource.id, 'evidence source_id: ' + ref)
+    assert.equal(entry.source_sha256, manifest.sdk.treeSha256, 'evidence source_sha256: ' + ref)
+    assert.equal(entry.authority, 'sdk')
+    assert.equal(entry.status, 'observed')
+  }
+  const irqs = JSON.parse(files.get(irqRel).toString('utf8'))
+  assert.equal(irqs.irqs.find((item) => item.name === 'USART2_IRQn')?.sources[0].file, 'py32f072exb.h')
+  const index = JSON.parse(files.get(indexRel).toString('utf8'))
+  assert.ok(index.macros.USART_CR1_UE)
+  assert.ok(index.irqs.includes('USART2_IRQn'))
+  const sdkManifest = JSON.parse(files.get('sdk/1.1.2/manifest.json').toString('utf8'))
+  assert.equal(sdkManifest.semantic.contracts.USART.sha256, manifest.files[contractRel].sha256)
+  assert.equal(sdkManifest.semantic.cmsis.irqs.sha256, manifest.files[irqRel].sha256)
+  assert.equal(sdkManifest.semantic.indexes.sdkIndex.sha256, manifest.files[indexRel].sha256)
+})
+
+test('rejects missing SDK source', (t) => {
+  const { root, ctx } = createFixture(t)
+  rmSync(join(root, ctx.sdkSource.path), { recursive: true, force: true })
+  assert.throws(() => buildHandoff(ctx), /SDK 源目录不存在/)
 })
 
 test('rejects missing files and invalid pin data', (t) => {

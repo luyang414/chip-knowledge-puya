@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url'
 import { loadSeries } from '../build/series.mjs'
 import { verifySource } from '../vendor-knowledge/sources.mjs'
 import { validateSchema } from './schema-validate.mjs'
+import { buildSdkBundle } from './sdk-contract.mjs'
 import {
   HANDOFF_FORMAT,
   HANDOFF_SCHEMA_VERSION,
@@ -130,7 +131,7 @@ function buildSeries(ctx, aliases) {
   return series
 }
 
-function buildSdkManifest(ctx) {
+function buildSdkManifest(ctx, semantic) {
   const profile = ctx.profile
   const sdk = profile.sdk
   for (const key of ['drivers', 'driverInclude', 'deviceInclude', 'cmsisInclude', 'system']) {
@@ -157,6 +158,7 @@ function buildSdkManifest(ctx) {
       system: sdk.system,
     },
     devicePacks,
+    semantic,
   }
   assertSchema('sdk-manifest.schema.json', doc, sdkManifestPath(sdk.version))
   return doc
@@ -535,8 +537,10 @@ export function buildHandoff(ctx, { allowIncomplete = false } = {}) {
 
   const seriesDoc = buildSeries(ctx, aliases)
   files.set(seriesFile, jsonBytes(seriesDoc))
-  const sdkDoc = buildSdkManifest(ctx)
+  const sdkBundle = buildSdkBundle(ctx)
+  const sdkDoc = buildSdkManifest(ctx, sdkBundle.semantic)
   files.set(sdkManifestPath(sdkDoc.version), jsonBytes(sdkDoc))
+  for (const [relativePath, bytes] of sdkBundle.files) files.set(relativePath, bytes)
   const clockDoc = buildClock(ctx)
   files.set(clockFile, jsonBytes(clockDoc))
 
