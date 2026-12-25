@@ -17,6 +17,7 @@
 - [x] 仓库卫生
   - [x] `.gitignore` 忽略 `.openidea/`、`.idea/`
   - [x] 确认 `package.json` 与 `pnpm-lock.yaml` 一致（`pnpm install --frozen-lockfile` 通过）
+  - [x] 新增 `.gitattributes` 统一文本为 LF，保证 `coverage-baseline.json` 的字节摘要跨机器一致
 - [x] 命令入口
   - [x] `package.json` 增加 `knowledge:parse`（指向 `tools/vendor-knowledge/prepare.mjs`）
   - [x] `package.json` 增加 `knowledge:doctor`（环境预检）
@@ -38,6 +39,7 @@
 
 - F072E 为 `distributable` 已发布系列，保留“原厂资料整理 + 仓内已评审 `data/` 构建”的路径；其完整系列签名解析流程不作为本地独立运行的默认步骤。
 - F415 为 `local_only` 系列，完整 `prepare → parse → build --scope series` preview 流程已在本仓内跑通。
+- 干净 clone 验收时发现：Windows `core.autocrlf` 会把 `coverage-baseline.json` 检出为 CRLF，导致其 SHA-256 与 `coverage-plan.json` 中登记值不一致，`knowledge:parse` 无法运行。已通过 `.gitattributes` 固定 LF 解决。
 - 独立运行只需要本仓 + 原厂资料目录 + Node.js/pnpm/Python 3/PyMuPDF/openpyxl，不需要 `V3_ROOT` 或 `chip-knowledge-research`。
 ## 验收标准
 
