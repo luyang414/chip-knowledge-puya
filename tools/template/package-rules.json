@@ -1,0 +1,15 @@
+{
+  "format": "puya-template-package-rules/1",
+  "directionRule": {
+    "id": "quad-quarter-start-left-v1",
+    "divisor": 4,
+    "sides": ["left", "down", "right", "up"],
+    "formula": "floor((pinNumber - 1) / (pinCount / 4))"
+  },
+  "families": {
+    "LQFP": { "pintype": "QFP", "quad": true },
+    "TQFP": { "pintype": "QFP", "quad": true },
+    "QFP": { "pintype": "QFP", "quad": true },
+    "QFN": { "pintype": "QFP", "quad": true }
+  }
+}

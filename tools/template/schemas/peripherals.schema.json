@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "puya/template-handoff/peripherals.schema.json",
+  "title": "puya-mcu-template-handoff/1 peripherals",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["series", "chip", "instances", "ipTypes", "parameters", "coverage", "gaps"],
+  "properties": {
+    "series": { "type": "string", "minLength": 1 },
+    "chip": { "type": "string", "minLength": 1 },
+    "instances": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["ipType", "profile", "rcc"],
+        "properties": {
+          "ipType": { "type": "string", "minLength": 1 },
+          "profile": { "type": "string", "minLength": 1 },
+          "rcc": { "type": "object" },
+          "parameterOverrides": { "type": "object" },
+          "removedParameters": { "type": "array" }
+        },
+        "additionalProperties": true
+      }
+    },
+    "ipTypes": { "type": "array", "items": { "type": "object" } },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": { "type": "string", "pattern": "^ips/.+/parameters\\.json$" }
+    },
+    "coverage": { "type": "object" },
+    "gaps": { "type": "array", "items": { "type": "object" } }
+  }
+}

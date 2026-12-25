@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "puya/template-handoff/evidence.schema.json",
+  "title": "puya-mcu-template-handoff/1 evidence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["sources", "facts", "derived", "canonicalData"],
+  "properties": {
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "kind", "version", "digest", "verification"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "kind": { "type": "string", "minLength": 1 },
+          "version": { "type": "string", "minLength": 1 },
+          "digest": { "type": "string", "pattern": "^(sha256|sha256-tree):[a-f0-9]{64}$" },
+          "verification": { "const": "recomputed" }
+        }
+      }
+    },
+    "facts": { "type": "object" },
+    "derived": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["field", "ruleId", "inputs"],
+        "properties": {
+          "field": { "type": "string", "minLength": 1 },
+          "ruleId": { "type": "string", "minLength": 1 },
+          "inputs": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "canonicalData": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["field", "origin", "source"],
+        "properties": {
+          "field": { "type": "string", "minLength": 1 },
+          "origin": { "const": "canonical-data" },
+          "source": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

@@ -44,6 +44,17 @@ pnpm assets:pack
 
 V3 模板仓仅用于 `export*.cjs` 和 `compare-v3.cjs` 的可选交叉验证，不在 `knowledge:prepare`、`knowledge:build`、`knowledge:verify`、`knowledge:test`、`assets:pack` 的默认链路中。
 
+## 模板交接（面向 chip-template-generate-v2）
+
+本仓将按 `docs/template-handoff-spec.md` 输出独立的结构化交接产物 `build/template-handoff/<series>/`，以本仓 `data/` 为唯一事实源，供 `chip-template-generate-v2` 做芯片添加；不依赖 research 的 facts 布局，不读取 V3 模板源码。
+
+```powershell
+pnpm template:export --series mcu/puya/py32f072e --sources-root <原厂资料根> --out build/template-handoff
+pnpm template:verify --series mcu/puya/py32f072e --sources-root <原厂资料根> --root build/template-handoff
+```
+
+当前阶段 1 已提供契约规范、JSON Schema 与命令骨架；结构化转换与校验在阶段 2/3 实现。知识包链路保持独立不变。
+
 ## 仓库结构
 
 | 路径 | 内容 |
@@ -62,6 +73,8 @@ V3 模板仓仅用于 `export*.cjs` 和 `compare-v3.cjs` 的可选交叉验证�
 - [发布到远程](docs/publishing.md)：GitHub、GitCode、Gitee Release 发布和目录提交
 - [建仓快照来源](docs/template-source.md)：通用厂商仓快照版本、来源提交和清单摘要
 - [单仓独立化计划](docs/plans/2026-12-25-repo-independence.md)：独立运行边界、命令入口和验收清单
+- [模板交接计划](docs/plans/2026-12-25-template-handoff-plan.md)：面向模板添加的结构化交接契约与阶段计划
+- [模板交接契约规范](docs/template-handoff-spec.md)：`puya-mcu-template-handoff/1` 字段、规则与校验语义
 
 ## 发布
 

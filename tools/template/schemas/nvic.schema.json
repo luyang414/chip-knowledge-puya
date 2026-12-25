@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "puya/template-handoff/nvic.schema.json",
+  "title": "puya-mcu-template-handoff/1 nvic",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["chip", "vectors", "irq_nvic"],
+  "properties": {
+    "chip": { "type": "string", "minLength": 1 },
+    "vectors": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["number", "label", "instances"],
+        "properties": {
+          "number": { "type": "integer", "minimum": 0 },
+          "label": { "type": "string" },
+          "instances": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+        }
+      }
+    },
+    "irq_nvic": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["irq", "number", "comment", "targets"],
+        "properties": {
+          "irq": { "type": "string", "minLength": 1 },
+          "number": { "type": "integer", "minimum": 0 },
+          "comment": { "type": "string" },
+          "targets": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+        }
+      }
+    }
+  }
+}

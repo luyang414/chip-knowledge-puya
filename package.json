@@ -11,6 +11,8 @@
     "knowledge:doctor": "node tools/vendor-knowledge/check-env.mjs",
     "knowledge:prepare": "node tools/vendor-knowledge/prepare-sources.mjs",
     "knowledge:parse": "node tools/vendor-knowledge/prepare.mjs",
+    "template:export": "node tools/template/export.mjs",
+    "template:verify": "node tools/template/verify.mjs",
     "knowledge:build": "node tools/build/build.mjs",
     "knowledge:verify": "node tools/build/verify.mjs",
     "knowledge:test": "node tools/build/test.mjs",

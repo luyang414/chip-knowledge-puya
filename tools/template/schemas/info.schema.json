@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "puya/template-handoff/info.schema.json",
+  "title": "puya-mcu-template-handoff/1 chip info",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["series", "chip", "vendor", "package", "packagePinCount", "core", "flashKb", "ramKb", "ioCount", "maxFrequencyMhz", "supportedLibraries", "device", "memory", "startupFiles", "linker", "sdkVersion", "raw"],
+  "properties": {
+    "series": { "type": "string", "minLength": 1 },
+    "chip": { "type": "string", "minLength": 1 },
+    "vendor": { "type": "string", "minLength": 1 },
+    "package": { "type": "string", "minLength": 1 },
+    "packagePinCount": { "type": "integer", "minimum": 1 },
+    "core": { "type": "string", "minLength": 1 },
+    "flashKb": { "type": "string", "minLength": 1 },
+    "ramKb": { "type": "string", "minLength": 1 },
+    "ioCount": { "type": "string", "minLength": 1 },
+    "maxFrequencyMhz": { "type": "string", "minLength": 1 },
+    "supportedLibraries": { "type": "array", "items": { "type": "string" } },
+    "device": { "type": "string", "minLength": 1 },
+    "memory": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["flashBytes", "ramBytes"],
+      "properties": {
+        "flashBytes": { "type": "integer", "minimum": 0 },
+        "ramBytes": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "startupFiles": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["source", "target"],
+        "properties": {
+          "source": { "type": "string", "minLength": 1 },
+          "target": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "linker": { "type": "object" },
+    "sdkVersion": { "type": "string", "minLength": 1 },
+    "raw": { "type": "object" }
+  }
+}

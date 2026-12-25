@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "puya/template-handoff/readiness.schema.json",
+  "title": "puya-mcu-template-handoff/1 readiness",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["series", "chip", "distribution", "status", "automation", "structural", "missingFacts", "conflicts", "warnings"],
+  "properties": {
+    "series": { "type": "string", "minLength": 1 },
+    "chip": { "type": "string", "minLength": 1 },
+    "distribution": { "enum": ["distributable", "local_only"] },
+    "status": { "enum": ["ready", "preview"] },
+    "automation": { "enum": ["auto_allowed", "review_required"] },
+    "structural": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["checks"],
+      "properties": {
+        "checks": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "status"],
+            "properties": {
+              "name": { "enum": ["schema", "sources", "info", "pins", "af", "clock", "peripherals", "nvic", "dma", "sdk", "evidence"] },
+              "status": { "enum": ["pass", "fail", "warn", "skipped"] },
+              "detail": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "missingFacts": { "type": "array", "items": { "type": "string" } },
+    "conflicts": { "type": "array", "items": { "type": "string" } },
+    "warnings": { "type": "array", "items": { "type": "string" } }
+  }
+}
