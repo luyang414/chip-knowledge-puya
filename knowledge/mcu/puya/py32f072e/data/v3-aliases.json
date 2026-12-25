@@ -1,0 +1,7 @@
+{
+  "signals": {},
+  "ipAliases": {
+    "CANFD": "CAN",
+    "FDCAN": "CAN"
+  }
+}

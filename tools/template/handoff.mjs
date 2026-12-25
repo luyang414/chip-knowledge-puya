@@ -95,7 +95,7 @@ function coverageSummaryOf(coverage) {
   return [...byType.values()].sort((a, b) => compareText(a.ipType, b.ipType))
 }
 
-function buildSeries(ctx) {
+function buildSeries(ctx, aliases) {
   const profile = ctx.profile
   const toolchains = new Set()
   for (const part of Object.values(profile.parts)) {
@@ -124,6 +124,7 @@ function buildSeries(ctx) {
       digest: ctx.verified[source.id],
     })),
     excluded: [...excludedSources],
+    aliases: { signals: { ...aliases.signals }, ipAliases: { ...aliases.ipAliases } },
   }
   assertSchema('series.schema.json', series, seriesFile)
   return series
@@ -212,10 +213,16 @@ function buildInfo(ctx, chip) {
 
 function loadAliases(ctx) {
   const file = join(ctx.dataDir, 'v3-aliases.json')
-  if (!existsSync(file)) return {}
+  if (!existsSync(file)) return { signals: {}, ipAliases: {} }
   const parsed = readJson(file)
-  assert.ok(parsed && typeof parsed.signals === 'object' && !Array.isArray(parsed.signals), 'v3-aliases.json.signals 必须是对象')
-  return parsed.signals
+  assert.ok(parsed && parsed.signals === undefined || typeof parsed.signals === 'object' && !Array.isArray(parsed.signals), 'v3-aliases.json.signals 必须是对象')
+  assert.ok(parsed.ipAliases === undefined || typeof parsed.ipAliases === 'object' && !Array.isArray(parsed.ipAliases), 'v3-aliases.json.ipAliases 必须是对象')
+  const signals = parsed.signals ?? {}
+  const ipAliases = parsed.ipAliases ?? {}
+  for (const [key, value] of [...Object.entries(signals), ...Object.entries(ipAliases)]) {
+    assert.ok(typeof key === 'string' && key && typeof value === 'string' && value, 'v3-aliases.json 映射值必须是非空字符串')
+  }
+  return { signals, ipAliases }
 }
 
 function normalizeSignal(signal, aliases) {
@@ -526,7 +533,7 @@ export function buildHandoff(ctx, { allowIncomplete = false } = {}) {
   const facts = evidenceMap?.facts ?? {}
   const aliases = loadAliases(ctx)
 
-  const seriesDoc = buildSeries(ctx)
+  const seriesDoc = buildSeries(ctx, aliases)
   files.set(seriesFile, jsonBytes(seriesDoc))
   const sdkDoc = buildSdkManifest(ctx)
   files.set(sdkManifestPath(sdkDoc.version), jsonBytes(sdkDoc))
@@ -537,7 +544,7 @@ export function buildHandoff(ctx, { allowIncomplete = false } = {}) {
   const docs = new Map()
   for (const chip of chips) {
     const info = buildInfo(ctx, chip)
-    const pins = buildPins(ctx, chip, aliases)
+    const pins = buildPins(ctx, chip, aliases.signals)
     const peripherals = buildPeripherals(ctx, chip, coverage, { files, allowIncomplete, missingFacts, warnings })
     const instanceNames = new Set(Object.keys(peripherals.instances))
     const nvic = buildNvic(ctx, chip, instanceNames)

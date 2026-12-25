@@ -4,7 +4,7 @@
   "title": "puya-mcu-template-handoff/1 series",
   "type": "object",
   "additionalProperties": false,
-  "required": ["series", "vendor", "subject", "distribution", "parts", "sdk", "sources", "excluded"],
+  "required": ["series", "vendor", "subject", "distribution", "parts", "sdk", "sources", "excluded", "aliases"],
   "properties": {
     "series": { "type": "string", "minLength": 1 },
     "vendor": { "type": "string", "minLength": 1 },
@@ -50,6 +50,15 @@
         }
       }
     },
-    "excluded": { "type": "array", "items": { "type": "string" } }
+    "excluded": { "type": "array", "items": { "type": "string" } },
+    "aliases": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["signals", "ipAliases"],
+      "properties": {
+        "signals": { "type": "object", "additionalProperties": { "type": "string" } },
+        "ipAliases": { "type": "object", "additionalProperties": { "type": "string" } }
+      }
+    }
   }
 }

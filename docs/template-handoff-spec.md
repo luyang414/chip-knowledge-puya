@@ -69,6 +69,7 @@ Schema 源文件位于本仓 `tools/template/schemas/*.schema.json`，导出时�
   - `toolchains`: profile 中启动/链接/工具链涉及的目标（如 `MDK-ARM`、`IAR`、`EIDE`、`Makefile`、`CMake`）
 - `sources`: `sources.json` 中已复核条目 `{ id, kind, version, digest }`，`digest` 为 `sha256:` 或 `sha256-tree:`
 - `excluded`: 固定列出 v1 排除项（`middleware/**`、`calculations.json`、legacy `project/profile.json`、`ips/**/README.md`、`ips/**/peripheral-*.json`）
+- `aliases`: 来自 `data/v3-aliases.json` 的版本化静态策展映射 `{ signals, ipAliases }`（无该文件时两项为空对象）；`ipAliases` 供 V3 读取 IP 名称别名，不在 V3 硬编码
 
 ### 4.3 `chips/<chip>/info.json`
 
